@@ -186,7 +186,7 @@
             <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4">
                 <button type="button" onclick="openInstallAppModal()" class="text-xs sm:text-sm font-bold text-blue-800 hover:text-blue-950 inline-flex items-center gap-1.5 transition">
                     <span>📲</span>
-                    <span>تَثْبِيتُ التَّطْبِيقِ وَتَغْيِيرُ الصُّورَةِ</span>
+                    <span>تَثْبِيتُ التَّطْبِيقِ</span>
                 </button>
                 <span class="text-slate-300">|</span>
                 <button type="button" onclick="openTeacherDirectFromLogin()" class="text-xs sm:text-sm font-bold text-slate-500 hover:text-amber-700 inline-flex items-center gap-1.5 transition">
@@ -204,9 +204,9 @@
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- شعار وهوية "الأوائل مع أستاذ وائل للقراءة السريعة" -->
             <div class="flex items-center gap-3.5">
-                <button type="button" onclick="openInstallAppModal()" class="relative group focus:outline-none" title="تثبيت التطبيق أو تغيير صورته">
+                <button type="button" onclick="openInstallAppModal()" class="relative group focus:outline-none" title="تثبيت التطبيق">
                     <img id="header-app-img" alt="شعار التطبيق" class="w-12 h-12 rounded-2xl shadow-md ring-2 ring-amber-400/40 group-hover:ring-blue-600 transition object-cover bg-blue-950" />
-                    <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-white text-blue-900 border border-slate-200 shadow-xs text-[10px] flex items-center justify-center">📷</span>
+                    <span id="header-camera-badge" class="hidden absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-white text-blue-900 border border-slate-200 shadow-xs text-[10px] flex items-center justify-center">📷</span>
                 </button>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
@@ -225,10 +225,10 @@
 
             <!-- أدوات الشريط العلوي: تثبيت التطبيق + لوحة المعلم + النجوم + الصوت + قفل الجلسة -->
             <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-                <!-- زر تثبيت التطبيق وتغيير صورته -->
+                <!-- زر تثبيت التطبيق -->
                 <button id="install-app-btn" onclick="openInstallAppModal()"
                         class="flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 transition active:scale-95 shadow-2xs"
-                        title="تثبيت التطبيق على الشاشة الرئيسية أو تغيير صورته">
+                        title="تثبيت التطبيق على الشاشة الرئيسية">
                     <span>📲</span>
                     <span class="hidden md:inline">تَثْبِيتُ التَّطْبِيقِ</span>
                 </button>
@@ -267,11 +267,14 @@
         <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-amber-950 text-xs sm:text-sm font-bold">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-slate-950 text-xs">✓</span>
-                <span>وَضْعُ المُعَلِّمِ مُفَعَّلٌ — يُمْكِنُكَ إِضَافَةُ النُّصُوصِ أَوْ حَذْفُهَا أَوْ تَغْيِيرُ رَقْمِ الطَّلَبَةِ وَتَعْمِيمُهُ لِلْجَمِيعِ.</span>
+                <span>وَضْعُ المُعَلِّمِ مُفَعَّلٌ — يُمْكِنُكَ إِضَافَةُ النُّصُوصِ أَوْ حَذْفُهَا أَوْ تَغْيِيرُ الصُّورَةِ وَرَمْزِ الطَّلَبَةِ.</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
                 <button onclick="openAddTextModal()" class="text-xs sm:text-sm font-bold bg-blue-900 hover:bg-blue-800 text-white px-3 py-1.5 rounded-xl transition active:scale-95 shadow-xs">
                     ➕ إِضَافَةُ نَصٍّ جَدِيدٍ
+                </button>
+                <button onclick="openInstallAppModal()" class="text-xs sm:text-sm font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl transition active:scale-95">
+                    🖼️ صُورَةُ التَّطْبِيقِ
                 </button>
                 <button onclick="openStudentPinSettingsModal()" class="text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 px-3 py-1.5 rounded-xl transition active:scale-95">
                     🔑 رَمْزُ الطَّلَبَةِ
@@ -317,9 +320,9 @@
                     <span>٢. اخْتَرِ النَّصَّ القِرَائِيَّ:</span>
                 </h2>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <button onclick="openAddTextModal()" class="text-xs sm:text-sm font-bold text-white bg-blue-900 hover:bg-blue-800 px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-xs">
+                    <button id="section-add-text-btn" onclick="openAddTextModal()" class="hidden text-xs sm:text-sm font-bold text-white bg-blue-900 hover:bg-blue-800 px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-xs">
                         <span>➕</span>
-                        <span>إِضَافَةُ نَصٍّ (لِلْمُعَلِّمِ)</span>
+                        <span>إِضَافَةُ نَصٍّ جَدِيدٍ</span>
                     </button>
                 </div>
             </div>
@@ -471,7 +474,7 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- نافذة تثبيت التطبيق وتغيير صورته (Install PWA & Custom App Icon Modal) -->
+    <!-- نافذة تثبيت التطبيق وتغيير صورته (تغيير الصورة متاح للمعلم فقط) -->
     <!-- ===================================================================== -->
     <div id="install-app-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-pop my-auto">
@@ -479,8 +482,8 @@
                 <div class="flex items-center gap-2.5">
                     <span class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center text-xl">📲</span>
                     <div>
-                        <h3 class="font-bold text-lg sm:text-xl text-slate-900">تَثْبِيتُ التَّطْبِيقِ وَصُورَتُهُ</h3>
-                        <p class="text-xs text-slate-500">ثَبِّتِ التَّطْبِيقَ عَلَى جِهَازِكَ وَخَصِّصْ أَيْقُونَتَهُ</p>
+                        <h3 id="install-modal-title" class="font-bold text-lg sm:text-xl text-slate-900">تَثْبِيتُ التَّطْبِيقِ</h3>
+                        <p id="install-modal-subtitle" class="text-xs text-slate-500">ثَبِّتِ التَّطْبِيقَ عَلَى جِهَازِكَ لِيَعْمَلَ كَتَطْبِيقٍ مُسْتَقِلٍّ</p>
                     </div>
                 </div>
                 <button onclick="closeInstallAppModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
@@ -499,10 +502,10 @@
                 </div>
             </div>
 
-            <!-- قسم تغيير صورة التطبيق -->
-            <div class="mb-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <!-- قسم تغيير صورة التطبيق (مخفي عن الطلبة ويظهر للمعلم فقط) -->
+            <div id="teacher-icon-editor-section" class="hidden mb-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                 <label class="block text-sm font-bold text-slate-800 mb-2">
-                    🖼️ تَغْيِيرُ صُورَةِ وَأَيْقُونَةِ التَّطْبِيقِ:
+                    🖼️ تَغْيِيرُ صُورَةِ وَأَيْقُونَةِ التَّطْبِيقِ (خَاصٌّ بِالمُعَلِّمِ):
                 </label>
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <label class="flex-1 min-w-[160px] cursor-pointer py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm text-center transition shadow-xs flex items-center justify-center gap-1.5">
@@ -1475,6 +1478,20 @@
         function openInstallAppModal() {
             playClickSound();
             document.getElementById('app-icon-feedback').classList.add('hidden');
+            const editorSection = document.getElementById('teacher-icon-editor-section');
+            const titleEl = document.getElementById('install-modal-title');
+            const subtitleEl = document.getElementById('install-modal-subtitle');
+
+            if (state.isTeacherUnlocked) {
+                editorSection.classList.remove('hidden');
+                if (titleEl) titleEl.textContent = 'تَثْبِيتُ التَّطْبِيقِ وَصُورَتُهُ';
+                if (subtitleEl) subtitleEl.textContent = 'ثَبِّتِ التَّطْبِيقَ عَلَى جِهَازِكَ وَخَصِّصْ أَيْقُونَتَهُ';
+            } else {
+                editorSection.classList.add('hidden');
+                if (titleEl) titleEl.textContent = 'تَثْبِيتُ التَّطْبِيقِ';
+                if (subtitleEl) subtitleEl.textContent = 'ثَبِّتِ التَّطْبِيقَ عَلَى جِهَازِكَ لِيَعْمَلَ كَتَطْبِيقٍ مُسْتَقِلٍّ';
+            }
+
             if (deferredInstallPrompt) {
                 document.getElementById('native-install-btn').classList.remove('hidden');
             }
@@ -1508,6 +1525,7 @@
         }
 
         function selectPresetAppIcon(presetId) {
+            if (!state.isTeacherUnlocked) return;
             playClickSound();
             const cfg = { mode: 'preset', presetId: presetId, customDataUrl: null };
             state.iconConfig = cfg;
@@ -1519,6 +1537,7 @@
         }
 
         function handleAppIconUpload(event) {
+            if (!state.isTeacherUnlocked) return;
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -1552,6 +1571,7 @@
         }
 
         function resetDefaultAppIcon() {
+            if (!state.isTeacherUnlocked) return;
             playClickSound();
             const cfg = { mode: 'preset', presetId: 'royal', customDataUrl: null };
             state.iconConfig = cfg;
@@ -1789,17 +1809,23 @@
             const gateIcon = document.getElementById('teacher-gate-icon');
             const gateLabel = document.getElementById('teacher-gate-label');
             const banner = document.getElementById('teacher-active-banner');
+            const cameraBadge = document.getElementById('header-camera-badge');
+            const sectionAddBtn = document.getElementById('section-add-text-btn');
 
             if (state.isTeacherUnlocked) {
                 gateBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95 shadow-2xs border bg-amber-400 text-slate-950 border-amber-500 hover:bg-amber-300';
                 gateIcon.textContent = '🔓';
                 gateLabel.textContent = 'وَضْعُ المُعَلِّمِ (مَفْتُوحٌ)';
                 banner.classList.remove('hidden');
+                if (cameraBadge) cameraBadge.classList.remove('hidden');
+                if (sectionAddBtn) sectionAddBtn.classList.remove('hidden');
             } else {
                 gateBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95 shadow-2xs border bg-slate-900 text-amber-300 border-slate-700 hover:bg-slate-800';
                 gateIcon.textContent = '🔒';
                 gateLabel.textContent = 'إِعْدَادُ النُّصُوصِ (لِلْمُعَلِّمِ)';
                 banner.classList.add('hidden');
+                if (cameraBadge) cameraBadge.classList.add('hidden');
+                if (sectionAddBtn) sectionAddBtn.classList.add('hidden');
             }
 
             renderStoriesButtons();
@@ -1848,11 +1874,13 @@
             const stories = curriculumData[state.grade].stories;
 
             if (!stories || stories.length === 0) {
-                container.innerHTML = `
-                    <div class="w-full text-center py-4 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 text-sm">
-                        لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا. اضْغَطْ عَلَى <strong>«➕ إِضَافَةُ نَصٍّ»</strong> لإِضَافَةِ نَصٍّ جَدِيدٍ.
-                    </div>
-                `;
+                container.innerHTML = state.isTeacherUnlocked
+                    ? `<div class="w-full text-center py-4 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 text-sm">
+                        لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا. اضْغَطْ عَلَى <strong>«➕ إِضَافَةُ نَصٍّ جَدِيدٍ»</strong> لإِضَافَةِ نَصٍّ.
+                       </div>`
+                    : `<div class="w-full text-center py-4 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 text-sm">
+                        لَا تُوجَدُ نُصُوصٌ مُضَافَةٌ فِي هَذَا الصَّفِّ حَالِيًّا.
+                       </div>`;
                 return;
             }
 
@@ -2319,6 +2347,7 @@
         }
 
         function saveAndUseCustomText() {
+            if (!state.isTeacherUnlocked) return;
             const targetGrade = parseInt(document.getElementById('new-story-grade').value, 10);
             const titleVal = document.getElementById('custom-title-input').value.trim();
             const textVal = document.getElementById('custom-text-input').value.trim();
@@ -2390,6 +2419,7 @@
         }
 
         function confirmDeleteStory() {
+            if (!state.isTeacherUnlocked) return;
             if (pendingDeleteIndex === null) return;
             playClickSound();
 
@@ -2420,6 +2450,7 @@
         }
 
         function restoreDefaultStories() {
+            if (!state.isTeacherUnlocked) return;
             playClickSound();
             stopReading();
 
