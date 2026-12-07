@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأوائل مع أستاذ وائل للقراءة السريعة | منصة التدريب الذكي للمرحلة الابتدائية</title>
+    <!-- إعدادات التطبيق التقدمي (PWA) للتثبيت على الجوال والكمبيوتر -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="الأوائل للقراءة السريعة">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link id="app-favicon" rel="icon" type="image/png">
+    <link id="app-apple-icon" rel="apple-touch-icon">
+    <link id="app-manifest-link" rel="manifest">
+
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- تحميل خط النسخ العربي الواضح لعرض التشكيل بدقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Noto Naskh Arabic"', 'Traditional Arabic', 'serif'],
+                            display: ['"Noto Naskh Arabic"', 'Traditional Arabic', 'serif'],
+                        },
+                        animation: {
+                            'pop': 'pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                            'shake': 'shake 0.35s ease-in-out',
+                        },
+                        keyframes: {
+                            pop: {
+                                '0%': { transform: 'scale(0.95)', opacity: '0' },
+                                '100%': { transform: 'scale(1)', opacity: '1' },
+                            },
+                            shake: {
+                                '0%, 100%': { transform: 'translateX(0)' },
+                                '25%': { transform: 'translateX(-6px)' },
+                                '75%': { transform: 'translateX(6px)' },
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* تنسيقات أساسية لضمان وضوح خط النسخ والحركات وسرعة الفتح الفورية */
+        body {
+            font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .naskh-text {
+            font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+        }
+
+        .rsvp-word-box {
+            font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            line-height: 2.15 !important;
+            padding-top: 0.65rem;
+            padding-bottom: 0.65rem;
+        }
+
+        .highlight-paragraph {
+            font-family: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            line-height: 2.35 !important;
+        }
+
+        /* شريط التمرير للسرعة */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            cursor: pointer;
+            margin-top: -9px;
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.35);
+            border: 3px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 999px;
+        }
+
+        /* شريط التمرير لقائمة النصوص */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 selection:bg-amber-200 selection:text-blue-950">
+
+    <!-- ===================================================================== -->
+    <!-- بوابة دخول الطلبة المحمية برقم سري (Student Login Gate) -->
+    <!-- ===================================================================== -->
+    <div id="student-login-gate" class="fixed inset-0 z-50 bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 flex items-center justify-center p-4 overflow-y-auto">
+        <div id="student-login-card" class="bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-amber-300/40 animate-pop text-center my-auto">
+            <!-- شعار وصورة التطبيق القابلة للتخصيص -->
+            <div class="relative w-16 h-16 mx-auto mb-3">
+                <img id="login-app-img" alt="شعار التطبيق" class="w-16 h-16 rounded-2xl shadow-lg ring-4 ring-amber-400/30 object-cover bg-blue-950" />
+            </div>
+
+            <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 mb-1.5">
+                بَوَّابَةُ دُخُولِ الطَّلَبَةِ 🎓
+            </span>
+
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-1 leading-snug">
+                الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ لِلْقِرَاءَةِ السَّرِيعَةِ
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 mb-3 leading-relaxed">
+                أَدْخِلِ الرَّقْمَ السِّرِّيَّ لِلطَّلَبَةِ لِبَدْءِ التَّدْرِيبِ
+            </p>
+
+            <!-- تنبيه بأن الرقم السري يُعطى للطلبة من قِبل المعلم -->
+            <div id="teacher-issued-pin-notice" class="bg-blue-50 border border-blue-200 text-blue-900 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl mb-4 flex items-center justify-center gap-1.5">
+                <span>👨‍🏫</span>
+                <span>يُعْطَى الرَّقْمُ السِّرِّيُّ لِلطَّلَبَةِ مِنْ قِبَلِ المُعَلِّمِ فَقَطْ</span>
+            </div>
+
+            <!-- حقل إدخال الرقم السري للطالب -->
+            <div class="mb-3">
+                <input type="password" id="student-pin-input" inputmode="numeric" maxlength="6" placeholder="• • • •"
+                       onkeydown="if(event.key==='Enter') verifyStudentPin()"
+                       class="w-full text-center text-2xl sm:text-3xl font-bold tracking-[0.45em] py-3 rounded-2xl border-2 border-slate-300 focus:border-blue-800 focus:ring-4 focus:ring-blue-100 focus:outline-none bg-slate-50">
+                <p id="student-pin-error" class="hidden text-rose-600 text-sm font-bold mt-2">
+                    ❌ الرَّقْمُ السِّرِّيُّ غَيْرُ صَحِيحٍ، تَأَكَّدْ مِنَ الرَّقْمِ المُعْطَى لَكَ مِنَ المُعَلِّمِ!
+                </p>
+            </div>
+
+            <!-- لوحة أرقام لمسية مناسبة للطلبة -->
+            <div class="grid grid-cols-3 gap-2 mb-4 max-w-[260px] mx-auto" dir="ltr">
+                <button type="button" onclick="appendStudentDigit('1')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">١</button>
+                <button type="button" onclick="appendStudentDigit('2')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٢</button>
+                <button type="button" onclick="appendStudentDigit('3')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٣</button>
+                <button type="button" onclick="appendStudentDigit('4')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٤</button>
+                <button type="button" onclick="appendStudentDigit('5')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٥</button>
+                <button type="button" onclick="appendStudentDigit('6')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٦</button>
+                <button type="button" onclick="appendStudentDigit('7')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٧</button>
+                <button type="button" onclick="appendStudentDigit('8')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٨</button>
+                <button type="button" onclick="appendStudentDigit('9')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٩</button>
+                <button type="button" onclick="clearStudentPin()" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-95 font-bold text-xs text-rose-700 border border-rose-200 transition">مَسْحٌ</button>
+                <button type="button" onclick="appendStudentDigit('0')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-blue-50 active:scale-95 font-bold text-lg text-slate-800 border border-slate-200 transition">٠</button>
+                <button type="button" onclick="backspaceStudentPin()" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-95 font-bold text-base text-slate-700 transition">⌫</button>
+            </div>
+
+            <button type="button" onclick="verifyStudentPin()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-700 text-white font-bold text-lg shadow-lg shadow-blue-900/25 active:scale-95 transition flex items-center justify-center gap-2">
+                <span>دُخُولٌ لِلْمِنَصَّةِ</span>
+                <span>🚀</span>
+            </button>
+
+            <!-- روابط سريعة في شاشة البداية: تثبيت التطبيق + دخول المعلم -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onclick="openInstallAppModal()" class="text-xs sm:text-sm font-bold text-blue-800 hover:text-blue-950 inline-flex items-center gap-1.5 transition">
+                    <span>📲</span>
+                    <span>تَثْبِيتُ التَّطْبِيقِ وَتَغْيِيرُ الصُّورَةِ</span>
+                </button>
+                <span class="text-slate-300">|</span>
+                <button type="button" onclick="openTeacherDirectFromLogin()" class="text-xs sm:text-sm font-bold text-slate-500 hover:text-amber-700 inline-flex items-center gap-1.5 transition">
+                    <span>🔐</span>
+                    <span>دُخُولُ المُعَلِّمِ لِإِدَارَةِ الرَّمْزِ وَالنُّصُوصِ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- الشريط العلوي الاحترافي (Header) -->
+    <!-- ===================================================================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- شعار وهوية "الأوائل مع أستاذ وائل للقراءة السريعة" -->
+            <div class="flex items-center gap-3.5">
+                <button type="button" onclick="openInstallAppModal()" class="relative group focus:outline-none" title="تثبيت التطبيق أو تغيير صورته">
+                    <img id="header-app-img" alt="شعار التطبيق" class="w-12 h-12 rounded-2xl shadow-md ring-2 ring-amber-400/40 group-hover:ring-blue-600 transition object-cover bg-blue-950" />
+                    <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-white text-blue-900 border border-slate-200 shadow-xs text-[10px] flex items-center justify-center">📷</span>
+                </button>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-display font-bold text-lg sm:text-xl md:text-2xl text-slate-900 leading-tight tracking-tight">
+                            الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ لِلْقِرَاءَةِ السَّرِيعَةِ
+                        </h1>
+                        <span id="cloud-sync-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                            📘 جَاهِزٌ لِلْقِرَاءَةِ
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                        مِنَصَّةُ تَنْمِيَةِ مَهَارَاتِ القِرَاءَةِ وَالِاسْتِيعَابِ لِلْمَرْحَلَةِ الِابْتِدَائِيَّةِ (مِنَ الأَوَّلِ إِلَى السَّادِسِ)
+                    </p>
+                </div>
+            </div>
+
+            <!-- أدوات الشريط العلوي: تثبيت التطبيق + لوحة المعلم + النجوم + الصوت + قفل الجلسة -->
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <!-- زر تثبيت التطبيق وتغيير صورته -->
+                <button id="install-app-btn" onclick="openInstallAppModal()"
+                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 transition active:scale-95 shadow-2xs"
+                        title="تثبيت التطبيق على الشاشة الرئيسية أو تغيير صورته">
+                    <span>📲</span>
+                    <span class="hidden md:inline">تَثْبِيتُ التَّطْبِيقِ</span>
+                </button>
+
+                <!-- زر بوابة المعلم المحمية برقم سري (1952) -->
+                <button id="teacher-gate-btn" onclick="handleTeacherGateClick()"
+                        class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95 shadow-2xs border bg-slate-900 text-amber-300 border-slate-700 hover:bg-slate-800"
+                        title="إعداد النصوص (خاص بالمعلم)">
+                    <span id="teacher-gate-icon">🔒</span>
+                    <span id="teacher-gate-label">إِعْدَادُ النُّصُوصِ (لِلْمُعَلِّمِ)</span>
+                </button>
+
+                <!-- عداد النجوم التشجيعي -->
+                <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200/90 px-3 py-1.5 rounded-xl shadow-2xs" title="نجوم التميز المكتسبة">
+                    <span class="text-lg">⭐</span>
+                    <span id="stars-count" class="font-bold text-amber-800 text-base sm:text-lg">0</span>
+                </div>
+
+                <!-- زر كتم/تشغيل المؤثرات الصوتية -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition active:scale-95 border border-slate-200/80" title="تفعيل أو كتم الصوت">
+                    <span id="sound-icon" class="text-base sm:text-lg">🔊</span>
+                </button>
+
+                <!-- زر قفل الجلسة والعودة لبوابة الطلبة -->
+                <button onclick="lockStudentSession()" class="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 transition active:scale-95 border border-rose-200/80" title="قفل الشاشة والعودة لبوابة دخول الطلبة">
+                    <span class="text-base sm:text-lg">🚪</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- شريط وضع المعلم النشط (يظهر فقط بعد إدخال الرقم السري 1952) -->
+    <!-- ===================================================================== -->
+    <div id="teacher-active-banner" class="hidden bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border-b border-amber-300/80 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-amber-950 text-xs sm:text-sm font-bold">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-slate-950 text-xs">✓</span>
+                <span>وَضْعُ المُعَلِّمِ مُفَعَّلٌ — يُمْكِنُكَ إِضَافَةُ النُّصُوصِ أَوْ حَذْفُهَا أَوْ تَغْيِيرُ رَقْمِ الطَّلَبَةِ وَتَعْمِيمُهُ لِلْجَمِيعِ.</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="openAddTextModal()" class="text-xs sm:text-sm font-bold bg-blue-900 hover:bg-blue-800 text-white px-3 py-1.5 rounded-xl transition active:scale-95 shadow-xs">
+                    ➕ إِضَافَةُ نَصٍّ جَدِيدٍ
+                </button>
+                <button onclick="openStudentPinSettingsModal()" class="text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 px-3 py-1.5 rounded-xl transition active:scale-95">
+                    🔑 رَمْزُ الطَّلَبَةِ
+                </button>
+                <button onclick="restoreDefaultStories()" class="text-xs sm:text-sm font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl transition active:scale-95">
+                    🔄 اسْتِعَادَةُ الِافْتِرَاضِيِّ
+                </button>
+                <button onclick="lockTeacherMode()" class="text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl transition active:scale-95">
+                    🔒 قَفْلُ وَضْعِ المُعَلِّمِ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- المحتوى الرئيسي للتطبيق (Main Workspace) -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+        <!-- 1. اختيار الصف الدراسي (من الأول إلى السادس الابتدائي) -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-slate-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-900 inline-flex items-center justify-center text-sm">🎒</span>
+                    <span>١. اخْتَرِ الصَّفَّ الدِّرَاسِيَّ:</span>
+                </h2>
+                <span id="grade-badge" class="text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200">
+                    الصف الأول الابتدائي
+                </span>
+            </div>
+            
+            <!-- أزرار الصفوف الستة -->
+            <div id="grades-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <!-- يتم توليدها تلقائياً بالجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- 2. اختيار القصة أو النص المناسب للصف + أزرار المعلم لإضافة/حذف النصوص -->
+        <section class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-slate-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 inline-flex items-center justify-center text-sm">📖</span>
+                    <span>٢. اخْتَرِ النَّصَّ القِرَائِيَّ:</span>
+                </h2>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="openAddTextModal()" class="text-xs sm:text-sm font-bold text-white bg-blue-900 hover:bg-blue-800 px-3.5 py-1.5 rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-xs">
+                        <span>➕</span>
+                        <span>إِضَافَةُ نَصٍّ (لِلْمُعَلِّمِ)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- قائمة النصوص المتاحة للصف المختار مع إمكانية الحذف للمعلم -->
+            <div id="stories-list" class="flex flex-wrap gap-2.5">
+                <!-- يتم توليدها تلقائياً -->
+            </div>
+        </section>
+
+        <!-- 3. منصة القراءة التفاعلية (Reading Stage) -->
+        <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-slate-200/90 relative overflow-hidden">
+            <!-- شريط علوي داخل المنصة: وضع العرض + عدد الكلمات + حجم الخط -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <!-- التبديل بين وضع الوميض السريع ووضع التتبع المضيء -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200/70">
+                    <button id="mode-rsvp-btn" onclick="setReadingMode('rsvp')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-blue-900 shadow-xs">
+                        ⚡ الوَمِيضُ السَّرِيعُ
+                    </button>
+                    <button id="mode-highlight-btn" onclick="setReadingMode('highlight')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                        🔦 التَّتَبُّعُ المُضِيءُ
+                    </button>
+                </div>
+
+                <!-- خيارات إضافية: عدد الكلمات في كل ومضة + حجم خط النسخ -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div id="chunk-control" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm border border-slate-200/70">
+                        <span class="px-2 text-slate-600 font-bold">الكَلِمَاتُ:</span>
+                        <button onclick="setChunkSize(1)" id="chunk-1" class="px-2.5 py-1 rounded-lg font-bold bg-blue-900 text-white">١</button>
+                        <button onclick="setChunkSize(2)" id="chunk-2" class="px-2.5 py-1 rounded-lg font-bold text-slate-700 hover:bg-slate-200">٢</button>
+                        <button onclick="setChunkSize(3)" id="chunk-3" class="px-2.5 py-1 rounded-lg font-bold text-slate-700 hover:bg-slate-200">٣</button>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+                        <button onclick="changeFontSize(-1)" class="w-8 h-8 rounded-lg font-bold text-slate-700 hover:bg-white transition" title="تصغير خط النسخ">أ-</button>
+                        <button onclick="changeFontSize(1)" class="w-8 h-8 rounded-lg font-bold text-slate-700 hover:bg-white transition" title="تكبير خط النسخ">أ+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم البصري -->
+            <div class="mt-4">
+                <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-600 mb-1.5">
+                    <span id="story-title-display" class="text-blue-950 font-bold">عُنْوَانُ النَّصِّ</span>
+                    <span id="progress-text">0 / 0 كَلِمَة</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-blue-800 via-blue-600 to-amber-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- شاشة العرض المركزية بخط النسخ -->
+            <div id="reading-stage" class="my-5 min-h-[240px] sm:min-h-[280px] rounded-3xl bg-gradient-to-b from-slate-50 to-blue-50/30 border-2 border-slate-200/90 flex flex-col items-center justify-center p-6 sm:p-8 relative transition-all shadow-inner">
+                
+                <!-- مؤشر العد التنازلي قبل البدء (3.. 2.. 1..) -->
+                <div id="countdown-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-xs rounded-3xl flex flex-col items-center justify-center z-10">
+                    <span class="text-base sm:text-lg font-bold text-slate-500 mb-2">اسْتَعِدَّ لِلْقِرَاءَةِ...</span>
+                    <span id="countdown-number" class="font-display font-bold text-7xl text-blue-900 animate-bounce">٣</span>
+                </div>
+
+                <!-- وضع 1: الوميض السريع (RSVP) بخط النسخ الواضح -->
+                <div id="rsvp-container" class="text-center w-full flex flex-col items-center justify-center">
+                    <div class="w-20 h-1 bg-amber-400/70 rounded-full mb-4"></div>
+                    <p id="rsvp-word" class="rsvp-word-box font-bold text-4xl sm:text-6xl text-slate-900 select-none transition-transform duration-75">
+                        اضْغَطْ ابْدَأْ
+                    </p>
+                    <div class="w-20 h-1 bg-amber-400/70 rounded-full mt-4"></div>
+                </div>
+
+                <!-- وضع 2: التتبع المضيء للفقرة الكاملة بخط النسخ -->
+                <div id="highlight-container" class="hidden w-full text-right highlight-paragraph text-2xl sm:text-3xl font-normal text-slate-400 select-none flex flex-wrap gap-x-2.5 gap-y-2.5">
+                    <!-- يتم ملء الكلمات هنا -->
+                </div>
+            </div>
+
+            <!-- أزرار التحكم بالتشغيل (ابدأ / إيقاف مؤقت / إعادة) -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="play-pause-btn" onclick="togglePlay()" class="flex-1 sm:flex-initial min-w-[190px] bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-700 text-white font-bold text-lg sm:text-xl py-3.5 px-8 rounded-2xl shadow-lg shadow-blue-900/20 transition transform active:scale-95 flex items-center justify-center gap-2.5">
+                    <span id="play-icon">▶️</span>
+                    <span id="play-text">ابْدَأِ القِرَاءَةَ</span>
+                </button>
+
+                <button onclick="resetReading()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base sm:text-lg py-3.5 px-6 rounded-2xl transition active:scale-95 flex items-center justify-center gap-2 border border-slate-200">
+                    <span>🔄</span>
+                    <span>إِعَادَةٌ</span>
+                </button>
+
+                <button onclick="openQuizModal()" id="quick-quiz-btn" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-base sm:text-lg py-3.5 px-6 rounded-2xl transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>🧠</span>
+                    <span>اخْتِبَارُ الفَهْمِ</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. لوحة التحكم بالسرعات المناسبة للمرحلة الابتدائية (30 / 60 / 90 / 120) -->
+        <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-xs border border-slate-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 class="font-bold text-base sm:text-lg text-slate-800 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 inline-flex items-center justify-center text-sm">🚀</span>
+                    <span>٣. اخْتَرْ سُرْعَةَ القِرَاءَةِ:</span>
+                </h2>
+                <div class="bg-blue-50 border border-blue-200 px-4 py-1.5 rounded-2xl flex items-center gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-blue-800">السُّرْعَةُ الحَالِيَّةُ:</span>
+                    <span id="wpm-display" class="font-bold text-lg sm:text-xl text-blue-950">30</span>
+                    <span class="text-xs font-bold text-blue-700">كَلِمَة / دَقِيقَة</span>
+                </div>
+            </div>
+
+            <!-- أزرار السرعات الجاهزة (٣٠ سلحفاة، ٦٠ أرنب، ٩٠ حصان، ١٢٠ صاروخ) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+                <button onclick="setSpeed(30)" id="preset-30" class="speed-preset-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-slate-50/70 transition flex flex-col items-center gap-1 active:scale-95">
+                    <span class="text-3xl">🐢</span>
+                    <span class="font-bold text-slate-800 text-base">سُلَحْفَاةٌ (تَأَنِّي)</span>
+                    <span class="text-xs font-bold text-slate-500">٣٠ كَلِمَة/د</span>
+                </button>
+
+                <button onclick="setSpeed(60)" id="preset-60" class="speed-preset-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-blue-400 bg-slate-50/70 transition flex flex-col items-center gap-1 active:scale-95">
+                    <span class="text-3xl">🐇</span>
+                    <span class="font-bold text-slate-800 text-base">أَرْنَبٌ (مُتَوَسِّطٌ)</span>
+                    <span class="text-xs font-bold text-slate-500">٦٠ كَلِمَة/د</span>
+                </button>
+
+                <button onclick="setSpeed(90)" id="preset-90" class="speed-preset-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-50/70 transition flex flex-col items-center gap-1 active:scale-95">
+                    <span class="text-3xl">🐎</span>
+                    <span class="font-bold text-slate-800 text-base">حِصَانٌ (سَرِيعٌ)</span>
+                    <span class="text-xs font-bold text-slate-500">٩٠ كَلِمَة/د</span>
+                </button>
+
+                <button onclick="setSpeed(120)" id="preset-120" class="speed-preset-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-rose-400 bg-slate-50/70 transition flex flex-col items-center gap-1 active:scale-95">
+                    <span class="text-3xl">🚀</span>
+                    <span class="font-bold text-slate-800 text-base">صَارُوخٌ (الأَوَائِلُ)</span>
+                    <span class="text-xs font-bold text-slate-500">١٢٠ كَلِمَة/د</span>
+                </button>
+            </div>
+
+            <!-- شريط التمرير للتحكم الدقيق بالسرعة -->
+            <div class="flex items-center gap-4 px-2">
+                <span class="text-xs font-bold text-slate-500">أَبْطَأُ (٢٠)</span>
+                <input type="range" id="speed-slider" min="20" max="150" step="5" value="30" oninput="setSpeed(this.value)" class="flex-1">
+                <span class="text-xs font-bold text-slate-500">أَسْرَعُ (١٥٠)</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="text-center py-5 text-xs sm:text-sm text-slate-500 border-t border-slate-200/60 bg-white/60 mt-4">
+        الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ لِلْقِرَاءَةِ السَّرِيعَةِ — جَمِيعُ الحُقُوقِ مَحْفُوظَةٌ ✨
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تثبيت التطبيق وتغيير صورته (Install PWA & Custom App Icon Modal) -->
+    <!-- ===================================================================== -->
+    <div id="install-app-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-pop my-auto">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center text-xl">📲</span>
+                    <div>
+                        <h3 class="font-bold text-lg sm:text-xl text-slate-900">تَثْبِيتُ التَّطْبِيقِ وَصُورَتُهُ</h3>
+                        <p class="text-xs text-slate-500">ثَبِّتِ التَّطْبِيقَ عَلَى جِهَازِكَ وَخَصِّصْ أَيْقُونَتَهُ</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallAppModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <!-- معاينة حية لشكل التطبيق على الشاشة الرئيسية للجوال -->
+            <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 rounded-2xl p-4 mb-4 text-center text-white shadow-inner border border-slate-700">
+                <span class="inline-block text-[11px] font-bold text-amber-300 bg-white/10 px-3 py-0.5 rounded-full mb-3">
+                    مُعَايَنَةُ أَيْقُونَةِ التَّطْبِيقِ عَلَى الشَّاشَةِ الرَّئِيسِيَّةِ 📱
+                </span>
+                <div class="flex flex-col items-center justify-center">
+                    <img id="preview-app-img" alt="معاينة أيقونة التطبيق" class="w-20 h-20 rounded-[22px] shadow-xl ring-2 ring-white/30 mb-2 object-cover bg-blue-950" />
+                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-wide">
+                        الأَوَائِلُ لِلْقِرَاءَةِ السَّرِيعَةِ
+                    </span>
+                </div>
+            </div>
+
+            <!-- قسم تغيير صورة التطبيق -->
+            <div class="mb-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                <label class="block text-sm font-bold text-slate-800 mb-2">
+                    🖼️ تَغْيِيرُ صُورَةِ وَأَيْقُونَةِ التَّطْبِيقِ:
+                </label>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <label class="flex-1 min-w-[160px] cursor-pointer py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm text-center transition shadow-xs flex items-center justify-center gap-1.5">
+                        <span>📁</span>
+                        <span>اخْتِيَارُ صُورَةٍ مِنَ الجِهَازِ</span>
+                        <input type="file" id="app-icon-file-input" accept="image/*" onchange="handleAppIconUpload(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="resetDefaultAppIcon()" class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm transition">
+                        🔄 الشِّعَارُ الأَسَاسِيُّ
+                    </button>
+                </div>
+
+                <!-- أيقونات جاهزة سريعة الاختيار -->
+                <div class="text-xs font-bold text-slate-500 mb-1.5">أَوِ اخْتَرْ أَيْقُونَةً جَاهِزَةً:</div>
+                <div class="grid grid-cols-4 gap-2">
+                    <button type="button" onclick="selectPresetAppIcon('royal')" class="p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 flex flex-col items-center gap-1 transition">
+                        <span class="text-2xl">📘</span>
+                        <span class="text-[11px] font-bold text-slate-700">الكِتَابُ</span>
+                    </button>
+                    <button type="button" onclick="selectPresetAppIcon('rocket')" class="p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 flex flex-col items-center gap-1 transition">
+                        <span class="text-2xl">🚀</span>
+                        <span class="text-[11px] font-bold text-slate-700">الصَّارُوخُ</span>
+                    </button>
+                    <button type="button" onclick="selectPresetAppIcon('star')" class="p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 flex flex-col items-center gap-1 transition">
+                        <span class="text-2xl">🌟</span>
+                        <span class="text-[11px] font-bold text-slate-700">النَّجْمُ</span>
+                    </button>
+                    <button type="button" onclick="selectPresetAppIcon('owl')" class="p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 flex flex-col items-center gap-1 transition">
+                        <span class="text-2xl">🦉</span>
+                        <span class="text-[11px] font-bold text-slate-700">الذَّكِيُّ</span>
+                    </button>
+                </div>
+                <p id="app-icon-feedback" class="hidden text-emerald-700 text-xs font-bold mt-2 text-center"></p>
+            </div>
+
+            <!-- زر التثبيت المباشر (إذا دعمه المتصفح) + خطوات التثبيت اليدوي -->
+            <div class="space-y-2.5">
+                <button id="native-install-btn" onclick="triggerNativeInstall()" class="hidden w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-base shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                    <span>⬇️</span>
+                    <span>تَثْبِيتُ التَّطْبِيقِ الآنَ بِنَقْرَةٍ وَاحِدَةٍ</span>
+                </button>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs sm:text-sm text-amber-950 space-y-1.5 leading-relaxed">
+                    <div class="font-bold text-amber-900">📌 طَرِيقَةُ التَّثْبِيتِ كَتَطْبِيقٍ مُسْتَقِلٍّ عَلَى جِهَازِكَ:</div>
+                    <div>• <strong>الأَنْدْرُويِدُ وَالكُمْبِيُوتَرُ (Chrome):</strong> اضْغَطْ عَلَى قَائِمَةِ المُتَصَفِّحِ <strong>(⋮)</strong> ثُمَّ اخْتَرْ <strong>«تَثْبِيتُ التَّطْبِيقِ»</strong> أَوْ <strong>«الإِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ»</strong>.</div>
+                    <div>• <strong>الآيْفُونُ وَالآيْبَادُ (Safari):</strong> اضْغَطْ عَلَى زِرِّ المُشَارَكَةِ <strong>(⬆️)</strong> فِي الأَسْفَلِ ثُمَّ اخْتَرْ <strong>«إِضَافَةٌ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ»</strong>.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة الرقم السري للمعلم (Teacher PIN Modal - 1952) -->
+    <!-- ===================================================================== -->
+    <div id="teacher-pin-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div id="pin-modal-card" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-pop text-center">
+            <div class="w-16 h-16 rounded-2xl bg-blue-950 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-3 shadow-md">
+                🔐
+            </div>
+            <h3 class="font-bold text-xl text-slate-900 mb-1">بَوَّابَةُ المُعَلِّمِ لإِعْدَادِ النُّصُوصِ</h3>
+            <p class="text-sm text-slate-500 mb-4">أَدْخِلِ الرَّقْمَ السِّرِّيَّ لِلْمُعَلِّمِ لِلْمُتَابَعَةِ</p>
+
+            <!-- حقل إدخال الرقم السري -->
+            <div class="mb-3">
+                <input type="password" id="teacher-pin-input" inputmode="numeric" maxlength="6" placeholder="••••"
+                       onkeydown="if(event.key==='Enter') verifyTeacherPin()"
+                       class="w-full text-center text-2xl font-bold tracking-[0.5em] py-3 rounded-2xl border-2 border-slate-300 focus:border-blue-800 focus:outline-none bg-slate-50">
+                <p id="pin-error-msg" class="hidden text-rose-600 text-xs font-bold mt-2">
+                    ❌ الرَّقْمُ السِّرِّيُّ غَيْرُ صَحِيحٍ، حَاوِلْ مَرَّةً أُخْرَى!
+                </p>
+            </div>
+
+            <!-- لوحة أرقام لمسية سريعة -->
+            <div class="grid grid-cols-3 gap-2 mb-4" dir="ltr">
+                <button type="button" onclick="appendPinDigit('1')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">١</button>
+                <button type="button" onclick="appendPinDigit('2')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٢</button>
+                <button type="button" onclick="appendPinDigit('3')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٣</button>
+                <button type="button" onclick="appendPinDigit('4')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٤</button>
+                <button type="button" onclick="appendPinDigit('5')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٥</button>
+                <button type="button" onclick="appendPinDigit('6')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٦</button>
+                <button type="button" onclick="appendPinDigit('7')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٧</button>
+                <button type="button" onclick="appendPinDigit('8')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٨</button>
+                <button type="button" onclick="appendPinDigit('9')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٩</button>
+                <button type="button" onclick="clearPinInput()" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 font-bold text-xs text-rose-700 transition">مَسْحٌ</button>
+                <button type="button" onclick="appendPinDigit('0')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٠</button>
+                <button type="button" onclick="backspacePinInput()" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 font-bold text-base text-slate-700 transition">⌫</button>
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" onclick="verifyTeacherPin()" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-2xl shadow-md transition active:scale-95">
+                    تَأْكِيدُ الدُّخُولِ ✓
+                </button>
+                <button type="button" onclick="closeTeacherPinModal()" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition">
+                    إِلْغَاءٌ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة إعداد وتغيير الرقم السري للطلبة (Student PIN Settings Modal) -->
+    <!-- ===================================================================== -->
+    <div id="student-pin-settings-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-pop text-center">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-900 flex items-center justify-center text-3xl mx-auto mb-3">
+                🔑
+            </div>
+            <h3 class="font-bold text-xl text-slate-900 mb-1">إِصْدَارُ وَإِعْدَادُ رَمْزِ دُخُولِ الطَّلَبَةِ</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mb-4">الرَّقْمُ السِّرِّيُّ لَا يَظْهَرُ لِلطَّلَبَةِ، وَتُعْطِيهِ لَهُمْ أَنْتَ لِلدُّخُولِ</p>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-4">
+                <div class="text-xs font-bold text-slate-500 mb-1">الرَّقْمُ السِّرِّيُّ المُعْتَمَدُ حَالِيًّا لِلطَّلَبَةِ:</div>
+                <div class="flex items-center justify-center gap-3">
+                    <span id="current-student-pin-display" class="text-2xl font-bold tracking-[0.3em] text-blue-950">1234</span>
+                    <button type="button" onclick="copyStudentPinForClass()" class="text-xs font-bold bg-blue-100 hover:bg-blue-200 text-blue-900 px-3 py-1.5 rounded-xl transition active:scale-95">
+                        📋 نَسْخُ الرَّقْمِ
+                    </button>
+                </div>
+                <p id="pin-copied-feedback" class="hidden text-emerald-700 text-xs font-bold mt-1.5">✅ تَمَّ نَسْخُ الرَّقْمِ لِمُشَارَكَتِهِ مَعَ الطَّلَبَةِ!</p>
+            </div>
+
+            <div class="mb-4 text-right">
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="text-sm font-bold text-slate-700">تَعْيِينُ رَقْمٍ سِرِّيٍّ جَدِيدٍ (٤ - ٦ أَرْقَامٍ):</label>
+                    <button type="button" onclick="generateRandomStudentPin()" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 transition">
+                        🎲 تَوْلِيدُ رَقْمٍ عَشْوَائِيٍّ
+                    </button>
+                </div>
+                <input type="text" id="new-student-pin-input" inputmode="numeric" maxlength="6" placeholder="مِثَال: 4520"
+                       class="w-full text-center text-xl font-bold tracking-[0.3em] py-2.5 rounded-2xl border-2 border-slate-300 focus:border-blue-800 focus:outline-none">
+                <p id="new-student-pin-error" class="hidden text-rose-600 text-xs font-bold mt-1.5">
+                    ⚠️ يَجِبُ إِدْخَالُ أَرْقَامٍ فَقَطْ (مِنْ ٤ إِلَى ٦ أَرْقَامٍ).
+                </p>
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" onclick="saveNewStudentPin()" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-2xl shadow-md transition active:scale-95">
+                    حِفْظُ وَاعْتِمَادُ الرَّقْمِ ✓
+                </button>
+                <button type="button" onclick="closeStudentPinSettingsModal()" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition">
+                    إِغْلَاقٌ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة اختبار الفهم السريع والنتيجة (Quiz & Celebration Modal) -->
+    <!-- ===================================================================== -->
+    <div id="quiz-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 animate-pop relative my-auto">
+            <button onclick="closeQuizModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+            
+            <div class="text-center mb-5">
+                <div id="modal-emoji" class="text-5xl mb-2">🏆</div>
+                <h3 id="modal-title" class="font-bold text-2xl text-slate-900">أَحْسَنْتَ يَا بَطَلَ الأَوَائِلِ!</h3>
+                <p id="modal-subtitle" class="text-slate-600 text-sm sm:text-base mt-1">أَجِبْ عَنِ السُّؤَالِ التَّالِي لِتَحْصُلَ عَلَى نُجُومٍ إِضَافِيَّةٍ:</p>
+            </div>
+
+            <div id="quiz-questions-container" class="space-y-4">
+                <!-- الأسئلة تظهر هنا بخط النسخ -->
+            </div>
+
+            <div id="quiz-result-box" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                <p id="quiz-result-text" class="font-bold text-emerald-900 text-lg"></p>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+                <button id="submit-quiz-btn" onclick="submitQuiz()" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-3.5 rounded-2xl shadow-md transition active:scale-95">
+                    تَحَقَّقْ مِنَ الإِجَابَةِ ✨
+                </button>
+                <button onclick="closeQuizModal()" class="px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl transition">
+                    إِغْلَاقٌ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة إضافة نص جديد بخط النسخ (للمعلم فقط) -->
+    <!-- ===================================================================== -->
+    <div id="custom-text-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-pop my-auto">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-blue-900 text-amber-300 flex items-center justify-center text-lg">✍️</span>
+                    <h3 class="font-bold text-xl text-slate-900">إِضَافَةُ نَصٍّ جَدِيدٍ لِلطَّلَبَةِ</h3>
+                </div>
+                <button onclick="closeCustomModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">الصَّفُّ الدِّرَاسِيُّ:</label>
+                        <select id="new-story-grade" class="naskh-text w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 focus:border-blue-800 focus:outline-none text-base bg-white">
+                            <option value="1">الصف الأول الابتدائي</option>
+                            <option value="2">الصف الثاني الابتدائي</option>
+                            <option value="3">الصف الثالث الابتدائي</option>
+                            <option value="4">الصف الرابع الابتدائي</option>
+                            <option value="5">الصف الخامس الابتدائي</option>
+                            <option value="6">الصف السادس الابتدائي</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">عُنْوَانُ النَّصِّ:</label>
+                        <input type="text" id="custom-title-input" placeholder="مِثَال: دَرْسُ القِرَاءَةِ..." class="naskh-text w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 focus:border-blue-800 focus:outline-none text-base">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">مُحْتَوَى النَّصِّ (بِخَطِّ النَّسْخِ المَشْكُولِ):</label>
+                    <textarea id="custom-text-input" rows="4" placeholder="اكْتُبْ أَوِ الْصِقِ النَّصَّ هُنَا..." class="naskh-text w-full px-4 py-3 rounded-2xl border border-slate-300 focus:border-blue-800 focus:outline-none text-lg leading-loose"></textarea>
+                </div>
+
+                <!-- قسم اختياري لإضافة سؤال فهم سريع للنص الجديد -->
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
+                    <div class="text-xs sm:text-sm font-bold text-blue-900">🧠 سُؤَالُ فَهْمٍ سَرِيعٍ (اخْتِيَارِيٌّ):</div>
+                    <input type="text" id="custom-q-input" placeholder="السُّؤَالُ (مِثَال: مَاذَا تَعَلَّمْنَا مِنَ النَّصِّ؟)" class="naskh-text w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="custom-opt-0" placeholder="الإِجَابَةُ الصَّحِيحَةُ ✓" class="naskh-text w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/40 text-sm">
+                        <input type="text" id="custom-opt-1" placeholder="خِيَارٌ ثَانٍ" class="naskh-text w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                        <input type="text" id="custom-opt-2" placeholder="خِيَارٌ ثَالِثٌ" class="naskh-text w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                    </div>
+                </div>
+
+                <p id="custom-error-msg" class="hidden text-rose-600 text-sm font-bold">⚠️ يُرْجَى كِتَابَةُ عُنْوَانٍ وَنَصٍّ قَبْلَ الحِفْظِ.</p>
+
+                <div class="flex gap-3 pt-1">
+                    <button onclick="saveAndUseCustomText()" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-2xl shadow-md transition active:scale-95">
+                        حِفْظُ وَعَرْضُ النَّصِّ لِلْجَمِيعِ ✨
+                    </button>
+                    <button onclick="closeCustomModal()" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition">
+                        إِلْغَاءٌ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تأكيد حذف نص (بديل آمن لـ confirm) -->
+    <!-- ===================================================================== -->
+    <div id="delete-confirm-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-pop text-center">
+            <div class="text-4xl mb-2">🗑️</div>
+            <h3 class="font-bold text-xl text-slate-900 mb-2">حَذْفُ النَّصِّ القِرَائِيِّ</h3>
+            <p id="delete-confirm-text" class="naskh-text text-slate-600 text-base mb-5 leading-relaxed">
+                هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ حَذْفِ هَذَا النَّصِّ؟
+            </p>
+            <div class="flex gap-3">
+                <button onclick="confirmDeleteStory()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-2xl shadow-md transition active:scale-95">
+                    نَعَمْ، احْذِفِ النَّصَّ
+                </button>
+                <button onclick="closeDeleteModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition">
+                    تَرَاجُعٌ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي للتطبيق (سريع الفتح ومستقل تماماً عن أي تأخير شبكي) -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * قاعدة البيانات الافتراضية الشاملة: الحروف والكلمات الثلاثية + نصوص المنهج السعودي (لغتي) + القصص الإثرائية لكل صف دراسي
+         */
+        const DEFAULT_CURRICULUM_DATA = {
+            1: {
+                name: "الأول الابتدائي",
+                shortName: "أول ابتدائي",
+                defaultWpm: 30,
+                stories: [
+                    {
+                        title: "الحُرُوفُ الهِجَائِيَّةُ (أ - ي)",
+                        text: "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي",
+                        questions: [
+                            {
+                                q: "مَا هُوَ أَوَّلُ حَرْفٍ فِي الحُرُوفِ الهِجَائِيَّةِ؟",
+                                options: ["أ", "ب", "ي"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الحُرُوفُ بِالحَرَكَاتِ (فَتْحَة - ضَمَّة - كَسْرَة)",
+                        text: "أَ أُ إِ بَ بُ بِ تَ تُ تِ ثَ ثُ ثِ جَ جُ جِ حَ حُ حِ خَ خُ خِ دَ دُ دِ رَ رُ رِ سَ سُ سِ",
+                        questions: [
+                            {
+                                q: "كَيْفَ نَنْطِقُ حَرْفَ البَاءِ مَعَ الفَتْحَةِ؟",
+                                options: ["بَ", "بُ", "بِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "حُرُوفُ لُغَتِي (حَسَبَ تَرْتِيبِ المَنْهَجِ السُّعُودِيِّ)",
+                        text: "مَ بَ لَ دَ نَ رَ صَ فَ سَ قَ تَ حَ أَ طَ زَ و جَ شَ ضَ عَ كَ خَ يَ ذَ هـ ثَ غَ ظَ",
+                        questions: [
+                            {
+                                q: "مَا أَوَّلُ حَرْفٍ نَدْرُسُهُ فِي كِتَابِ لُغَتِي لِلصَّفِّ الأَوَّلِ؟",
+                                options: ["مَ", "ظَ", "غَ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الكَلِمَاتُ الثُّلَاثِيَّةُ بِالفَتْحِ (١)",
+                        text: "أَكَلَ شَرِبَ كَتَبَ قَرَأَ ذَهَبَ رَجَعَ جَلَسَ وَقَفَ فَتَحَ غَلَقَ",
+                        questions: [
+                            {
+                                q: "كَمْ حَرْفًا فِي كَلِمَةِ (كَتَبَ)؟",
+                                options: ["ثَلَاثَةُ حُرُوفٍ", "حَرْفَانِ", "خَمْسَةُ حُرُوفٍ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الكَلِمَاتُ الثُّلَاثِيَّةُ بِالفَتْحِ (٢)",
+                        text: "رَسَمَ لَعِبَ سَجَدَ رَكَعَ حَمِدَ شَكَرَ نَجَحَ فَرِحَ ضَحِكَ سَمِعَ",
+                        questions: [
+                            {
+                                q: "اخْتَرِ الكَلِمَةَ الثُّلَاثِيَّةَ الصَّحِيحَةَ:",
+                                options: ["نَجَحَ", "المَدْرَسَةُ", "الطَّائِرَةُ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الكَلِمَاتُ الثُّلَاثِيَّةُ (أَسْمَاءٌ مَشْكُولَةٌ)",
+                        text: "قَلَمٌ كِتَابٌ بَيْتٌ بَابٌ شَمْسٌ قَمَرٌ بَحْرٌ نَهْرٌ جَبَلٌ شَجَرٌ",
+                        questions: [
+                            {
+                                q: "أَيُّ كَلِمَةٍ مِنَ الكَلِمَاتِ التَّالِيَةِ تَدُلُّ عَلَى مَا نَكْتُبُ بِهِ؟",
+                                options: ["قَلَمٌ", "بَحْرٌ", "قَمَرٌ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "أُسْرَتِي (مَنْهَجُ لُغَتِي)",
+                        text: "قَالَ فَوَّازٌ: أَنَا أُحِبُّ أُسْرَتِي. جَدِّي مِشْعَلٌ وَجَدَّتِي فَاطِمَةُ. أَبِي سَعْدٌ وَأُمِّي مَرْيَمُ. أُخْتِي نُورَةُ وَأَخِي يَاسِرٌ.",
+                        questions: [
+                            {
+                                q: "مَا اسْمُ جَدِّ فَوَّازٍ فِي النَّصِّ؟",
+                                options: ["مِشْعَلٌ", "سَعْدٌ", "يَاسِرٌ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "مَدْرَسَتِي (مَنْهَجُ لُغَتِي)",
+                        text: "قَالَ فَوَّازٌ: فِي مَدْرَسَتِي سَاحَةٌ وَاسِعَةٌ، وَفُصُولٌ فَسِيحَةٌ. أَدْرُسُ فِيهَا بِجِدٍّ، وَأَلْعَبُ مَعَ أَصْدِقَائِي فِي السَّاحَةِ.",
+                        questions: [
+                            {
+                                q: "أَيْنَ يَلْعَبُ فَوَّازٌ مَعَ أَصْدِقَائِهِ؟",
+                                options: ["فِي السَّاحَةِ", "فِي الشَّارِعِ", "فِي المَطْبَخِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "فَوَّازٌ وَشَهْرُ رَمَضَانَ (مَنْهَجُ لُغَتِي)",
+                        text: "عَلِمَتِ الأُسْرَةُ بِدُخُولِ شَهْرِ رَمَضَانَ، فَفَرِحَتْ. طَلَبَ فَوَّازٌ مِنْ أَبِيهِ أَنْ يَصُومَ مَعَهُمْ، فَقَالَ الأَبُ: مَا تَزَالُ صَغِيرًا يَا بُنَيَّ.",
+                        questions: [
+                            {
+                                q: "مَاذَا طَلَبَ فَوَّازٌ مِنْ أَبِيهِ؟",
+                                options: ["أَنْ يَصُومَ مَعَهُمْ", "أَنْ يُسَافِرَ", "أَنْ يَنَامَ مُبَكِّرًا"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الشَّجَرَةُ الحَزِينَةُ (مَنْهَجُ لُغَتِي)",
+                        text: "فِي يَوْمِ العِيدِ السَّعِيدِ، تَجَمَّعَ الأَطْفَالُ فِي الحَدِيقَةِ يَلْعَبُونَ، وَبَيْنَمَا كَانَتِ العَصَافِيرُ تَطِيرُ فَرِحَةً، لَاحَظَ أَحَدُ العَصَافِيرِ أَنَّ الشَّجَرَةَ تَبْكِي.",
+                        questions: [
+                            {
+                                q: "أَيْنَ تَجَمَّعَ الأَطْفَالُ يَوْمَ العِيدِ؟",
+                                options: ["فِي الحَدِيقَةِ", "فِي المَدْرَسَةِ", "فِي السُّوقِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "أُسْرَتِي السَّعِيدَةُ",
+                        text: "أَنَا أُحِبُّ أَبِي وَأُمِّي. نَحْنُ نَتَعَاوَنُ فِي البَيْتِ كُلَّ يَوْمٍ. أُسْرَتِي سَعِيدَةٌ وَمُتَحَابَّةٌ.",
+                        questions: [
+                            {
+                                q: "كَيْفَ تَعِيشُ الأُسْرَةُ فِي البَيْتِ؟",
+                                options: ["سَعِيدَةٌ وَمُتَحَابَّةٌ", "حَزِينَةٌ", "غَاضِبَةٌ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الْقِطُّ الصَّغِيرُ",
+                        text: "عِنْدِي قِطٌّ أَبْيَضُ صَغِيرٌ. يَشْرَبُ القِطُّ الحَلِيبَ الطَّازَجَ. يَلْعَبُ القِطُّ بِالكُرَةِ الحَمْرَاءِ.",
+                        questions: [
+                            {
+                                q: "مَا لَوْنُ القِطِّ الصَّغِيرِ؟",
+                                options: ["أَبْيَضُ", "أَسْوَدُ", "أَخْضَرُ"],
+                                answer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            2: {
+                name: "الثاني الابتدائي",
+                shortName: "ثاني ابتدائي",
+                defaultWpm: 60,
+                stories: [
+                    {
+                        title: "صِلَةُ الرَّحِمِ (مَنْهَجُ لُغَتِي)",
+                        text: "عِنْدَ عَوْدَةِ فَوَّازٍ وَنُورَةَ مِنَ المَدْرَسَةِ بِصُحْبَةِ أَبِيهِمَا، اسْتَمَعُوا إِلَى مُذِيعٍ يَقْرَأُ فِي الإِذَاعَةِ قَوْلَ الرَّسُولِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: مَنْ كَانَ يُؤْمِنُ بِاللهِ وَاليَوْمِ الآخِرِ فَلْيَصِلْ رَحِمَهُ.",
+                        questions: [
+                            {
+                                q: "إِلَى مَاذَا اسْتَمَعَ فَوَّازٌ وَنُورَةُ فِي السَّيَّارَةِ؟",
+                                options: ["إِلَى حَدِيثٍ نَبَوِيٍّ عَنْ صِلَةِ الرَّحِمِ", "إِلَى نَشْرَةِ الأَخْبَارِ", "إِلَى قِصَّةٍ خَيَالِيَّةٍ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الصَّدِيقَانِ (مَنْهَجُ لُغَتِي)",
+                        text: "دَعَا عَمَّارٌ صَدِيقَهُ خَالِدًا لِيَلْعَبَ مَعَهُ بِقِطَارِهِ الجَدِيدِ، وَطَلَبَ مِنْهُ أَنْ يَمْسِكَهُ حَتَّى يَنْتَهِيَ مِنْ تَرْكِيبِ القُضْبَانِ، لَكِنَّهُ سَقَطَ مِنْ يَدِهِ فَتَكَسَّرَ وَتَفَكَّكَتْ أَجْزَاؤُهُ.",
+                        questions: [
+                            {
+                                q: "بِمَاذَا لَعِبَ عَمَّارٌ وَصَدِيقُهُ خَالِدٌ؟",
+                                options: ["بِالقِطَارِ الجَدِيدِ", "بِالكُرَةِ", "بِالدَّرَّاجَةِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "عَلَمُ بِلَادِي (مَنْهَجُ لُغَتِي)",
+                        text: "جَلَسَ طَارِقٌ مَعَ نُورَةَ يَنْظُرَانِ إِلَى فَوَّازٍ وَهُوَ يَرْسُمُ عَلَمَ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ لِيُشَارِكَ فِي مَعْرِضِ اليَوْمِ الوَطَنِيِّ فِي مَدْرَسَتِهِ.",
+                        questions: [
+                            {
+                                q: "لِمَاذَا رَسَمَ فَوَّازٌ عَلَمَ المَمْلَكَةِ؟",
+                                options: ["لِيُشَارِكَ فِي مَعْرِضِ اليَوْمِ الوَطَنِيِّ", "لِيُعَلِّقَهُ فِي غُرْفَتِهِ", "لِيُهْدِيَهُ لِأَخِيهِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "آدَابُ الِاسْتِئْذَانِ (مَنْهَجُ لُغَتِي)",
+                        text: "طَلَبَ المُعَلِّمُ مِنْ تَلَامِيذِهِ التَّحَدُّثَ عَنْ آدَابِ الِاسْتِئْذَانِ، فَقَالَ حَازِمٌ: عِنْدَمَا أُرِيدُ الدُّخُولَ إِلَى غُرْفَةِ أَبِي وَأُمِّي أَسْتَأْذِنُ قَبْلَ الدُّخُولِ وَأَطْرُقُ البَابَ بِهُدُوءٍ.",
+                        questions: [
+                            {
+                                q: "مَاذَا نَفْعَلُ قَبْلَ الدُّخُولِ إِلَى الغُرْفَةِ؟",
+                                options: ["نَسْتَأْذِنُ وَنَطْرُقُ البَابَ بِهُدُوءٍ", "نَدْخُلُ مُبَاشَرَةً", "نَرْفَعُ أَصْوَاتَنَا"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "النَّحْلَةُ النَّشِيطَةُ",
+                        text: "تَطِيرُ النَّحْلَةُ النَّشِيطَةُ بَيْنَ الأَزْهَارِ المُلَوَّنَةِ كُلَّ صَبَاحٍ. تَجْمَعُ الرَّحِيقَ الحُلْوَ لِتَصْنَعَ لَنَا العَسَلَ اللَّذِيذَ وَالمُفِيدَ لِلْجِسْمِ.",
+                        questions: [
+                            {
+                                q: "مَاذَا تَصْنَعُ لَنَا النَّحْلَةُ مِنَ الرَّحِيقِ؟",
+                                options: ["العَسَلَ اللَّذِيذَ", "الحَلِيبَ", "العَصِيرَ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "حَدِيقَةُ المَدْرَسَةِ",
+                        text: "زَرَعَ التَّلَامِيذُ شَتْلَاتٍ صَغِيرَةً فِي حَدِيقَةِ المَدْرَسَةِ. يَسْقِي الأَطْفَالُ النَّبَاتَاتِ بِالمَاءِ كُلَّ يَوْمٍ حَتَّى تَكْبُرَ وَتُزْهِرَ بِجَمَالٍ.",
+                        questions: [
+                            {
+                                q: "بِمَاذَا يَسْقِي الأَطْفَالُ النَّبَاتَاتِ؟",
+                                options: ["بِالمَاءِ", "بِالرَّمْلِ", "بِالحَلِيبِ"],
+                                answer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            3: {
+                name: "الثالث الابتدائي",
+                shortName: "ثالث ابتدائي",
+                defaultWpm: 60,
+                stories: [
+                    {
+                        title: "عَادِلٌ فِي الطَّائِرَةِ (مَنْهَجُ لُغَتِي)",
+                        text: "دَخَلَ الوَالِدُ حَامِلًا فِي يَدِهِ تَذَاكِرَ السَّفَرِ، فَاسْتَقْبَلَتْهُ الأُسْرَةُ بِفَرَحٍ، وَأَسْرَعَ الجَمِيعُ لِتَجْهِيزِ حَقَائِبِهِمُ الكَبِيرَةِ اسْتِعْدَادًا لِلرِّحْلَةِ إِلَى مَدِينَةِ جَدَّةَ.",
+                        questions: [
+                            {
+                                q: "مَاذَا كَانَ يَحْمِلُ الوَالِدُ فِي يَدِهِ؟",
+                                options: ["تَذَاكِرَ السَّفَرِ", "كُتُبًا مَدْرَسِيَّةً", "هَدَايَا العِيدِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الرِّيَاضُ وَالمَلِكُ الشُّجَاعُ (مَنْهَجُ لُغَتِي)",
+                        text: "زَارَتْ نُورَةُ مَعَ أُسْرَتِهَا مَدِينَةَ الرِّيَاضِ، وَفِي الطَّرِيقِ سَأَلَتْ أَبَاهَا: لِمَ سُمِّيَتْ مَدِينَةُ الرِّيَاضِ بِهَذَا الِاسْمِ يَا أَبِي؟ قَالَ الوَالِدُ: سُمِّيَتْ بِذَلِكَ لِأَنَّهَا كَانَتْ رِيَاضًا خَضْرَاءَ كَثِيرَةَ البَسَاتِينِ وَالحَدَائِقِ.",
+                        questions: [
+                            {
+                                q: "لِمَاذَا سُمِّيَتْ مَدِينَةُ الرِّيَاضِ بِهَذَا الِاسْمِ؟",
+                                options: ["لِأَنَّهَا كَانَتْ رِيَاضًا خَضْرَاءَ كَثِيرَةَ البَسَاتِينِ", "لِكِبَرِ مِسَاحَتِهَا", "لِقُرْبِهَا مِنَ البَحْرِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "التَّعَاوُنُ (مَنْهَجُ لُغَتِي)",
+                        text: "فِي يَوْمِ البِيئَةِ العَالَمِيِّ طَلَبَ المُعَلِّمُ مِنْ تَلَامِيذِهِ المُشَارَكَةَ بِاقْتِرَاحَاتٍ يُحَافِظُونَ بِهَا عَلَى بِيئَةِ المَدْرَسَةِ، فَتَعَاوَنَ الجَمِيعُ فِي تَنْظِيفِ السَّاحَةِ وَزِرَاعَةِ الأَشْجَارِ.",
+                        questions: [
+                            {
+                                q: "فِي أَيِّ مُنَاسَبَةٍ تَعَاوَنَ التَّلَامِيذُ؟",
+                                options: ["فِي يَوْمِ البِيئَةِ العَالَمِيِّ", "فِي نِهَايَةِ العَامِ", "فِي يَوْمِ الرِّيَاضَةِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "جَابِرُ بْنُ حَيَّانَ أَبُو الكِيمْيَاءِ (مَنْهَجُ لُغَتِي)",
+                        text: "هُوَ أَبُو عَبْدِ اللهِ جَابِرُ بْنُ حَيَّانَ الكُوفِيُّ، كَانَ وَالِدُهُ صَيْدَلِيًّا مَارَسَ هَذِهِ المِهْنَةَ مُدَّةً طَوِيلَةً، فَكَانَ ذَلِكَ دَافِعًا لِشَغَفِ جَابِرٍ بِعِلْمِ الكِيمْيَاءِ وَابْتِكَارِ الوَرَقِ غَيْرِ القَابِلِ لِلِاحْتِرَاقِ.",
+                        questions: [
+                            {
+                                q: "بِمَاذَا لُقِّبَ العَالِمُ جَابِرُ بْنُ حَيَّانَ؟",
+                                options: ["أَبُو الكِيمْيَاءِ", "أَبُو الطِّبِّ", "أَبُو الفَلَكِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الأَمَانَةُ وَالصِّدْقُ",
+                        text: "وَجَدَ سَامِي مِحْفَظَةَ نُقُودٍ سَاقِطَةً فِي سَاحَةِ المَدْرَسَةِ. أَسْرَعَ سَامِي وَسَلَّمَهَا إِلَى مُدِيرِ المَدْرَسَةِ لِيُعِيدَهَا إِلَى صَاحِبِهَا، فَشَكَرَهُ الجَمِيعُ عَلَى أَمَانَتِهِ العَالِيَةِ.",
+                        questions: [
+                            {
+                                q: "إِلَى مَنْ سَلَّمَ سَامِي المِحْفَظَةَ؟",
+                                options: ["إِلَى مُدِيرِ المَدْرَسَةِ", "إِلَى حَارِسِ الحَدِيقَةِ", "أَخَذَهَا لِنَفْسِهِ"],
+                                answer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            4: {
+                name: "الرابع الابتدائي",
+                shortName: "رابع ابتدائي",
+                defaultWpm: 90,
+                stories: [
+                    {
+                        title: "مَدِينَتِي أَبْهَا (مَنْهَجُ لُغَتِي)",
+                        text: "اسْمِي مُهَنَّدٌ، وَأَنَا مِنْ مَدِينَةِ أَبْهَا جَنُوبَ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ، وَهِيَ مَدِينَةٌ سِيَاحِيَّةٌ مِنْ أَجْمَلِ مَصَايِفِ المَمْلَكَةِ، وَتُسَمَّى عَرُوسَ الجَبَلِ لِجَمَالِ طَبِيعَتِهَا وَاعْتِدَالِ جَوِّهَا.",
+                        questions: [
+                            {
+                                q: "بِمَاذَا تُسَمَّى مَدِينَةُ أَبْهَا؟",
+                                options: ["عَرُوسَ الجَبَلِ", "عَرُوسَ البَحْرِ", "لُؤْلُؤَةَ الصَّحْرَاءِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "مَجَالِسُ عِلْمٍ (مَنْهَجُ لُغَتِي)",
+                        text: "كَانَ الأَمِيرُ سَلْمَانُ بْنُ عَبْدِ العَزِيزِ أَمِيرًا لِمِنْطَقَةِ الرِّيَاضِ، وَكَانَ مَجْلِسُهُ مَفْتُوحًا لِلْعُلَمَاءِ وَالمُفَكِّرِينَ وَالمُوَاطِنِينَ، يَسْتَمِعُ فِيهِ إِلَى آرائِهِمْ وَيُشَجِّعُ عَلَى القِرَاءَةِ وَالمَعْرِفَةِ.",
+                        questions: [
+                            {
+                                q: "لِمَنْ كَانَ المَجْلِسُ مَفْتُوحًا؟",
+                                options: ["لِلْعُلَمَاءِ وَالمُفَكِّرِينَ وَالمُوَاطِنِينَ", "لِلتُّجَّارِ فَقَطْ", "لِلزُّوَّارِ الأَجَانِبِ فَقَطْ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "طَيْرٌ لَا يَطِيرُ (مَنْهَجُ لُغَتِي)",
+                        text: "كُلُّ الطُّيُورِ لَهَا أَجْنِحَةٌ وَرِيشٌ، وَلَكِنَّ قُدْرَتَهَا عَلَى الطَّيَرَانِ مُتَفَاوِتَةٌ؛ فَهُنَاكَ طُيُورٌ تَطِيرُ فِي الفَضَاءِ تَعْلُو وَتَهْبِطُ، وَهُنَاكَ طُيُورٌ لَا تَطِيرُ مِثْلَ النَّعَامِ وَطَائِرِ البِطْرِيقِ وَالطَّاوُوسِ.",
+                        questions: [
+                            {
+                                q: "أَيٌّ مِنَ الطُّيُورِ التَّالِيَةِ لَا يَطِيرُ؟",
+                                options: ["طَائِرُ البِطْرِيقِ", "الصَّقْرُ", "النَّسْرُ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "أَحَبُّ الأَعْمَالِ (مَنْهَجُ لُغَتِي)",
+                        text: "قَرَأَ طَلَالٌ حَدِيثًا شَرِيفًا لِلنَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَبِينُ فِيهِ أَنَّ أَحَبَّ النَّاسِ إِلَى اللهِ أَنْفَعُهُمْ لِلنَّاسِ، وَأَحَبَّ الأَعْمَالِ إِلَى اللهِ سُرُورٌ تُدْخِلُهُ عَلَى مُسْلِمٍ أَوْ تَكْشِفُ عَنْهُ كُرْبَةً.",
+                        questions: [
+                            {
+                                q: "مَنْ هُمْ أَحَبُّ النَّاسِ إِلَى اللهِ كَمَا وَرَدَ فِي النَّصِّ؟",
+                                options: ["أَنْفَعُهُمْ لِلنَّاسِ", "أَكْثَرُهُمْ مَالًا", "أَسْرَعُهُمْ جَرْيًا"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الْغَابَةُ وَالتَّعَاوُنُ",
+                        text: "اجْتَمَعَتْ حَيَوَانَاتُ الغَابَةِ لِتَنْظِيفِ مَجْرَى النَّهْرِ الصَّغِيرِ مِنَ الأَغْصَانِ المُتَسَاقِطَةِ. سَاعَدَ الفِيلُ بِخُرْطُومِهِ القَوِيِّ، وَنَقَلَتِ الطُّيُورُ الأَوْرَاقَ الجَافَّةَ، فَعَادَ المَاءُ صَافِيًا يَجْرِي بِسَلَامٍ.",
+                        questions: [
+                            {
+                                q: "كَيْفَ سَاعَدَ الفِيلُ فِي تَنْظِيفِ النَّهْرِ؟",
+                                options: ["بِخُرْطُومِهِ القَوِيِّ", "بِجَنَاحَيْهِ", "بِذَيْلِهِ الصَّغِيرِ"],
+                                answer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            5: {
+                name: "الخامس الابتدائي",
+                shortName: "خامس ابتدائي",
+                defaultWpm: 90,
+                stories: [
+                    {
+                        title: "أَخْلَاقُ المُؤْمِنِينَ (مَنْهَجُ لُغَتِي)",
+                        text: "يَتَحَلَّى المُؤْمِنُ الصَّادِقُ بِمَكَارِمِ الأَخْلَاقِ الَّتِي دَعَا إِلَيْهَا الإِسْلَامُ، فَيَجْتَنِبُ السُّخْرِيَةَ مِنَ الآخَرِينَ، وَيَصُونُ لِسَانَهُ عَنِ الغِيبَةِ وَالنَّمِيمَةِ، وَيُعَامِلُ النَّاسَ بِاللُّطْفِ وَالِاحْتِرَامِ وَالتَّوَاضُعِ.",
+                        questions: [
+                            {
+                                q: "بِمَاذَا يَتَحَلَّى المُؤْمِنُ الصَّادِقُ فِي مُعَامَلَتِهِ لِلنَّاسِ؟",
+                                options: ["بِاللُّطْفِ وَالِاحْتِرَامِ وَالتَّوَاضُعِ", "بِالسُّخْرِيَةِ", "بِالتَّكَبُّرِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الِاخْتِرَاعَاتُ المُبْتَكَرَةُ (مَنْهَجُ لُغَتِي)",
+                        text: "إِنَّ التَّقَدُّمَ العِلْمِيَّ الَّذِي يَشْهَدُهُ العَالَمُ اليَوْمَ هُوَ ثَمَرَةُ جُهُودِ عُلَمَاءَ وَمُخْتَرِعِينَ لَمْ يَسْتَسْلِمُوا لِلْفَشَلِ، بَلْ وَاصَلُوا البَحْثَ وَالتَّجْرِيبَ حَتَّى قَدَّمُوا لِلْبَشَرِيَّةِ اخْتِرَاعَاتٍ سَهَّلَتْ حَيَاتَهُمْ.",
+                        questions: [
+                            {
+                                q: "مَا سَبَبُ نَجَاحِ العُلَمَاءِ وَالمُخْتَرِعِينَ؟",
+                                options: ["عَدَمُ الِاسْتِسْلَامِ وَمُوَاصَلَةُ البَحْثِ وَالتَّجْرِيبِ", "الحَظُّ وَحْدَهُ", "التَّوَقُّفُ عِنْدَ أَوَّلِ خَطَأٍ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "وَطَنِي المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ (مَنْهَجُ لُغَتِي)",
+                        text: "وَطَنِي الحَبِيبُ المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ، مَهْبِطُ الوَحْيِ وَقِبْلَةُ المُسْلِمِينَ، يَضُمُّ الحَرَمَيْنِ الشَّرِيفَيْنِ فِي مَكَّةَ المُكَرَّمَةِ وَالمَدِينَةِ المُنَوَّرَةِ، وَيَشْهَدُ نَهْضَةً حَضَارِيَّةً وَتَنْمَوِيَّةً شَامِلَةً فِي جَمِيعِ المَجَالَاتِ.",
+                        questions: [
+                            {
+                                q: "مَاذَا يَضُمُّ وَطَنُنَا المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ؟",
+                                options: ["الحَرَمَيْنِ الشَّرِيفَيْنِ", "نَهْرَ النِّيلِ", "جِبَالَ الأَلْبِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "مُخْتَرِعُونَ وَمُكْتَشِفُونَ (مَنْهَجُ لُغَتِي)",
+                        text: "بَدَأَ تَارِيخُ الطَّيَرَانِ بِمُحَاوَلَةِ العَالِمِ العَرَبِيِّ عَبَّاسِ بْنِ فِرْنَاسَ الَّذِي صَنَعَ جَنَاحَيْنِ مِنَ الرِّيشِ وَقَفَزَ مِنْ مَكَانٍ مُرْتَفِعٍ، فَفَتَحَ بِذَلِكَ البَابَ أَمَامَ العُلَمَاءِ لِابْتِكَارِ الطَّائِرَاتِ الحَدِيثَةِ.",
+                        questions: [
+                            {
+                                q: "مَنِ العَالِمُ العَرَبِيُّ الَّذِي قَامَ بِأَوَّلِ مُحَاوَلَةٍ لِلطَّيَرَانِ؟",
+                                options: ["عَبَّاسُ بْنُ فِرْنَاسَ", "ابْنُ سِينَا", "الخُوَارِزْمِيُّ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الطَّاقَةُ المُتَجَدِّدَةُ",
+                        text: "تَتَّجِهُ دُوَلُ العَالَمِ الحَدِيثِ نَحْوَ اسْتِخْدَامِ الطَّاقَةِ النَّظِيفَةِ المُتَجَدِّدَةِ مِثْلَ الطَّاقَةِ الشَّمْسِيَّةِ وَطَاقَةِ الرِّيَاحِ، لِأَنَّهَا تُحَافِظُ عَلَى نَقَاءِ الهَوَاءِ وَتَحْمِي كَوْكَبَ الأَرْضِ مِنَ التَّلَوُّثِ.",
+                        questions: [
+                            {
+                                q: "لِمَاذَا يَتَّجِهُ العَالَمُ نَحْوَ الطَّاقَةِ المُتَجَدِّدَةِ؟",
+                                options: ["لِأَنَّهَا تُحَافِظُ عَلَى نَقَاءِ الهَوَاءِ وَتَحْمِي الأَرْضَ", "لِأَنَّهَا تُلَوِّثُ البِيئَةَ", "لِأَنَّهَا تَنْفَدُ بِسُرْعَةٍ"],
+                                answer: 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            6: {
+                name: "السادس الابتدائي",
+                shortName: "سادس ابتدائي",
+                defaultWpm: 120,
+                stories: [
+                    {
+                        title: "سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ (مَنْهَجُ لُغَتِي)",
+                        text: "هِيَ فَاطِمَةُ بِنْتُ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، أَصْغَرُ بَنَاتِ رَسُولِ اللهِ وَأَحَبُّهُنَّ إِلَيْهِ، كَانَتْ أَشْبَهَ النَّاسِ بِأَبِيهَا مِشْيَةً وَحَدِيثًا وَخُلُقًا، وَقَدْ بَشَّرَهَا النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ بِأَنَّهَا سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ.",
+                        questions: [
+                            {
+                                q: "بِمَاذَا بَشَّرَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ ابْنَتَهُ فَاطِمَةَ رَضِيَ اللهُ عَنْهَا؟",
+                                options: ["بِأَنَّهَا سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ", "بِطُولِ السَّفَرِ", "بِكَثْرَةِ التِّجَارَةِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللهُ عَنْهُ (مَنْهَجُ لُغَتِي)",
+                        text: "هُوَ عَبْدُ اللهِ بْنُ أَبِي قُحَافَةَ، أَوَّلُ مَنْ آمَنَ مِنَ الرِّجَالِ بِدَعْوَةِ الإِسْلَامِ، وَرَفِيقُ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فِي الهِجْرَةِ إِلَى المَدِينَةِ المُنَوَّرَةِ، وَلُقِّبَ بِالصِّدِّيقِ لِتَصْدِيقِهِ المُطْلَقِ لِرَسُولِ اللهِ.",
+                        questions: [
+                            {
+                                q: "لِمَاذَا لُقِّبَ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ بِالصِّدِّيقِ؟",
+                                options: ["لِتَصْدِيقِهِ المُطْلَقِ لِرَسُولِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ", "لِكِبَرِ سِنِّهِ", "لِكَوْنِهِ تَاجِرًا"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الِابْتِكَارُ وَرُؤْيَةُ المَمْلَكَةِ ٢٠٣٠ (مَنْهَجُ لُغَتِي)",
+                        text: "تُشَجِّعُ رُؤْيَةُ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ ٢٠٣٠ أَبْنَاءَ الوَطَنِ وَبَنَاتِهِ عَلَى الإِبْدَاعِ وَالِابْتِكَارِ وَتَبَنِّي التِّقْنِيَاتِ الحَدِيثَةِ وَالذَّكَاءِ الِاصْطِنَاعِيِّ، لِبِنَاءِ مُجْتَمَعٍ حَيَوِيٍّ وَاِقْتِصَادٍ مُزْدَهِرٍ يُنَافِسُ عَالَمِيًّا.",
+                        questions: [
+                            {
+                                q: "عَلَى مَاذَا تُشَجِّعُ رُؤْيَةُ المَمْلَكَةِ ٢٠٣٠ أَبْنَاءَ الوَطَنِ؟",
+                                options: ["عَلَى الإِبْدَاعِ وَالِابْتِكَارِ وَالتِّقْنِيَاتِ الحَدِيثَةِ", "عَلَى الكَسَلِ وَالتَّوَاقُلِ", "عَلَى إِهْمَالِ التَّعْلِيمِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "الوَعْيُ الصِّحِّيُّ وَالغِذَائِيُّ (مَنْهَجُ لُغَتِي)",
+                        text: "تُعَدُّ التَّغْذِيَةُ السَّلِيمَةُ وَمُمَارَسَةُ الرِّيَاضَةِ بِانْتِظَامٍ وَالنَّوْمُ الكَافِي رَكَائِزَ أَسَاسِيَّةً لِبِنَاءِ جِسْمٍ قَوِيٍّ وَعَقْلٍ سَلِيمٍ، كَمَا أَنَّ التَّقْلِيلَ مِنَ السُّكَّرِيَّاتِ وَالمَشْرُوبَاتِ الغَازِيَّةِ يَقِي الإِنْسَانَ مِنَ الأَمْرَاضِ.",
+                        questions: [
+                            {
+                                q: "مَا الرَّكَائِزُ الأَسَاسِيَّةُ لِبِنَاءِ جِسْمٍ قَوِيٍّ وَعَقْلٍ سَلِيمٍ؟",
+                                options: ["التَّغْذِيَةُ السَّلِيمَةُ وَالرِّيَاضَةُ وَالنَّوْمُ الكَافِي", "السَّهَرُ الطَّوِيلُ", "الإِكْثَارُ مِنَ الحَلْوَيَاتِ"],
+                                answer: 0
+                            }
+                        ]
+                    },
+                    {
+                        title: "مَهَارَاتُ القِرَاءَةِ السَّرِيعَةِ",
+                        text: "تَعْتَمِدُ القِرَاءَةُ السَّرِيعَةُ عَلَى تَدْرِيبِ العَيْنِ عَلَى الْتِقَاطِ مَجْمُوعَةٍ مِنَ الكَلِمَاتِ دَفْعَةً وَاحِدَةً، وَتَجَنُّبِ التَّلَفُّظِ الدَّاخِلِيِّ البَطِيءِ أَوِ التَّرَاجُعِ المُتَكَرِّرِ، مِمَّا يُضَاعِفُ سُرْعَةَ القِرَاءَةِ مَعَ الحِفَاظِ عَلَى الفَهْمِ العَمِيقِ.",
+                        questions: [
+                            {
+                                q: "عَلَى مَاذَا تَعْتَمِدُ القِرَاءَةُ السَّرِيعَةُ؟",
+                                options: ["عَلَى الْتِقَاطِ مَجْمُوعَةٍ مِنَ الكَلِمَاتِ دَفْعَةً وَاحِدَةً", "عَلَى تَهَجِّي كُلِّ حَرْفٍ بِبُطْءٍ", "عَلَى التَّرَاجُعِ المُتَكَرِّرِ"],
+                                answer: 0
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // بناء نسخة سريعة وخفيفة في الذاكرة
+        let curriculumData = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM_DATA));
+        let pendingDeleteIndex = null;
+
+        // الرقم السري المخصص للمعلم لإعداد النصوص (1952)
+        const TEACHER_SECRET_PIN = '1952';
+        const DEFAULT_STUDENT_PIN = '1234';
+
+        // =====================================================================
+        // حالة التطبيق (Application State)
+        // =====================================================================
+        let state = {
+            grade: 1,
+            storyIndex: 0,
+            words: [],
+            hlWordEls: [],
+            lastHighlightedIdx: -1,
+            currentIndex: 0,
+            isPlaying: false,
+            wpm: 30,
+            readingMode: 'rsvp', // 'rsvp' أو 'highlight'
+            chunkSize: 1,        // 1 أو 2 أو 3 كلمات
+            fontSizeLevel: 2,    // 1 (صغير)، 2 (متوسط)، 3 (كبير)
+            soundEnabled: true,
+            stars: 0,
+            studentPin: DEFAULT_STUDENT_PIN,
+            deletedDefaultKeys: [],
+            sharedTeacherStories: [],
+            iconConfig: { mode: 'preset', presetId: 'royal', customDataUrl: null },
+            isStudentAuthenticated: false,
+            isTeacherUnlocked: false,
+            pendingTeacherAction: null,
+            timerId: null,
+            countdownTimer: null
+        };
+        window.appState = state;
+
+        // دمج النصوص الافتراضية مع تحديثات المعلم السحابية وعرضها لجميع الطلبة
+        function rebuildMergedCurriculum() {
+            const currentStoryTitle = (curriculumData[state.grade] && curriculumData[state.grade].stories[state.storyIndex])
+                ? curriculumData[state.grade].stories[state.storyIndex].title
+                : null;
+
+            const merged = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM_DATA));
+            const deletedSet = new Set(state.deletedDefaultKeys || []);
+
+            Object.keys(merged).forEach(gradeKey => {
+                const g = parseInt(gradeKey, 10);
+                merged[g].stories = merged[g].stories.filter(s => !deletedSet.has(`${g}::${s.title}`));
+                const addedForGrade = (state.sharedTeacherStories || []).filter(s => s.grade === g);
+                merged[g].stories.push(...addedForGrade);
+            });
+
+            curriculumData = merged;
+
+            const updatedStories = curriculumData[state.grade].stories;
+            if (currentStoryTitle) {
+                const sameIdx = updatedStories.findIndex(s => s.title === currentStoryTitle);
+                if (sameIdx !== -1) {
+                    state.storyIndex = sameIdx;
+                } else if (state.storyIndex >= updatedStories.length) {
+                    state.storyIndex = Math.max(0, updatedStories.length - 1);
+                }
+            }
+
+            renderStoriesButtons();
+            if (!state.isPlaying) {
+                loadCurrentStory();
+            }
+        }
+        window.rebuildMergedCurriculum = rebuildMergedCurriculum;
+
+        // =====================================================================
+        // محرك الصوت المدمج (Web Audio API) - خفيف وبدون ملفات خارجية
+        // =====================================================================
+        let audioCtx = null;
+
+        function playTone(freq, type = 'sine', duration = 0.1, vol = 0.1) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTickSound() { playTone(520, 'sine', 0.04, 0.05); }
+        function playClickSound() { playTone(660, 'triangle', 0.06, 0.08); }
+        function playErrorSound() {
+            playTone(220, 'sawtooth', 0.15, 0.1);
+            setTimeout(() => playTone(180, 'sawtooth', 0.2, 0.1), 120);
+        }
+        function playSuccessFanfare() {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((n, idx) => {
+                setTimeout(() => playTone(n, 'triangle', 0.22, 0.12), idx * 110);
+            });
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            if (state.soundEnabled) playClickSound();
+        }
+
+        // تحويل الأرقام العربية المشرقية (٠١٢٣٤٥٦٧٨٩) إلى إنجليزية (0123456789)
+        function normalizeArabicDigits(str) {
+            const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(str).replace(/[٠-٩]/g, d => arabicNums.indexOf(d));
+        }
+
+        // =====================================================================
+        // نظام تثبيت التطبيق (PWA) وتخصيص صورة التطبيق
+        // =====================================================================
+        let deferredInstallPrompt = null;
+        let currentManifestBlobUrl = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const nativeBtn = document.getElementById('native-install-btn');
+            if (nativeBtn) nativeBtn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const nativeBtn = document.getElementById('native-install-btn');
+            if (nativeBtn) nativeBtn.classList.add('hidden');
+            showAppIconFeedback('✅ تَمَّ تَثْبِيتُ التَّطْبِيقِ عَلَى جِهَازِكَ بِنَجَاحٍ!');
+        });
+
+        function drawPresetToCanvas(ctx, size, presetId) {
+            ctx.clearRect(0, 0, size, size);
+
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            if (presetId === 'rocket') {
+                grad.addColorStop(0, '#0f172a');
+                grad.addColorStop(1, '#2563eb');
+            } else if (presetId === 'star') {
+                grad.addColorStop(0, '#78350f');
+                grad.addColorStop(1, '#f59e0b');
+            } else if (presetId === 'owl') {
+                grad.addColorStop(0, '#064e3b');
+                grad.addColorStop(1, '#0d9488');
+            } else {
+                grad.addColorStop(0, '#172554');
+                grad.addColorStop(1, '#1e40af');
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, size, size);
+
+            const emojiMap = { royal: '📘', rocket: '🚀', star: '🌟', owl: '🦉' };
+            ctx.font = `${Math.round(size * 0.45)}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(emojiMap[presetId] || '📘', size / 2, size * 0.43);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${Math.round(size * 0.16)}px "Noto Naskh Arabic", sans-serif`;
+            ctx.fillText('الأَوَائِلُ', size / 2, size * 0.8);
+        }
+
+        function applyAppIconConfig(cfg) {
+            const masterCanvas = document.createElement('canvas');
+            masterCanvas.width = 192;
+            masterCanvas.height = 192;
+            const mCtx = masterCanvas.getContext('2d');
+
+            const finalizePaint = () => {
+                try {
+                    const iconDataUrl = masterCanvas.toDataURL('image/png');
+                    ['header-app-img', 'login-app-img', 'preview-app-img'].forEach(imgId => {
+                        const imgEl = document.getElementById(imgId);
+                        if (imgEl) imgEl.src = iconDataUrl;
+                    });
+
+                    const faviconEl = document.getElementById('app-favicon');
+                    const appleEl = document.getElementById('app-apple-icon');
+                    if (faviconEl) faviconEl.href = iconDataUrl;
+                    if (appleEl) appleEl.href = iconDataUrl;
+
+                    const manifestObj = {
+                        name: 'الأوائل مع أستاذ وائل للقراءة السريعة',
+                        short_name: 'الأوائل للقراءة',
+                        start_url: window.location.href,
+                        display: 'standalone',
+                        background_color: '#0f172a',
+                        theme_color: '#1e3a8a',
+                        dir: 'rtl',
+                        lang: 'ar',
+                        icons: [
+                            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
+                        ]
+                    };
+
+                    if (currentManifestBlobUrl) {
+                        URL.revokeObjectURL(currentManifestBlobUrl);
+                    }
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    currentManifestBlobUrl = URL.createObjectURL(manifestBlob);
+                    const manifestLink = document.getElementById('app-manifest-link');
+                    if (manifestLink) manifestLink.href = currentManifestBlobUrl;
+                } catch (e) {}
+            };
+
+            if (cfg && cfg.mode === 'custom' && cfg.customDataUrl) {
+                const img = new Image();
+                img.onload = () => {
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    mCtx.clearRect(0, 0, 192, 192);
+                    mCtx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 192, 192);
+                    finalizePaint();
+                };
+                img.onerror = () => {
+                    drawPresetToCanvas(mCtx, 192, 'royal');
+                    finalizePaint();
+                };
+                img.src = cfg.customDataUrl;
+            } else {
+                drawPresetToCanvas(mCtx, 192, (cfg && cfg.presetId) || 'royal');
+                finalizePaint();
+            }
+        }
+        window.applyAppIconConfig = applyAppIconConfig;
+
+        function openInstallAppModal() {
+            playClickSound();
+            document.getElementById('app-icon-feedback').classList.add('hidden');
+            if (deferredInstallPrompt) {
+                document.getElementById('native-install-btn').classList.remove('hidden');
+            }
+            document.getElementById('install-app-modal').classList.remove('hidden');
+            applyAppIconConfig(state.iconConfig);
+        }
+
+        function closeInstallAppModal() {
+            playClickSound();
+            document.getElementById('install-app-modal').classList.add('hidden');
+        }
+
+        async function triggerNativeInstall() {
+            playClickSound();
+            if (!deferredInstallPrompt) return;
+            try {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult && choiceResult.outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                    document.getElementById('native-install-btn').classList.add('hidden');
+                }
+            } catch (e) {}
+        }
+
+        function showAppIconFeedback(msg) {
+            const fb = document.getElementById('app-icon-feedback');
+            if (!fb) return;
+            fb.textContent = msg;
+            fb.classList.remove('hidden');
+        }
+
+        function selectPresetAppIcon(presetId) {
+            playClickSound();
+            const cfg = { mode: 'preset', presetId: presetId, customDataUrl: null };
+            state.iconConfig = cfg;
+            applyAppIconConfig(cfg);
+            if (window.cloudActions) {
+                window.cloudActions.saveGlobalConfig({ iconConfig: cfg });
+            }
+            showAppIconFeedback('✅ تَمَّ تَغْيِيرُ أَيْقُونَةِ التَّطْبِيقِ لِلْجَمِيعِ!');
+        }
+
+        function handleAppIconUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = 192;
+                    tempCanvas.height = 192;
+                    const ctx = tempCanvas.getContext('2d');
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 192, 192);
+
+                    const compressedUrl = tempCanvas.toDataURL('image/jpeg', 0.78);
+                    const cfg = { mode: 'custom', presetId: 'royal', customDataUrl: compressedUrl };
+                    state.iconConfig = cfg;
+                    applyAppIconConfig(cfg);
+                    if (window.cloudActions) {
+                        window.cloudActions.saveGlobalConfig({ iconConfig: cfg });
+                    }
+                    playSuccessFanfare();
+                    showAppIconFeedback('✅ تَمَّ تَعْيِينُ الصُّورَةِ المُخْتَارَةِ كَأَيْقُونَةٍ لِلتَّطْبِيقِ!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetDefaultAppIcon() {
+            playClickSound();
+            const cfg = { mode: 'preset', presetId: 'royal', customDataUrl: null };
+            state.iconConfig = cfg;
+            applyAppIconConfig(cfg);
+            if (window.cloudActions) {
+                window.cloudActions.saveGlobalConfig({ iconConfig: cfg });
+            }
+            showAppIconFeedback('🔄 تَمَّتِ اسْتِعَادَةُ شِعَارِ التَّطْبِيقِ الأَسَاسِيِّ.');
+        }
+
+        // =====================================================================
+        // بوابة دخول الطلبة بالرقم السري (Student Authentication Gate)
+        // =====================================================================
+        function updateStudentLoginGateUI() {
+            const noticeBox = document.getElementById('teacher-issued-pin-notice');
+            if (noticeBox) {
+                noticeBox.classList.remove('hidden');
+            }
+        }
+
+        function appendStudentDigit(digit) {
+            playClickSound();
+            const input = document.getElementById('student-pin-input');
+            if (input.value.length < 6) {
+                input.value += digit;
+            }
+            document.getElementById('student-pin-error').classList.add('hidden');
+        }
+
+        function clearStudentPin() {
+            playClickSound();
+            document.getElementById('student-pin-input').value = '';
+            document.getElementById('student-pin-error').classList.add('hidden');
+        }
+
+        function backspaceStudentPin() {
+            playClickSound();
+            const input = document.getElementById('student-pin-input');
+            input.value = input.value.slice(0, -1);
+            document.getElementById('student-pin-error').classList.add('hidden');
+        }
+
+        function verifyStudentPin() {
+            const input = document.getElementById('student-pin-input');
+            const card = document.getElementById('student-login-card');
+            const normalized = normalizeArabicDigits(input.value.trim());
+
+            if (normalized === state.studentPin) {
+                playSuccessFanfare();
+                state.isStudentAuthenticated = true;
+                document.getElementById('student-login-gate').classList.add('hidden');
+                input.value = '';
+            } else {
+                playErrorSound();
+                document.getElementById('student-pin-error').classList.remove('hidden');
+                card.classList.remove('animate-shake');
+                void card.offsetWidth;
+                card.classList.add('animate-shake');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function openTeacherDirectFromLogin() {
+            playClickSound();
+            openTeacherPinModal('login_as_teacher');
+        }
+
+        function lockStudentSession() {
+            playClickSound();
+            stopReading();
+            state.isStudentAuthenticated = false;
+            state.isTeacherUnlocked = false;
+            updateTeacherUI();
+            updateStudentLoginGateUI();
+            document.getElementById('student-pin-input').value = '';
+            document.getElementById('student-pin-error').classList.add('hidden');
+            document.getElementById('student-login-gate').classList.remove('hidden');
+            setTimeout(() => document.getElementById('student-pin-input').focus(), 100);
+        }
+
+        // إدارة إصدار وتغيير الرقم السري للطلبة من قِبل المعلم
+        function openStudentPinSettingsModal() {
+            playClickSound();
+            document.getElementById('current-student-pin-display').textContent = state.studentPin;
+            document.getElementById('new-student-pin-input').value = '';
+            document.getElementById('new-student-pin-error').classList.add('hidden');
+            document.getElementById('pin-copied-feedback').classList.add('hidden');
+            document.getElementById('student-pin-settings-modal').classList.remove('hidden');
+        }
+
+        function closeStudentPinSettingsModal() {
+            playClickSound();
+            document.getElementById('student-pin-settings-modal').classList.add('hidden');
+        }
+
+        function generateRandomStudentPin() {
+            playClickSound();
+            const randomPin = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('new-student-pin-input').value = randomPin;
+            document.getElementById('new-student-pin-error').classList.add('hidden');
+        }
+
+        function copyStudentPinForClass() {
+            playClickSound();
+            const tempInput = document.createElement('input');
+            tempInput.value = state.studentPin;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const feedback = document.getElementById('pin-copied-feedback');
+                feedback.textContent = '✅ تَمَّ نَسْخُ الرَّقْمِ لِمُشَارَكَتِهِ مَعَ الطَّلَبَةِ!';
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 3000);
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+        }
+
+        function saveNewStudentPin() {
+            const rawVal = document.getElementById('new-student-pin-input').value.trim();
+            const normalized = normalizeArabicDigits(rawVal);
+
+            if (!/^\d{4,6}$/.test(normalized)) {
+                document.getElementById('new-student-pin-error').classList.remove('hidden');
+                return;
+            }
+
+            playSuccessFanfare();
+            state.studentPin = normalized;
+            if (window.cloudActions) {
+                window.cloudActions.saveGlobalConfig({ studentPin: normalized });
+            }
+
+            document.getElementById('current-student-pin-display').textContent = normalized;
+            document.getElementById('new-student-pin-input').value = '';
+            document.getElementById('new-student-pin-error').classList.add('hidden');
+            updateStudentLoginGateUI();
+
+            const feedback = document.getElementById('pin-copied-feedback');
+            feedback.textContent = `✅ تَمَّ اعْتِمَادُ الرَّقْمِ (${normalized}) وَتَعْمِيمُهُ عَلَى جَمِيعِ الطَّلَبَةِ!`;
+            feedback.classList.remove('hidden');
+        }
+
+        // =====================================================================
+        // نظام حماية المعلم بالرقم السري (1952)
+        // =====================================================================
+        function handleTeacherGateClick() {
+            playClickSound();
+            if (state.isTeacherUnlocked) {
+                lockTeacherMode();
+            } else {
+                openTeacherPinModal('unlock');
+            }
+        }
+
+        function openTeacherPinModal(action = 'unlock') {
+            stopReading();
+            state.pendingTeacherAction = action;
+            const input = document.getElementById('teacher-pin-input');
+            input.value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+            document.getElementById('teacher-pin-modal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closeTeacherPinModal() {
+            playClickSound();
+            state.pendingTeacherAction = null;
+            document.getElementById('teacher-pin-modal').classList.add('hidden');
+        }
+
+        function appendPinDigit(digit) {
+            playClickSound();
+            const input = document.getElementById('teacher-pin-input');
+            if (input.value.length < 6) {
+                input.value += digit;
+            }
+            document.getElementById('pin-error-msg').classList.add('hidden');
+        }
+
+        function clearPinInput() {
+            playClickSound();
+            document.getElementById('teacher-pin-input').value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+        }
+
+        function backspacePinInput() {
+            playClickSound();
+            const input = document.getElementById('teacher-pin-input');
+            input.value = input.value.slice(0, -1);
+            document.getElementById('pin-error-msg').classList.add('hidden');
+        }
+
+        function verifyTeacherPin() {
+            const input = document.getElementById('teacher-pin-input');
+            const modalCard = document.getElementById('pin-modal-card');
+            const normalized = normalizeArabicDigits(input.value.trim());
+
+            if (normalized === TEACHER_SECRET_PIN) {
+                playSuccessFanfare();
+                state.isTeacherUnlocked = true;
+                state.isStudentAuthenticated = true;
+                document.getElementById('student-login-gate').classList.add('hidden');
+                const nextAction = state.pendingTeacherAction;
+                closeTeacherPinModal();
+                updateTeacherUI();
+
+                if (nextAction === 'add') {
+                    openAddTextModal();
+                } else if (typeof nextAction === 'object' && nextAction !== null && nextAction.type === 'delete') {
+                    promptDeleteStory(nextAction.index);
+                } else if (nextAction === 'login_as_teacher') {
+                    openStudentPinSettingsModal();
+                }
+            } else {
+                playErrorSound();
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+                modalCard.classList.remove('animate-shake');
+                void modalCard.offsetWidth;
+                modalCard.classList.add('animate-shake');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function lockTeacherMode() {
+            playClickSound();
+            state.isTeacherUnlocked = false;
+            updateTeacherUI();
+        }
+
+        function updateTeacherUI() {
+            const gateBtn = document.getElementById('teacher-gate-btn');
+            const gateIcon = document.getElementById('teacher-gate-icon');
+            const gateLabel = document.getElementById('teacher-gate-label');
+            const banner = document.getElementById('teacher-active-banner');
+
+            if (state.isTeacherUnlocked) {
+                gateBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95 shadow-2xs border bg-amber-400 text-slate-950 border-amber-500 hover:bg-amber-300';
+                gateIcon.textContent = '🔓';
+                gateLabel.textContent = 'وَضْعُ المُعَلِّمِ (مَفْتُوحٌ)';
+                banner.classList.remove('hidden');
+            } else {
+                gateBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95 shadow-2xs border bg-slate-900 text-amber-300 border-slate-700 hover:bg-slate-800';
+                gateIcon.textContent = '🔒';
+                gateLabel.textContent = 'إِعْدَادُ النُّصُوصِ (لِلْمُعَلِّمِ)';
+                banner.classList.add('hidden');
+            }
+
+            renderStoriesButtons();
+        }
+
+        // =====================================================================
+        // بناء الصفوف والنصوص
+        // =====================================================================
+        function renderGradesGrid() {
+            const grid = document.getElementById('grades-grid');
+            grid.innerHTML = '';
+            const icons = ['🌱', '🌿', '🌳', '🔭', '🚀', '👑'];
+
+            for (let g = 1; g <= 6; g++) {
+                const isSelected = state.grade === g;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectGrade(g);
+                btn.className = `p-3 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex flex-col items-center gap-1 active:scale-95 ${
+                    isSelected
+                        ? 'border-blue-900 bg-blue-900 text-white shadow-md shadow-blue-900/20'
+                        : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-blue-400 hover:bg-blue-50/50'
+                }`;
+                btn.innerHTML = `<span class="text-xl">${icons[g - 1]}</span><span>${curriculumData[g].shortName}</span>`;
+                grid.appendChild(btn);
+            }
+        }
+
+        function selectGrade(gradeNum, withSound = true) {
+            if (withSound) playClickSound();
+            stopReading();
+            state.grade = gradeNum;
+            state.storyIndex = 0;
+
+            const gradeObj = curriculumData[gradeNum];
+            document.getElementById('grade-badge').textContent = `الصف ${gradeObj.name}`;
+
+            setSpeed(gradeObj.defaultWpm, false);
+            renderGradesGrid();
+            renderStoriesButtons();
+            loadCurrentStory();
+        }
+
+        function renderStoriesButtons() {
+            const container = document.getElementById('stories-list');
+            container.innerHTML = '';
+            const stories = curriculumData[state.grade].stories;
+
+            if (!stories || stories.length === 0) {
+                container.innerHTML = `
+                    <div class="w-full text-center py-4 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 text-sm">
+                        لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا. اضْغَطْ عَلَى <strong>«➕ إِضَافَةُ نَصٍّ»</strong> لإِضَافَةِ نَصٍّ جَدِيدٍ.
+                    </div>
+                `;
+                return;
+            }
+
+            stories.forEach((story, idx) => {
+                const isSelected = state.storyIndex === idx;
+                const chip = document.createElement('div');
+                chip.className = `inline-flex items-center rounded-2xl border transition overflow-hidden ${
+                    isSelected
+                        ? 'bg-amber-400 text-blue-950 border-amber-500 shadow-xs'
+                        : 'bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200/80'
+                }`;
+
+                const selectBtn = document.createElement('button');
+                selectBtn.onclick = () => selectStory(idx);
+                selectBtn.className = 'naskh-text px-4 py-2 text-sm sm:text-base font-bold transition flex items-center gap-1.5';
+                selectBtn.innerHTML = `${story.isUserAdded ? '<span>📝</span>' : ''}<span>${story.title}</span>`;
+                chip.appendChild(selectBtn);
+
+                if (state.isTeacherUnlocked) {
+                    const delBtn = document.createElement('button');
+                    delBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        promptDeleteStory(idx);
+                    };
+                    delBtn.title = 'حذف هذا النص';
+                    delBtn.className = `px-2.5 py-2 text-xs sm:text-sm font-bold transition border-r ${
+                        isSelected
+                            ? 'border-amber-500/60 text-rose-800 hover:bg-rose-500 hover:text-white'
+                            : 'border-slate-300 text-rose-600 hover:bg-rose-600 hover:text-white'
+                    }`;
+                    delBtn.textContent = '🗑️';
+                    chip.appendChild(delBtn);
+                }
+
+                container.appendChild(chip);
+            });
+        }
+
+        function selectStory(idx) {
+            playClickSound();
+            stopReading();
+            state.storyIndex = idx;
+            renderStoriesButtons();
+            loadCurrentStory();
+        }
+
+        function loadCurrentStory() {
+            const stories = curriculumData[state.grade].stories;
+            if (!stories || stories.length === 0) {
+                state.words = [];
+                state.currentIndex = 0;
+                document.getElementById('story-title-display').textContent = 'لَا يُوجَدُ نَصٌّ مُخْتَارٌ';
+                document.getElementById('rsvp-word').textContent = 'أَضِفْ نَصًّا لِلْبَدْءِ';
+                document.getElementById('highlight-container').innerHTML = '';
+                document.getElementById('progress-text').textContent = '0 / 0 كَلِمَة';
+                document.getElementById('progress-bar').style.width = '0%';
+                return;
+            }
+
+            const story = stories[state.storyIndex] || stories[0];
+            state.words = story.text.trim().split(/\s+/);
+            state.currentIndex = 0;
+
+            document.getElementById('story-title-display').textContent = story.title;
+            buildHighlightView();
+            updateDisplay();
+        }
+
+        // بناء عرض الفقرة الكاملة لوضع التتبع المضيء مع تخزين المراجع لسرعة فائقة
+        function buildHighlightView() {
+            const container = document.getElementById('highlight-container');
+            container.innerHTML = '';
+            state.hlWordEls = [];
+            state.lastHighlightedIdx = -1;
+
+            const fragment = document.createDocumentFragment();
+            state.words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.textContent = word;
+                span.className = 'naskh-text px-1.5 py-0.5 rounded-xl transition-colors duration-100 cursor-pointer hover:bg-sky-100 text-slate-400';
+                span.onclick = () => {
+                    if (!state.isPlaying) {
+                        state.currentIndex = index;
+                        updateDisplay();
+                    }
+                };
+                state.hlWordEls.push(span);
+                fragment.appendChild(span);
+            });
+            container.appendChild(fragment);
+            applyFontSizeClasses();
+        }
+
+        // =====================================================================
+        // التحكم بالسرعة وأوضاع القراءة (Speed & Modes)
+        // =====================================================================
+        function setSpeed(newWpm, withSound = true) {
+            if (withSound) playClickSound();
+            state.wpm = parseInt(newWpm, 10);
+            document.getElementById('wpm-display').textContent = state.wpm;
+            document.getElementById('speed-slider').value = state.wpm;
+
+            [30, 60, 90, 120].forEach(val => {
+                const btn = document.getElementById(`preset-${val}`);
+                if (!btn) return;
+                if (val === state.wpm) {
+                    btn.classList.add('border-blue-900', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+                    btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+                } else {
+                    btn.classList.remove('border-blue-900', 'bg-blue-50', 'ring-2', 'ring-blue-200');
+                    btn.classList.add('border-slate-200', 'bg-slate-50/70');
+                }
+            });
+
+            if (state.isPlaying) {
+                clearInterval(state.timerId);
+                startWordInterval();
+            }
+        }
+
+        function setReadingMode(mode) {
+            playClickSound();
+            state.readingMode = mode;
+
+            const rsvpBtn = document.getElementById('mode-rsvp-btn');
+            const hlBtn = document.getElementById('mode-highlight-btn');
+            const rsvpBox = document.getElementById('rsvp-container');
+            const hlBox = document.getElementById('highlight-container');
+            const chunkCtrl = document.getElementById('chunk-control');
+
+            if (mode === 'rsvp') {
+                rsvpBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-blue-900 shadow-xs';
+                hlBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+                rsvpBox.classList.remove('hidden');
+                hlBox.classList.add('hidden');
+                chunkCtrl.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                hlBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-blue-900 shadow-xs';
+                rsvpBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+                hlBox.classList.remove('hidden');
+                rsvpBox.classList.add('hidden');
+                chunkCtrl.classList.add('opacity-40', 'pointer-events-none');
+            }
+            updateDisplay();
+        }
+
+        function setChunkSize(size) {
+            playClickSound();
+            state.chunkSize = size;
+            [1, 2, 3].forEach(n => {
+                const btn = document.getElementById(`chunk-${n}`);
+                if (n === size) {
+                    btn.className = 'px-2.5 py-1 rounded-lg font-bold bg-blue-900 text-white';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-lg font-bold text-slate-700 hover:bg-slate-200';
+                }
+            });
+            updateDisplay();
+        }
+
+        function changeFontSize(delta) {
+            playClickSound();
+            state.fontSizeLevel = Math.min(3, Math.max(1, state.fontSizeLevel + delta));
+            applyFontSizeClasses();
+        }
+
+        function applyFontSizeClasses() {
+            const rsvpEl = document.getElementById('rsvp-word');
+            const hlEl = document.getElementById('highlight-container');
+
+            if (state.fontSizeLevel === 1) {
+                rsvpEl.className = 'rsvp-word-box font-bold text-3xl sm:text-4xl text-slate-900 select-none';
+                hlEl.className = 'w-full text-right highlight-paragraph text-xl sm:text-2xl font-normal text-slate-400 select-none flex flex-wrap gap-x-2 gap-y-2';
+            } else if (state.fontSizeLevel === 2) {
+                rsvpEl.className = 'rsvp-word-box font-bold text-4xl sm:text-6xl text-slate-900 select-none';
+                hlEl.className = 'w-full text-right highlight-paragraph text-2xl sm:text-3xl font-normal text-slate-400 select-none flex flex-wrap gap-x-2.5 gap-y-2.5';
+            } else {
+                rsvpEl.className = 'rsvp-word-box font-bold text-5xl sm:text-7xl text-slate-900 select-none';
+                hlEl.className = 'w-full text-right highlight-paragraph text-3xl sm:text-4xl font-normal text-slate-400 select-none flex flex-wrap gap-x-3 gap-y-3';
+            }
+            if (state.readingMode === 'rsvp') {
+                hlEl.classList.add('hidden');
+            }
+        }
+
+        // =====================================================================
+        // محرك التشغيل والعد التنازلي (Playback Engine)
+        // =====================================================================
+        function togglePlay() {
+            if (!state.words || state.words.length === 0) return;
+
+            if (state.isPlaying) {
+                playClickSound();
+                stopReading();
+            } else {
+                if (state.currentIndex >= state.words.length) {
+                    state.currentIndex = 0;
+                    updateDisplay();
+                }
+                startWithCountdown();
+            }
+        }
+
+        function startWithCountdown() {
+            const overlay = document.getElementById('countdown-overlay');
+            const numEl = document.getElementById('countdown-number');
+            const playBtn = document.getElementById('play-pause-btn');
+
+            playBtn.disabled = true;
+            overlay.classList.remove('hidden');
+
+            let count = 3;
+            const arabicDigits = ['٠', '١', '٢', '٣'];
+            numEl.textContent = arabicDigits[count];
+            playTone(440, 'sine', 0.12, 0.1);
+
+            state.countdownTimer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = arabicDigits[count];
+                    playTone(440, 'sine', 0.12, 0.1);
+                } else {
+                    clearInterval(state.countdownTimer);
+                    overlay.classList.add('hidden');
+                    playBtn.disabled = false;
+                    beginReadingLoop();
+                }
+            }, 550);
+        }
+
+        function beginReadingLoop() {
+            state.isPlaying = true;
+            updatePlayButtonUI(true);
+            updateDisplay();
+            playTickSound();
+            startWordInterval();
+        }
+
+        function startWordInterval() {
+            const stepSize = state.readingMode === 'rsvp' ? state.chunkSize : 1;
+            const intervalMs = (60000 / state.wpm) * stepSize;
+
+            state.timerId = setInterval(() => {
+                state.currentIndex += stepSize;
+
+                if (state.currentIndex >= state.words.length) {
+                    finishReadingSession();
+                } else {
+                    updateDisplay();
+                    playTickSound();
+                }
+            }, intervalMs);
+        }
+
+        function stopReading() {
+            state.isPlaying = false;
+            clearInterval(state.timerId);
+            clearInterval(state.countdownTimer);
+            document.getElementById('countdown-overlay').classList.add('hidden');
+            document.getElementById('play-pause-btn').disabled = false;
+            updatePlayButtonUI(false);
+        }
+
+        function resetReading() {
+            playClickSound();
+            stopReading();
+            state.currentIndex = 0;
+            updateDisplay();
+        }
+
+        function updatePlayButtonUI(playing) {
+            const btn = document.getElementById('play-pause-btn');
+            const icon = document.getElementById('play-icon');
+            const text = document.getElementById('play-text');
+
+            if (playing) {
+                btn.className = 'flex-1 sm:flex-initial min-w-[190px] bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-lg sm:text-xl py-3.5 px-8 rounded-2xl shadow-lg shadow-amber-200 transition transform active:scale-95 flex items-center justify-center gap-2.5';
+                icon.textContent = '⏸️';
+                text.textContent = 'إِيقَافٌ مُؤَقَّتٌ';
+            } else {
+                btn.className = 'flex-1 sm:flex-initial min-w-[190px] bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-700 text-white font-bold text-lg sm:text-xl py-3.5 px-8 rounded-2xl shadow-lg shadow-blue-900/20 transition transform active:scale-95 flex items-center justify-center gap-2.5';
+                icon.textContent = '▶️';
+                text.textContent = state.currentIndex > 0 && state.currentIndex < state.words.length ? 'مُتَابَعَةٌ' : 'ابْدَأِ القِرَاءَةَ';
+            }
+        }
+
+        function updateDisplay() {
+            const total = state.words.length;
+            const currentShown = Math.min(state.currentIndex, total);
+            const pct = total > 0 ? Math.round((currentShown / total) * 100) : 0;
+
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${currentShown} / ${total} كَلِمَة`;
+
+            const rsvpEl = document.getElementById('rsvp-word');
+            if (total === 0) return;
+
+            if (state.currentIndex >= total) {
+                rsvpEl.textContent = 'أَحْسَنْتَ! 🌟';
+            } else if (!state.isPlaying && state.currentIndex === 0) {
+                rsvpEl.textContent = state.words.slice(0, state.chunkSize).join(' ');
+            } else {
+                const slice = state.words.slice(state.currentIndex, state.currentIndex + state.chunkSize).join(' ');
+                rsvpEl.textContent = slice;
+            }
+
+            // تحديث سريع وخفيف للكلمة النشطة في وضع التتبع المضيء (O(1))
+            if (state.hlWordEls && state.hlWordEls.length > 0) {
+                if (state.currentIndex === 0 && !state.isPlaying) {
+                    state.hlWordEls.forEach(el => {
+                        el.className = 'naskh-text px-1.5 py-0.5 rounded-xl text-slate-400 transition-colors duration-100 cursor-pointer hover:bg-sky-100';
+                    });
+                    state.lastHighlightedIdx = -1;
+                } else {
+                    if (state.lastHighlightedIdx >= 0 && state.lastHighlightedIdx < state.hlWordEls.length) {
+                        const prevEl = state.hlWordEls[state.lastHighlightedIdx];
+                        prevEl.className = state.lastHighlightedIdx < state.currentIndex
+                            ? 'naskh-text px-1.5 py-0.5 rounded-xl text-slate-800 transition-colors duration-100 cursor-pointer hover:bg-sky-100'
+                            : 'naskh-text px-1.5 py-0.5 rounded-xl text-slate-400 transition-colors duration-100 cursor-pointer hover:bg-sky-100';
+                    }
+                    if (state.currentIndex < total && state.hlWordEls[state.currentIndex]) {
+                        state.hlWordEls[state.currentIndex].className =
+                            'naskh-text px-2 py-0.5 rounded-xl bg-amber-300 text-blue-950 shadow-xs scale-105 transition-all duration-100 cursor-pointer';
+                        state.lastHighlightedIdx = state.currentIndex;
+                    }
+                }
+            }
+        }
+
+        // =====================================================================
+        // إنهاء الجلسة واختبار الفهم السريع (Finish & Quiz)
+        // =====================================================================
+        function finishReadingSession() {
+            stopReading();
+            updateDisplay();
+            playSuccessFanfare();
+            launchConfetti();
+
+            // منح 3 نجوم لإتمام القراءة وحفظها سحابياً
+            state.stars += 3;
+            document.getElementById('stars-count').textContent = state.stars;
+            if (window.cloudActions) {
+                window.cloudActions.saveUserStars(state.stars);
+            }
+
+            const stories = curriculumData[state.grade].stories;
+            const story = stories ? stories[state.storyIndex] : null;
+            if (story && story.questions && story.questions.length > 0) {
+                setTimeout(() => openQuizModal(true), 600);
+            }
+        }
+
+        function openQuizModal(fromFinish = false) {
+            playClickSound();
+            stopReading();
+
+            const stories = curriculumData[state.grade].stories;
+            if (!stories || stories.length === 0) return;
+
+            const story = stories[state.storyIndex] || stories[0];
+            const modal = document.getElementById('quiz-modal');
+            const container = document.getElementById('quiz-questions-container');
+            const resultBox = document.getElementById('quiz-result-box');
+            const submitBtn = document.getElementById('submit-quiz-btn');
+
+            resultBox.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+
+            document.getElementById('modal-emoji').textContent = fromFinish ? '🎉' : '🧠';
+            document.getElementById('modal-title').textContent = fromFinish ? 'رَائِعٌ! أَتْمَمْتَ قِرَاءَةَ النَّصِّ (+٣ نُجُومٍ ⭐)' : 'اخْتِبَارُ الفَهْمِ السَّرِيعِ';
+
+            if (!story.questions || story.questions.length === 0) {
+                document.getElementById('modal-subtitle').textContent = 'أَحْسَنْتَ التَّدَرُّبَ عَلَى هَذَا النَّصِّ!';
+                container.innerHTML = `<p class="naskh-text text-center text-slate-600 py-4 text-base">حَصَلْتَ عَلَى ٣ نُجُومٍ لِإِتْمَامِ القِرَاءَةِ بِسُرْعَةِ ${state.wpm} كَلِمَة فِي الدَّقِيقَةِ!</p>`;
+                submitBtn.classList.add('hidden');
+            } else {
+                document.getElementById('modal-subtitle').textContent = 'اخْتَرِ الإِجَابَةَ الصَّحِيحَةَ لِتَحْصُلَ عَلَى نُجُومٍ إِضَافِيَّةٍ:';
+                container.innerHTML = '';
+
+                story.questions.forEach((qObj, qIdx) => {
+                    const qDiv = document.createElement('div');
+                    qDiv.className = 'bg-slate-50 p-4 rounded-2xl border border-slate-200';
+                    qDiv.innerHTML = `<p class="naskh-text font-bold text-slate-900 mb-3 text-base sm:text-lg">${qIdx + 1}. ${qObj.q}</p>`;
+
+                    const optsDiv = document.createElement('div');
+                    optsDiv.className = 'space-y-2';
+
+                    qObj.options.forEach((optText, oIdx) => {
+                        const label = document.createElement('label');
+                        label.className = 'naskh-text flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-blue-500 cursor-pointer transition text-base';
+                        label.innerHTML = `
+                            <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="w-4 h-4 text-blue-900 focus:ring-blue-700">
+                            <span class="font-bold text-slate-700">${optText}</span>
+                        `;
+                        optsDiv.appendChild(label);
+                    });
+
+                    qDiv.appendChild(optsDiv);
+                    container.appendChild(qDiv);
+                });
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function submitQuiz() {
+            const story = curriculumData[state.grade].stories[state.storyIndex];
+            if (!story || !story.questions) return;
+
+            let correctCount = 0;
+            story.questions.forEach((qObj, qIdx) => {
+                const selected = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                if (selected && parseInt(selected.value, 10) === qObj.answer) {
+                    correctCount++;
+                }
+            });
+
+            const bonusStars = correctCount * 2;
+            state.stars += bonusStars;
+            document.getElementById('stars-count').textContent = state.stars;
+            if (window.cloudActions) {
+                window.cloudActions.saveUserStars(state.stars);
+            }
+
+            playSuccessFanfare();
+            const resultBox = document.getElementById('quiz-result-box');
+            const resultText = document.getElementById('quiz-result-text');
+
+            resultText.textContent = `أَجَبْتَ عَلَى ${correctCount} مِنْ ${story.questions.length} بِشَكْلٍ صَحِيحٍ! حَصَلْتَ عَلَى +${bonusStars} نُجُومٍ ⭐`;
+            resultBox.classList.remove('hidden');
+            document.getElementById('submit-quiz-btn').classList.add('hidden');
+            if (correctCount > 0) launchConfetti();
+        }
+
+        function closeQuizModal() {
+            playClickSound();
+            document.getElementById('quiz-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // إضافة وحذف النصوص (محمي برقم المعلم السري 1952 ومشترك مع جميع الطلبة)
+        // =====================================================================
+        function openAddTextModal() {
+            playClickSound();
+            if (!state.isTeacherUnlocked) {
+                openTeacherPinModal('add');
+                return;
+            }
+            stopReading();
+            document.getElementById('new-story-grade').value = String(state.grade);
+            document.getElementById('custom-title-input').value = '';
+            document.getElementById('custom-text-input').value = '';
+            document.getElementById('custom-q-input').value = '';
+            document.getElementById('custom-opt-0').value = '';
+            document.getElementById('custom-opt-1').value = '';
+            document.getElementById('custom-opt-2').value = '';
+            document.getElementById('custom-error-msg').classList.add('hidden');
+            document.getElementById('custom-text-modal').classList.remove('hidden');
+        }
+
+        function closeCustomModal() {
+            playClickSound();
+            document.getElementById('custom-text-modal').classList.add('hidden');
+        }
+
+        function saveAndUseCustomText() {
+            const targetGrade = parseInt(document.getElementById('new-story-grade').value, 10);
+            const titleVal = document.getElementById('custom-title-input').value.trim();
+            const textVal = document.getElementById('custom-text-input').value.trim();
+            const qVal = document.getElementById('custom-q-input').value.trim();
+            const opt0 = document.getElementById('custom-opt-0').value.trim();
+            const opt1 = document.getElementById('custom-opt-1').value.trim();
+            const opt2 = document.getElementById('custom-opt-2').value.trim();
+
+            if (!titleVal || !textVal) {
+                document.getElementById('custom-error-msg').classList.remove('hidden');
+                return;
+            }
+
+            playClickSound();
+
+            const questions = [];
+            if (qVal && opt0 && (opt1 || opt2)) {
+                const options = [opt0];
+                if (opt1) options.push(opt1);
+                if (opt2) options.push(opt2);
+                questions.push({
+                    q: qVal,
+                    options: options,
+                    answer: 0
+                });
+            }
+
+            const newStoryObj = {
+                grade: targetGrade,
+                title: titleVal,
+                text: textVal,
+                questions: questions,
+                isUserAdded: true
+            };
+            curriculumData[targetGrade].stories.push(newStoryObj);
+
+            if (window.cloudActions) {
+                window.cloudActions.addSharedStory(newStoryObj);
+            }
+
+            state.grade = targetGrade;
+            state.storyIndex = curriculumData[targetGrade].stories.length - 1;
+            document.getElementById('grade-badge').textContent = `الصف ${curriculumData[targetGrade].name}`;
+
+            renderGradesGrid();
+            renderStoriesButtons();
+            loadCurrentStory();
+            closeCustomModal();
+        }
+
+        function promptDeleteStory(index) {
+            playClickSound();
+            if (!state.isTeacherUnlocked) {
+                openTeacherPinModal({ type: 'delete', index: index });
+                return;
+            }
+            const story = curriculumData[state.grade].stories[index];
+            if (!story) return;
+
+            pendingDeleteIndex = index;
+            document.getElementById('delete-confirm-text').textContent = `هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ حَذْفِ نَصِّ «${story.title}» مِنَ الصَّفِّ ${curriculumData[state.grade].name}؟`;
+            document.getElementById('delete-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            playClickSound();
+            pendingDeleteIndex = null;
+            document.getElementById('delete-confirm-modal').classList.add('hidden');
+        }
+
+        function confirmDeleteStory() {
+            if (pendingDeleteIndex === null) return;
+            playClickSound();
+
+            const targetStory = curriculumData[state.grade].stories[pendingDeleteIndex];
+            curriculumData[state.grade].stories.splice(pendingDeleteIndex, 1);
+
+            if (targetStory && window.cloudActions) {
+                if (targetStory.docId) {
+                    window.cloudActions.deleteSharedStory(targetStory.docId);
+                } else {
+                    const key = `${state.grade}::${targetStory.title}`;
+                    if (!state.deletedDefaultKeys.includes(key)) {
+                        state.deletedDefaultKeys.push(key);
+                        window.cloudActions.saveGlobalConfig({ deletedDefaultKeys: state.deletedDefaultKeys });
+                    }
+                }
+            }
+
+            if (state.storyIndex >= curriculumData[state.grade].stories.length) {
+                state.storyIndex = Math.max(0, curriculumData[state.grade].stories.length - 1);
+            }
+
+            pendingDeleteIndex = null;
+            document.getElementById('delete-confirm-modal').classList.add('hidden');
+
+            renderStoriesButtons();
+            loadCurrentStory();
+        }
+
+        function restoreDefaultStories() {
+            playClickSound();
+            stopReading();
+
+            const storiesToRemove = curriculumData[state.grade].stories.filter(s => s.docId);
+            state.deletedDefaultKeys = (state.deletedDefaultKeys || []).filter(k => !k.startsWith(`${state.grade}::`));
+
+            if (window.cloudActions) {
+                window.cloudActions.saveGlobalConfig({ deletedDefaultKeys: state.deletedDefaultKeys });
+                storiesToRemove.forEach(s => window.cloudActions.deleteSharedStory(s.docId));
+            }
+
+            curriculumData[state.grade].stories = JSON.parse(
+                JSON.stringify(DEFAULT_CURRICULUM_DATA[state.grade].stories)
+            );
+            state.storyIndex = 0;
+            renderStoriesButtons();
+            loadCurrentStory();
+        }
+
+        // =====================================================================
+        // مؤثر قصاصات الاحتفال البصري (Confetti)
+        // =====================================================================
+        function launchConfetti() {
+            const colors = ['#1e3a8a', '#f59e0b', '#10b981', '#0ea5e9', '#ec4899'];
+            for (let i = 0; i < 30; i++) {
+                const dot = document.createElement('div');
+                dot.style.position = 'fixed';
+                dot.style.left = Math.random() * 100 + 'vw';
+                dot.style.top = '-12px';
+                dot.style.width = '10px';
+                dot.style.height = '10px';
+                dot.style.borderRadius = '3px';
+                dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                dot.style.zIndex = '9999';
+                dot.style.pointerEvents = 'none';
+                dot.style.transition = 'transform 1.3s ease-out, opacity 1.3s ease-out';
+                document.body.appendChild(dot);
+
+                requestAnimationFrame(() => {
+                    dot.style.transform = `translateY(${80 + Math.random() * 20}vh) rotate(${Math.random() * 720}deg)`;
+                    dot.style.opacity = '0';
+                });
+
+                setTimeout(() => dot.remove(), 1350);
+            }
+        }
+
+        // =====================================================================
+        // تهيئة الواجهة فوراً بمجرد تحميل بنية الصفحة (دون انتظار أي موارد خارجية)
+        // =====================================================================
+        function initializeAppUI() {
+            if (window.__appInitialized) return;
+            window.__appInitialized = true;
+
+            document.getElementById('stars-count').textContent = state.stars;
+            applyAppIconConfig(state.iconConfig);
+            updateStudentLoginGateUI();
+            updateTeacherUI();
+            renderGradesGrid();
+            selectGrade(1, false);
+            setTimeout(() => {
+                const studentInput = document.getElementById('student-pin-input');
+                if (studentInput) studentInput.focus();
+            }, 80);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeAppUI);
+        } else {
+            initializeAppUI();
+        }
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- المزامنة السحابية غير المعطلة (Dynamic Non-Blocking Firebase Sync) -->
+    <!-- ===================================================================== -->
+    <script>
+        (async function initCloudSyncSafely() {
+            const syncBadge = document.getElementById('cloud-sync-badge');
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    return;
+                }
+
+                const [appMod, authMod, fsMod] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'alawael-speed-reading';
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = appMod.initializeApp(firebaseConfig);
+                const auth = authMod.getAuth(app);
+                const db = fsMod.getFirestore(app);
+
+                // المصادقة أولاً قبل أي استعلام (قاعدة إلزامية)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await authMod.signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await authMod.signInAnonymously(auth);
+                }
+
+                const currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                if (syncBadge) {
+                    syncBadge.textContent = '🟢 مُحَدَّثٌ لِلْجَمِيعِ';
+                    syncBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+                }
+
+                // 1. الاستماع الفوري لإعدادات المعلم المشتركة (رمز الطلبة، النصوص المحذوفة، أيقونة التطبيق)
+                const globalConfigRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'global_config');
+                fsMod.onSnapshot(globalConfigRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const data = snap.data() || {};
+
+                    if (data.studentPin && /^\d{4,6}$/.test(data.studentPin)) {
+                        window.appState.studentPin = data.studentPin;
+                        const pinDisplay = document.getElementById('current-student-pin-display');
+                        if (pinDisplay) pinDisplay.textContent = data.studentPin;
+                    }
+
+                    window.appState.deletedDefaultKeys = Array.isArray(data.deletedDefaultKeys)
+                        ? data.deletedDefaultKeys
+                        : [];
+
+                    if (data.iconConfig && typeof window.applyAppIconConfig === 'function') {
+                        window.appState.iconConfig = data.iconConfig;
+                        window.applyAppIconConfig(data.iconConfig);
+                    }
+
+                    if (typeof window.rebuildMergedCurriculum === 'function') {
+                        window.rebuildMergedCurriculum();
+                    }
+                }, (err) => {
+                    console.error('Sync settings error:', err);
+                });
+
+                // 2. الاستماع الفوري للنصوص المضافة من قِبل المعلم لتظهر لجميع الطلبة
+                const sharedStoriesCol = fsMod.collection(db, 'artifacts', appId, 'public', 'data', 'shared_stories');
+                fsMod.onSnapshot(sharedStoriesCol, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        const d = docSnap.data();
+                        if (d && d.grade && d.title && d.text) {
+                            list.push({
+                                docId: docSnap.id,
+                                grade: parseInt(d.grade, 10),
+                                title: d.title,
+                                text: d.text,
+                                questions: Array.isArray(d.questions) ? d.questions : [],
+                                createdAt: d.createdAt || 0,
+                                isUserAdded: true
+                            });
+                        }
+                    });
+                    list.sort((a, b) => a.createdAt - b.createdAt);
+                    window.appState.sharedTeacherStories = list;
+
+                    if (typeof window.rebuildMergedCurriculum === 'function') {
+                        window.rebuildMergedCurriculum();
+                    }
+                }, (err) => {
+                    console.error('Sync stories error:', err);
+                });
+
+                // 3. الاستماع لنجوم الطالب الخاصة
+                const userStatsRef = fsMod.doc(db, 'artifacts', appId, 'users', currentUser.uid, 'progress', 'stats');
+                fsMod.onSnapshot(userStatsRef, (snap) => {
+                    if (snap.exists() && typeof snap.data().stars === 'number') {
+                        window.appState.stars = snap.data().stars;
+                        const starsEl = document.getElementById('stars-count');
+                        if (starsEl) starsEl.textContent = window.appState.stars;
+                    }
+                }, (err) => {
+                    console.error('Sync stars error:', err);
+                });
+
+                // دوال الحفظ السحابي التي يستدعيها المعلم والطالب
+                window.cloudActions = {
+                    async addSharedStory(storyObj) {
+                        if (!db || !currentUser) return null;
+                        const colRef = fsMod.collection(db, 'artifacts', appId, 'public', 'data', 'shared_stories');
+                        const docRef = await fsMod.addDoc(colRef, {
+                            grade: storyObj.grade,
+                            title: storyObj.title,
+                            text: storyObj.text,
+                            questions: storyObj.questions || [],
+                            createdAt: Date.now()
+                        });
+                        return docRef.id;
+                    },
+                    async deleteSharedStory(docId) {
+                        if (!db || !currentUser || !docId) return;
+                        const docRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'shared_stories', docId);
+                        await fsMod.deleteDoc(docRef);
+                    },
+                    async saveGlobalConfig(partialConfig) {
+                        if (!db || !currentUser) return;
+                        const docRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'global_config');
+                        await fsMod.setDoc(docRef, partialConfig, { merge: true });
+                    },
+                    async saveUserStars(starsCount) {
+                        if (!db || !currentUser) return;
+                        const docRef = fsMod.doc(db, 'artifacts', appId, 'users', currentUser.uid, 'progress', 'stats');
+                        await fsMod.setDoc(docRef, { stars: starsCount }, { merge: true });
+                    }
+                };
+            } catch (e) {
+                // في حال عدم توفر الاتصال السحابي يعمل التطبيق محلياً بسلاسة تامة
+            }
+        })();
+    </script>
+</body>
+</html>
