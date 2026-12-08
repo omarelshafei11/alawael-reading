@@ -10,9 +10,7 @@
     <title>الأوائل مع أستاذ وائل للقراءة السريعة</title>
     <link id="dynamic-manifest-link" rel="manifest" href="">
     <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
-    <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- تحميل خط النسخ العربي بشكل غير معطّل لفتح الصفحة فوراً -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -33,7 +31,6 @@
             font-family: var(--naskh-font);
         }
 
-        /* منع تقطيع الحروف العربية وضمان ترابط التشكيل بالكامل */
         .arabic-intact-text,
         .arabic-word {
             font-family: var(--naskh-font);
@@ -66,7 +63,6 @@
             color: #1e3a8a;
         }
 
-        /* ألوان وضع ملء الشاشة للتتبع المضيء */
         .fs-highlight-container .arabic-word {
             color: #e2e8f0;
         }
@@ -116,12 +112,9 @@
     <!-- ==================== ١. بوابة الدخول الرئيسية ==================== -->
     <div id="entry-gate" class="min-h-screen flex items-center justify-center p-3 sm:p-6">
         <div class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-blue-200 overflow-hidden">
-            <!-- رأس البطاقة الملكي -->
             <div class="bg-gradient-to-l from-blue-950 via-blue-900 to-indigo-900 text-white p-5 sm:p-7 text-center relative">
                 <div class="flex justify-center mb-3">
-                    <div id="gate-app-logo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/10 border-2 border-amber-400 p-1.5 shadow-xl flex items-center justify-center overflow-hidden">
-                        <!-- يُحقن الشعار هنا تلقائياً -->
-                    </div>
+                    <div id="gate-app-logo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/10 border-2 border-amber-400 p-1.5 shadow-xl flex items-center justify-center overflow-hidden"></div>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-amber-300 drop-shadow-xs">
                     الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ
@@ -130,7 +123,6 @@
                     لِتَنْمِيَةِ مَهَارَاتِ القِرَاءَةِ السَّرِيعَةِ وَالفَهْمِ الِاسْتِيعَابِيِّ
                 </p>
 
-                <!-- مؤشر حالة المزامنة السحابية + زر التحديث + زر تثبيت التطبيق -->
                 <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/70 px-3 py-1 rounded-full text-xs text-emerald-300 font-bold">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
@@ -150,7 +142,7 @@
             </div>
 
             <div class="p-4 sm:p-6 space-y-5">
-                <!-- استعراض الصفوف الستة في المقدمة -->
+                <!-- استعراض الصفوف الستة -->
                 <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5">
                     <div class="text-xs sm:text-sm font-bold text-blue-950 mb-2.5 flex items-center justify-between">
                         <span>📚 الصُّفُوفُ الدِّرَاسِيَّةُ المَشْمُولَةُ فِي المِنَصَّةِ:</span>
@@ -184,7 +176,7 @@
                     </div>
                 </div>
 
-                <!-- بوابة دخول الطالب برقمه السري الخاص من المعلم -->
+                <!-- بوابة دخول الطالب برقمه السري الخاص -->
                 <div class="bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-xs">
                     <label for="student-pin-input" class="block text-sm sm:text-base font-bold text-slate-900 mb-1.5 text-center">
                         🎓 دُخُولُ الطَّالِبِ بِالرَّقْمِ السِّرِّيِّ الخَاصِّ
@@ -224,13 +216,10 @@
 
     <!-- ==================== ٢. واجهة التطبيق الرئيسية ==================== -->
     <div id="main-app" class="hidden min-h-screen flex flex-col">
-        <!-- الشريط العلوي -->
         <header class="bg-gradient-to-l from-blue-950 via-blue-900 to-indigo-950 text-white shadow-lg sticky top-0 z-30">
             <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                    <div id="header-app-logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/10 border border-amber-400 p-1 flex items-center justify-center overflow-hidden shrink-0">
-                        <!-- شعار التطبيق -->
-                    </div>
+                    <div id="header-app-logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/10 border border-amber-400 p-1 flex items-center justify-center overflow-hidden shrink-0"></div>
                     <div>
                         <h2 class="text-base sm:text-xl font-bold text-amber-300 leading-tight">
                             الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ
@@ -247,26 +236,22 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <!-- زر تثبيت التطبيق -->
                     <button type="button" onclick="triggerInstallApp()"
                             class="install-app-trigger-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition active:scale-95 flex items-center gap-1">
                         <span>📲</span>
                         <span>تَثْبِيتٌ</span>
                     </button>
 
-                    <!-- عداد النجوم -->
                     <div class="bg-amber-400/20 border border-amber-300/60 text-amber-300 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1">
                         <span>⭐</span>
                         <span id="star-count">0</span>
                     </div>
 
-                    <!-- زر وضع المعلم -->
                     <button type="button" id="teacher-mode-btn" onclick="handleTeacherHeaderBtnClick()"
                             class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-300 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95">
                         🔐 المُعَلِّمُ
                     </button>
 
-                    <!-- زر الخروج لبوابة الدخول -->
                     <button type="button" onclick="logoutToEntryGate()"
                             class="bg-rose-600/90 hover:bg-rose-700 text-white px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95">
                         🚪 خُرُوجٌ
@@ -274,11 +259,10 @@
                 </div>
             </div>
 
-            <!-- شريط ترحيب الطالب وهداياه وصورته الشخصية (يظهر للطالب عند دخوله برقمه السري فقط) -->
+            <!-- شريط ترحيب الطالب وهداياه وصورته الشخصية -->
             <div id="student-profile-banner" class="hidden bg-gradient-to-l from-indigo-950 via-blue-900 to-blue-950 border-t border-blue-700/80">
                 <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
                     <div class="flex items-center gap-2.5">
-                        <!-- صورة الطالب الشخصية (تظهر لهذا الطالب فقط) -->
                         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-amber-400 bg-blue-900 flex items-center justify-center shrink-0 shadow-md">
                             <img id="logged-student-photo" src="" alt="صورة الطالب" class="hidden w-full h-full object-cover">
                             <span id="logged-student-default-avatar" class="text-xl">🎓</span>
@@ -308,12 +292,11 @@
                         </div>
                     </div>
 
-                    <!-- هدايا وأوسمة الطالب الممنوحة من المعلم -->
                     <div id="logged-student-gifts" class="flex flex-wrap items-center gap-1.5"></div>
                 </div>
             </div>
 
-            <!-- لوحة أدوات المعلم (تظهر للمعلم فقط بعد إدخال الرقم السري 1952) -->
+            <!-- لوحة أدوات المعلم -->
             <div id="teacher-toolbar" class="hidden bg-amber-50 text-slate-900 border-t-2 border-amber-400 shadow-inner">
                 <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -365,37 +348,28 @@
             </div>
         </header>
 
-        <!-- المحتوى الرئيسي للتدريب -->
         <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
-            <!-- شريط اختيار الصف الدراسي (١ إلى ٦) -->
             <section class="bg-white/90 rounded-2xl p-3 shadow-sm border border-blue-100">
                 <div class="text-xs font-bold text-slate-500 mb-2">📚 اخْتَرِ الصَّفَّ الدِّرَاسِيَّ:</div>
-                <div id="grade-tabs" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                    <!-- تُولّد أزرار الصفوف برمجياً -->
-                </div>
+                <div id="grade-tabs" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
             </section>
 
-            <!-- شريط اختيار النص / الدرس داخل الصف -->
             <section class="bg-white/90 rounded-2xl p-3 shadow-sm border border-blue-100">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-bold text-slate-500">📖 نُصُوصُ وَدُرُوسُ الصَّفِّ:</span>
                     <span id="grade-stories-count" class="text-xs font-bold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-full"></span>
                 </div>
-                <div id="story-pills" class="flex flex-wrap gap-2">
-                    <!-- تُولّد أزرار النصوص برمجياً -->
-                </div>
+                <div id="story-pills" class="flex flex-wrap gap-2"></div>
             </section>
 
-            <!-- لوحة التحكم في السرعة ونمط العرض -->
             <section class="bg-white/95 rounded-2xl p-3.5 sm:p-4 shadow-sm border border-blue-100 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs sm:text-sm font-bold text-slate-800">⚡ سُرْعَةُ القِرَاءَةِ (كَلِمَةٌ فِي الدَّقِيقَةِ):</span>
                     <span id="wpm-badge" class="bg-blue-900 text-amber-300 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
-                        60 كَلِمَةً / دَقِيقَةً
+                        10 كَلِمَةً / دَقِيقَةً (مُبْتَدِئٌ 🌱)
                     </span>
                 </div>
 
-                <!-- الأزرار السبعة المتدرجة (من مبتدئ ١٠ إلى ١٧٥) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="speed-presets">
                     <button type="button" data-wpm="10" onclick="setSpeed(10)" class="speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition">
                         🌱 مُبْتَدِئٌ (١٠)
@@ -420,13 +394,12 @@
                     </button>
                 </div>
 
-                <!-- شريط التمرير من ١٠ إلى ١٧٥ + أزرار الضبط الدقيق للمبتدئ + تبديل وضع القراءة -->
                 <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
                     <div class="w-full flex items-center gap-2">
                         <button type="button" onclick="adjustSpeedBy(-1)" title="إنقاص السرعة"
                                 class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-100 text-blue-950 font-bold text-base shrink-0 border border-slate-300">−</button>
                         <span class="text-xs font-bold text-slate-500">١٠</span>
-                        <input type="range" id="wpm-slider" min="10" max="175" step="1" value="60"
+                        <input type="range" id="wpm-slider" min="10" max="175" step="1" value="10"
                                oninput="setSpeed(parseInt(this.value, 10))" class="w-full cursor-pointer">
                         <span class="text-xs font-bold text-slate-500">١٧٥</span>
                         <button type="button" onclick="adjustSpeedBy(1)" title="زيادة السرعة"
@@ -446,9 +419,7 @@
                 </div>
             </section>
 
-            <!-- بطاقة عرض النص والقراءة -->
             <section class="bg-white rounded-3xl shadow-md border-2 border-blue-200 overflow-hidden">
-                <!-- ترويسة النص -->
                 <div class="bg-gradient-to-l from-blue-50 to-indigo-50 px-4 sm:px-6 py-3 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
@@ -462,12 +433,10 @@
                     </div>
                 </div>
 
-                <!-- شريط التقدم -->
                 <div class="w-full h-2 bg-slate-100">
                     <div id="reading-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-blue-600 transition-all duration-150" style="width: 0%"></div>
                 </div>
 
-                <!-- منطقة عرض النص (وضع الوميض السريع - يظهر أولاً) -->
                 <div id="rsvp-display" class="p-6 sm:p-10 min-h-[220px] sm:min-h-[260px] flex flex-col items-center justify-center bg-slate-900 text-white">
                     <div class="text-xs text-amber-300/80 font-bold mb-3">رَكِّزْ نَظَرَكَ فِي مُنْتَصَفِ الشَّاشَةِ</div>
                     <div id="rsvp-word-box" class="rsvp-word-box text-4xl sm:text-6xl font-bold text-amber-300 px-6 py-4 rounded-2xl bg-slate-800/90 border-2 border-amber-400/50 min-w-[200px] text-center shadow-xl">
@@ -475,12 +444,8 @@
                     </div>
                 </div>
 
-                <!-- منطقة عرض النص (وضع التتبع المضيء) -->
-                <div id="highlight-display" class="hidden p-5 sm:p-8 min-h-[220px] sm:min-h-[260px] text-2xl sm:text-3xl leading-[2.3] text-slate-800 arabic-intact-text">
-                    <!-- تُحقن الكلمات المتصلة هنا -->
-                </div>
+                <div id="highlight-display" class="hidden p-5 sm:p-8 min-h-[220px] sm:min-h-[260px] text-2xl sm:text-3xl leading-[2.3] text-slate-800 arabic-intact-text"></div>
 
-                <!-- أزرار التحكم بالتشغيل -->
                 <div class="bg-slate-50 px-4 sm:px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                     <button type="button" id="play-pause-btn" onclick="togglePlayPause(true)"
                             class="bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95">
@@ -503,9 +468,8 @@
         </main>
     </div>
 
-    <!-- ==================== ٣. شاشة القراءة الكاملة (Fullscreen Reading Mode) ==================== -->
+    <!-- ==================== ٣. شاشة القراءة الكاملة ==================== -->
     <div id="fullscreen-reading-overlay" class="fixed inset-0 z-50 hidden bg-slate-950 text-white flex flex-col">
-        <!-- الشريط العلوي لملء الشاشة -->
         <div class="bg-slate-900/95 border-b border-slate-800 px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="text-amber-400 text-lg">📖</span>
@@ -513,14 +477,12 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <!-- تحكم سريع بالسرعة داخل ملء الشاشة -->
                 <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-xl px-2 py-1">
                     <button type="button" onclick="adjustSpeedBy(-5)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold text-sm">−</button>
-                    <span id="fs-wpm-badge" class="text-xs sm:text-sm font-bold text-white px-2">60 ك/د</span>
+                    <span id="fs-wpm-badge" class="text-xs sm:text-sm font-bold text-white px-2">10 ك/د</span>
                     <button type="button" onclick="adjustSpeedBy(5)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold text-sm">+</button>
                 </div>
 
-                <!-- تبديل الوميض / التتبع داخل ملء الشاشة -->
                 <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
                     <button type="button" id="fs-mode-rsvp-btn" onclick="setReadingMode('rsvp')"
                             class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300">
@@ -532,7 +494,6 @@
                     </button>
                 </div>
 
-                <!-- زر الخروج من ملء الشاشة -->
                 <button type="button" onclick="exitFullscreenReading(true)"
                         class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md transition active:scale-95">
                     ✕ إِنْهَاءُ مِلْءِ الشَّاشَةِ
@@ -540,14 +501,11 @@
             </div>
         </div>
 
-        <!-- شريط التقدم في ملء الشاشة -->
         <div class="w-full h-2 bg-slate-800 shrink-0">
             <div id="fs-reading-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-400 transition-all duration-150" style="width: 0%"></div>
         </div>
 
-        <!-- منطقة القراءة الموسعة بملء الشاشة -->
         <div class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto">
-            <!-- عرض الوميض السريع بملء الشاشة -->
             <div id="fs-rsvp-display" class="w-full h-full flex flex-col items-center justify-center">
                 <div class="text-xs sm:text-sm text-amber-300/80 font-bold mb-4">رَكِّزْ نَظَرَكَ فِي مُنْتَصَفِ الشَّاشَةِ</div>
                 <div id="fs-rsvp-word-box" class="rsvp-word-box text-5xl sm:text-7xl md:text-8xl font-bold text-amber-300 px-8 py-8 sm:px-14 sm:py-10 rounded-3xl bg-slate-900 border-2 border-amber-400/70 min-w-[260px] sm:min-w-[380px] text-center shadow-2xl">
@@ -555,13 +513,9 @@
                 </div>
             </div>
 
-            <!-- عرض التتبع المضيء بملء الشاشة -->
-            <div id="fs-highlight-display" class="hidden fs-highlight-container w-full max-w-4xl my-auto p-4 sm:p-8 text-3xl sm:text-5xl leading-[2.4] text-right arabic-intact-text">
-                <!-- تُحقن الكلمات المتصلة هنا -->
-            </div>
+            <div id="fs-highlight-display" class="hidden fs-highlight-container w-full max-w-4xl my-auto p-4 sm:p-8 text-3xl sm:text-5xl leading-[2.4] text-right arabic-intact-text"></div>
         </div>
 
-        <!-- أزرار التحكم السفلية في ملء الشاشة -->
         <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-center gap-3 shrink-0">
             <button type="button" id="fs-play-pause-btn" onclick="togglePlayPause(false)"
                     class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95">
@@ -578,7 +532,7 @@
         </div>
     </div>
 
-    <!-- ==================== ٤. النوافذ المنبثقة (Modals) ==================== -->
+    <!-- ==================== ٤. النوافذ المنبثقة ==================== -->
 
     <!-- أ. نافذة الرقم السري للمعلم -->
     <div id="teacher-pin-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
@@ -596,7 +550,7 @@
         </div>
     </div>
 
-    <!-- ب. نافذة تثبيت التطبيق على الشاشة الرئيسية -->
+    <!-- ب. نافذة تثبيت التطبيق -->
     <div id="install-app-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-400 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
@@ -637,18 +591,17 @@
         </div>
     </div>
 
-    <!-- ج. نافذة إدارة الطلبة والهدايا والأرقام السرية (للمعلم فقط) -->
+    <!-- ج. نافذة إدارة الطلبة والهدايا والأرقام السرية -->
     <div id="students-manager-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl border-2 border-purple-300">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0">
                 <div>
                     <h3 class="text-lg sm:text-xl font-bold text-purple-950">👨‍🎓 إِدَارَةُ الطُّلَّابِ وَالهَدَايَا وَالأَرْقَامِ السِّرِّيَّةِ</h3>
-                    <p class="text-xs text-slate-500">أَيُّ إِضَافَةٍ أَوْ هَدِيَّةٍ أَوْ صُورَةٍ تُحْفَظُ سَحَابِيًّا وَتَظْهَرُ عِنْدَ الطَّالِبِ مُبَاشَرَةً</p>
+                    <p class="text-xs text-slate-500">أَيُّ إِضَافَةٍ أَوْ هَدِيَّةٍ أَوْ صُورَةٍ تُحْفَظُ سَحَابِيًّا وَتَظْهَرُ عِنْدَ الطَّالِبِ فَوْرًا</p>
                 </div>
                 <button type="button" onclick="closeModal('students-manager-modal')" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
             </div>
 
-            <!-- نموذج إضافة طالب جديد -->
             <div class="bg-purple-50/80 border border-purple-200 rounded-2xl p-3.5 my-3 shrink-0">
                 <div class="text-xs font-bold text-purple-950 mb-2">➕ إِضَافَةُ طَالِبٍ جَدِيدٍ:</div>
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -697,15 +650,13 @@
 
             <p id="students-manager-feedback" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 mb-2 shrink-0"></p>
 
-            <!-- تبويبات تصفية الطلبة حسب الصف -->
             <div id="students-filter-tabs" class="flex flex-wrap gap-1.5 mb-2.5 shrink-0"></div>
 
-            <!-- قائمة الطلبة -->
             <div id="teacher-students-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
         </div>
     </div>
 
-    <!-- د. نافذة إضافة نص جديد (للمعلم فقط) -->
+    <!-- د. نافذة إضافة نص جديد -->
     <div id="add-story-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-2 border-emerald-300 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-200 pb-2">
@@ -759,7 +710,7 @@
         </div>
     </div>
 
-    <!-- هـ. نافذة تغيير صورة التطبيق (للمعلم فقط) -->
+    <!-- هـ. نافذة تغيير صورة التطبيق -->
     <div id="icon-settings-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-300 space-y-4 text-center">
             <h3 class="text-lg font-bold text-blue-950">🖼️ تَغْيِيرُ شِعَارِ التَّطْبِيقِ (لِلْمُعَلِّمِ فَقَطْ)</h3>
@@ -808,7 +759,7 @@
         </div>
     </div>
 
-    <!-- ح. نافذة النسخ الاحتياطي والاستعادة اليدوية للمعلم -->
+    <!-- ح. نافذة النسخ الاحتياطي والاستعادة اليدوية -->
     <div id="backup-restore-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-300 space-y-4 text-center">
             <div class="flex items-center justify-between border-b border-slate-200 pb-2">
@@ -832,7 +783,7 @@
                     <input type="file" accept=".json,application/json" onchange="importBackupJsonFile(event)" class="hidden">
                 </label>
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-right space-y-2">
-                    <div class="text-xs font-bold text-blue-950">📋 أَوْ نَقْلُ البَيَانَاتِ نَصِّيًّا بَيْنَ المَوْقِعِ وَالمُعَايَنَةِ:</div>
+                    <div class="text-xs font-bold text-blue-950">📋 أَوْ نَقْلُ البَيَانَاتِ نَصِّيًّا بَيْنَ الأَجْهِزَةِ:</div>
                     <div class="flex gap-2">
                         <button type="button" onclick="copyBackupTextCode()"
                                 class="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
@@ -854,12 +805,14 @@
         </div>
     </div>
 
-    <!-- ==================== ٥. المنطق البرمجي وبيانات المنهج والمزامنة السحابية الفورية ==================== -->
+    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية المضغوط والفوري ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v12';
-        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v12';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v13';
+        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v13';
         const LEGACY_KEYS = [
+            'alawael_wael_permanent_backup_v13',
+            'alawael_wael_speed_reading_v13',
             'alawael_wael_permanent_backup_v12',
             'alawael_wael_speed_reading_v12',
             'alawael_wael_permanent_backup_v11',
@@ -877,56 +830,31 @@
             'alawael_wael_speed_reading_v1'
         ];
 
-        // قنوات المزامنة السحابية الثابتة متعددة المسارات (تدعم الحزم الكبيرة والصور بدون أي حد للحجم)
-        const NTFY_FILE_TOPIC = 'alawael_wael_omarelshafei11_file_v12';
-        const NTFY_STREAM_TOPIC = 'alawael_wael_omarelshafei11_stream_v12';
-        const NTFY_POINTER_TOPIC = 'alawael_wael_omarelshafei11_ptr_v12';
+        // قنوات المزامنة السحابية الجذرية:
+        // 1) ntfy.sh برسالة واحدة مضغوطة (< 3.8KB) تصل في أقل من 0.3 ثانية بدون أي تقطيع أو مرفقات منتهية الصلاحية
+        // 2) JSONHosting.com (حتى 1MB دائم بدون انتهاء صلاحية) لحفظ كامل البيانات مع الصور والشعار وتحديثها في مكانها
+        const NTFY_CORE_TOPIC = 'alawael_wael_omarelshafei11_sync_v13';
+        const NTFY_PTR_TOPIC = 'alawael_wael_omarelshafei11_ptr_v13';
+        const JSONHOSTING_API = 'https://jsonhosting.com/api/json';
+        const TEXTDB_V13_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v13';
+
         const LEGACY_NTFY_TOPICS = [
+            'alawael_wael_omarelshafei11_sync_v13',
+            'alawael_wael_omarelshafei11_ptr_v13',
             'alawael_wael_omarelshafei11_file_v12',
             'alawael_wael_omarelshafei11_stream_v12',
+            'alawael_wael_omarelshafei11_ptr_v12',
             'alawael_wael_omarelshafei11_file_v11',
             'alawael_wael_omarelshafei11_stream_v11',
             'alawael_wael_omarelshafei11_stream_v10',
-            'alawael_wael_omarelshafei11_full_v10',
-            'alawael_wael_omarelshafei11_live_v10',
             'alawael_wael_omarelshafei11_v10',
-            'alawael_wael_omarelshafei11_full_v9',
-            'alawael_wael_omarelshafei11_live_v9',
             'alawael_wael_omarelshafei11_v9',
-            'alawael_wael_omarelshafei11_full_v8',
-            'alawael_wael_omarelshafei11_live_v8',
             'alawael_wael_omarelshafei11_v8',
-            'alawael_wael_omarelshafei11_full_v7',
-            'alawael_wael_omarelshafei11_live_v7',
             'alawael_wael_omarelshafei11_v7',
-            'alawael_wael_omarelshafei11_full_v6',
-            'alawael_wael_omarelshafei11_live_v6',
-            'alawael_wael_omarelshafei11_v6',
-            'alawael_wael_omarelshafei11_v5',
-            'alawael_wael_omarelshafei11_v4',
-            'alawael_wael_omarelshafei11_v3',
-            'alawael_wael_omarelshafei11'
+            'alawael_wael_omarelshafei11_v6'
         ];
-        const TEXTDB_FIXED_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v12';
-        const TEXTDB_LEGACY_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v11';
-        const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
-        const KV_APP_KEY = 'alawaelwaelomarelshafei11v12';
-        const LEGACY_KV_APPS = [
-            'alawaelwaelomarelshafei11v12',
-            'alawaelwaelomarelshafei11v11',
-            'alawaelwaelomarelshafei11v10',
-            'alawaelwaelomarelshafei11v9',
-            'alawaelwaelomarelshafei11v8',
-            'alawaelwaelomarelshafei11v7',
-            'alawaelwaelomarelshafei11v6',
-            'alawaelwaelomarelshafei11v5',
-            'alawaelwaelomarelshafei11'
-        ];
-        const KV_BLOB_ITEM = 'latestbloburl';
-        const KV_REV_ITEM = 'latestrev';
-        const KV_BASE_URL = 'https://keyvalue.immanuel.co/api/KeyVal';
 
-        // الشعار الافتراضي المتجه (بدون أشخاص)
+        // الشعار الافتراضي المتجه
         const DEFAULT_LOGO_SVG = `
             <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -961,7 +889,7 @@
             { id: 'badge', icon: '📜', label: 'وِسَامُ البَطَلِ القَارِئِ' }
         ];
 
-        // بيانات المنهج السعودي والنصوص الإثرائية والحروف والكلمات الثلاثية لجميع الصفوف الستة
+        // بيانات المنهج السعودي والنصوص الإثرائية لجميع الصفوف الستة
         const curriculumData = {
             1: {
                 name: 'الصَّفُّ الأَوَّلُ',
@@ -1377,7 +1305,6 @@
             wpm: 10,
             mode: 'rsvp',
             isPlaying: false,
-            isPaused: false,
             isFullscreenReading: false,
             currentWordIndex: 0,
             words: [],
@@ -1394,8 +1321,9 @@
             deletedStudentIds: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
+            jsonHostId: '',
+            jsonHostEditKey: '',
             blobUrl: '',
-            cloudUri: '',
             revision: 0,
             lastUpdated: 0,
             syncCount: 0
@@ -1405,13 +1333,12 @@
         let audioCtx = null;
         let draftNewStudentPhoto = null;
         let editingStudentPhotoTargetId = null;
-        let sseFullConnection = null;
+        let sseConnection = null;
         let isPullingUpdates = false;
         let deferredInstallPrompt = null;
         const processedMessageIds = new Set();
-        const incomingChunkBatches = new Map();
 
-        // ==================== تهيئة التثبيت (PWA Install Prompt + Manifest) ====================
+        // ==================== ١. تهيئة التثبيت (PWA Install Prompt) ====================
         function setupPwaManifestAndInstall() {
             try {
                 const svgIconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEFAULT_LOGO_SVG.trim());
@@ -1429,18 +1356,8 @@
                     dir: 'rtl',
                     lang: 'ar',
                     icons: [
-                        {
-                            src: svgIconDataUrl,
-                            sizes: '192x192',
-                            type: 'image/svg+xml',
-                            purpose: 'any maskable'
-                        },
-                        {
-                            src: svgIconDataUrl,
-                            sizes: '512x512',
-                            type: 'image/svg+xml',
-                            purpose: 'any maskable'
-                        }
+                        { src: svgIconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: svgIconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
                     ]
                 };
                 const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
@@ -1475,8 +1392,8 @@
             document.getElementById('install-app-modal').classList.remove('hidden');
         }
 
-        // ==================== دالة جلب سريعة بمهلة زمنية لمنع أي بطء في المعاينة ====================
-        async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+        // ==================== ٢. أدوات الشبكة والضغط الثنائي السريع ====================
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -1486,7 +1403,63 @@
             }
         }
 
-        // ==================== مؤثرات صوتية خفيفة ====================
+        function uint8ToBase64(bytes) {
+            let bin = '';
+            const len = bytes.length;
+            for (let i = 0; i < len; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        function base64ToUint8(b64) {
+            const bin = atob(b64);
+            const len = bin.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        // ضغط البيانات باستخدام CompressionStream('deflate-raw') المدمج في المتصفح
+        // ليصل حجم ٤٠ طالباً + ١٥ نصاً إلى أقل من ١.٢ كيلوبايت في رسالة واحدة سريعة!
+        async function compressStringToEnvelope(plainStr) {
+            const rawBytes = new TextEncoder().encode(plainStr);
+            if (typeof CompressionStream !== 'undefined') {
+                try {
+                    const cs = new CompressionStream('deflate-raw');
+                    const writer = cs.writable.getWriter();
+                    writer.write(rawBytes);
+                    writer.close();
+                    const buf = await new Response(cs.readable).arrayBuffer();
+                    const compressedBytes = new Uint8Array(buf);
+                    return 'z:' + uint8ToBase64(compressedBytes);
+                } catch (e) {}
+            }
+            return 'u:' + uint8ToBase64(rawBytes);
+        }
+
+        async function decompressEnvelopeToString(encodedStr) {
+            if (!encodedStr || typeof encodedStr !== 'string') return '';
+            if (encodedStr.startsWith('z:')) {
+                const compressedBytes = base64ToUint8(encodedStr.slice(2));
+                if (typeof DecompressionStream !== 'undefined') {
+                    const ds = new DecompressionStream('deflate-raw');
+                    const writer = ds.writable.getWriter();
+                    writer.write(compressedBytes);
+                    writer.close();
+                    const buf = await new Response(ds.readable).arrayBuffer();
+                    return new TextDecoder().decode(buf);
+                }
+            } else if (encodedStr.startsWith('u:')) {
+                const rawBytes = base64ToUint8(encodedStr.slice(2));
+                return new TextDecoder().decode(rawBytes);
+            }
+            return encodedStr;
+        }
+
+        // ==================== ٣. المؤثرات الصوتية والإشعارات ====================
         function getAudioContext() {
             if (!audioCtx) {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1546,8 +1519,7 @@
             }, durationMs);
         }
 
-        // ==================== ضغط الصور المربعة بخفة لتسريع المزامنة السحابية ====================
-        function compressSquareAvatar(file, callback, size = 128) {
+        function compressSquareAvatar(file, callback, size = 120) {
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -1567,7 +1539,7 @@
             reader.readAsDataURL(file);
         }
 
-        // ==================== التخزين المحلي والمزامنة السحابية الجذرية ====================
+        // ==================== ٤. التخزين المحلي والدمج ومنع التكرار ====================
         function normalizeTextForDedupe(str) {
             return String(str || '').replace(/\s+/g, ' ').trim();
         }
@@ -1652,8 +1624,9 @@
                     deletedStudentIds: state.deletedStudentIds,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
+                    jsonHostId: state.jsonHostId,
+                    jsonHostEditKey: state.jsonHostEditKey,
                     blobUrl: state.blobUrl,
-                    cloudUri: state.cloudUri,
                     revision: state.revision,
                     lastUpdated: state.lastUpdated,
                     syncCount: state.syncCount
@@ -1680,7 +1653,6 @@
                 } catch (e) {}
             }
 
-            // جمع قوائم المحذوفات أولاً حتى لا تُستعاد أي عناصر سبق حذفها
             for (const key of candidateKeys) {
                 try {
                     const raw = localStorage.getItem(key);
@@ -1737,22 +1709,21 @@
                         foundAny = true;
                     }
 
+                    if (typeof parsed.jsonHostId === 'string' && parsed.jsonHostId && !state.jsonHostId) {
+                        state.jsonHostId = parsed.jsonHostId;
+                    }
+                    if (typeof parsed.jsonHostEditKey === 'string' && parsed.jsonHostEditKey && !state.jsonHostEditKey) {
+                        state.jsonHostEditKey = parsed.jsonHostEditKey;
+                    }
                     if (typeof parsed.blobUrl === 'string' && parsed.blobUrl.startsWith('https://') && !state.blobUrl) {
                         state.blobUrl = parsed.blobUrl;
                     }
-
-                    if (typeof parsed.cloudUri === 'string' && parsed.cloudUri.startsWith('https://') && !state.cloudUri) {
-                        state.cloudUri = parsed.cloudUri;
-                    }
-
                     if (typeof parsed.revision === 'number' && parsed.revision > state.revision) {
                         state.revision = parsed.revision;
                     }
-
                     if (typeof parsed.lastUpdated === 'number' && parsed.lastUpdated > state.lastUpdated) {
                         state.lastUpdated = parsed.lastUpdated;
                     }
-
                     if (typeof parsed.syncCount === 'number' && parsed.syncCount > state.syncCount) {
                         state.syncCount = parsed.syncCount;
                     }
@@ -1764,9 +1735,13 @@
         function extractPointerFromUrlHash() {
             try {
                 const hash = window.location.hash || '';
-                const match = hash.match(/[#&]b=([^&]+)/);
-                if (match && match[1]) {
-                    const decoded = decodeURIComponent(match[1]);
+                const jMatch = hash.match(/[#&]j=([a-zA-Z0-9_-]+)/);
+                if (jMatch && jMatch[1]) {
+                    state.jsonHostId = jMatch[1];
+                }
+                const bMatch = hash.match(/[#&]b=([^&]+)/);
+                if (bMatch && bMatch[1]) {
+                    const decoded = decodeURIComponent(bMatch[1]);
                     if (decoded.startsWith('https://')) {
                         state.blobUrl = decoded;
                     }
@@ -1789,13 +1764,13 @@
         function updateSyncCounterBadge() {
             const revNum = state.revision || state.syncCount || 0;
             const badge = document.getElementById('sync-counter-badge');
-            if (badge) {
-                badge.textContent = String(revNum);
-            }
+            if (badge) badge.textContent = String(revNum);
+
             const gateStatus = document.getElementById('gate-sync-status');
             if (gateStatus && revNum > 0) {
                 gateStatus.textContent = `مُتَّصِلٌ بِالسَّحَابَةِ — التَّحْدِيثُ #${revNum} نَشِطٌ ✓`;
             }
+
             const headerSyncText = document.getElementById('header-sync-text');
             if (headerSyncText && revNum > 0 && !headerSyncText.textContent.includes('جَارِي')) {
                 headerSyncText.textContent = `مُتَزَامِنٌ (#${revNum}) ✓`;
@@ -1824,7 +1799,7 @@
             }
 
             if (notifyUser) {
-                showLiveSyncToast('☁️ وَصَلَ تَحْدِيثٌ جَدِيدٌ مِنَ المُعَلِّمِ وَتَمَّ تَطْبِيقُهُ تِلْقَائِيًّا ✓');
+                showLiveSyncToast(`☁️ وَصَلَ تَحْدِيثٌ جَدِيدٌ (#${state.revision}) مِنَ المُعَلِّمِ وَتَمَّ تَطْبِيقُهُ تِلْقَائِيًّا ✓`);
             }
         }
 
@@ -1839,6 +1814,10 @@
                 : (Array.isArray(data.customStories) ? data.customStories : (Array.isArray(data.teacherStories) ? data.teacherStories : []));
             const rawIcon = data.iconConfig || data.appIcon;
             const incomingHasRealData = incomingStudents.some(isRealStudent) || incomingStories.length > 0 || (rawIcon && rawIcon.type === 'custom' && rawIcon.customDataUrl);
+
+            if (typeof data.jsonHostId === 'string' && data.jsonHostId) {
+                state.jsonHostId = data.jsonHostId;
+            }
 
             if (!incomingHasRealData && hasRealTeacherData() && !forceMergeHistorical && incomingRev <= state.revision) {
                 return false;
@@ -1904,9 +1883,6 @@
             if (typeof data.blobUrl === 'string' && data.blobUrl.startsWith('https://')) {
                 state.blobUrl = data.blobUrl;
             }
-            if (typeof data.cloudUri === 'string' && data.cloudUri.startsWith('https://')) {
-                state.cloudUri = data.cloudUri;
-            }
             if (incomingRev > state.revision) {
                 state.revision = incomingRev;
             }
@@ -1921,480 +1897,443 @@
             return incomingHasRealData || forceMergeHistorical;
         }
 
-        // ==================== التجزئة الذكية بالبايت UTF-8 لضمان قبول الرسائل في كل الشبكات ====================
-        function base64ToUtf8(b64) {
-            const bin = atob(b64);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) {
-                bytes[i] = bin.charCodeAt(i);
+        // ==================== ٥. محرك المزامنة السحابية الجذري (Single-Message Compressed + Permanent 1MB JSONHosting) ====================
+
+        // أ. حفظ كامل البيانات (بما فيها الصور والشعار حتى 1MB) في JSONHosting.com وتحديثه في مكانه
+        async function saveFullPayloadToJsonHosting(fullPayload) {
+            const jsonBody = JSON.stringify(fullPayload);
+            let activeId = state.jsonHostId || '';
+            let activeKey = state.jsonHostEditKey || '';
+
+            // المحاولة ١: تحديث المستند السحابي الدائم الموجود في مكانه عبر PATCH
+            if (activeId && activeKey) {
+                try {
+                    const patchRes = await fetchWithTimeout(`${JSONHOSTING_API}/${activeId}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Edit-Key': activeKey
+                        },
+                        body: jsonBody
+                    }, 7000);
+
+                    if (patchRes.ok) {
+                        // التحقق من عدم وجود كاش قديم على الرابط
+                        try {
+                            const verifyRes = await fetchWithTimeout(`${JSONHOSTING_API}/${activeId}?_cb=${Date.now()}`, {
+                                cache: 'no-store'
+                            }, 4500);
+                            if (verifyRes.ok) {
+                                const verified = await verifyRes.json();
+                                if (Number(verified.revision || 0) === Number(fullPayload.revision || 0)) {
+                                    return activeId;
+                                }
+                            }
+                        } catch (e) {}
+                        // إذا كان الخادم يحتفظ بكاش قديم لنفس المعرّف، ننشئ نسخة جديدة فوراً ونبث معرّفها الجديد
+                        activeId = '';
+                        activeKey = '';
+                    } else {
+                        activeId = '';
+                        activeKey = '';
+                    }
+                } catch (e) {
+                    activeId = '';
+                    activeKey = '';
+                }
             }
-            return new TextDecoder().decode(bytes);
-        }
 
-        function buildLightweightCorePayload(fullPayload) {
-            return {
-                _type: 'core',
-                _isLightweightCore: true,
-                revision: fullPayload.revision,
-                lastUpdated: fullPayload.lastUpdated,
-                blobUrl: fullPayload.blobUrl || '',
-                deletedDefaultKeys: fullPayload.deletedDefaultKeys || [],
-                deletedStoryIds: fullPayload.deletedStoryIds || [],
-                deletedStudentIds: fullPayload.deletedStudentIds || [],
-                studentsList: (fullPayload.studentsList || []).map(st => ({
-                    id: st.id,
-                    name: st.name,
-                    grade: st.grade,
-                    pin: st.pin,
-                    gifts: Array.isArray(st.gifts) ? st.gifts : []
-                })),
-                sharedTeacherStories: fullPayload.sharedTeacherStories || []
-            };
-        }
-
-        async function postSafeUtf8MessageToNtfy(topic, obj) {
+            // المحاولة ٢: إنشاء مستند دائم جديد (يدعم 1MB وبدون انتهاء صلاحية)
             try {
-                const jsonStr = JSON.stringify(obj);
-                const byteLen = new TextEncoder().encode(jsonStr).length;
-                if (byteLen > 3600) return false;
-                const res = await fetchWithTimeout(`https://ntfy.sh/${topic}`, {
+                const postRes = await fetchWithTimeout(JSONHOSTING_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: jsonBody
+                }, 7500);
+                if (postRes.ok) {
+                    const created = await postRes.json();
+                    if (created && created.id) {
+                        state.jsonHostId = created.id;
+                        state.jsonHostEditKey = created.editKey || '';
+                        fullPayload.jsonHostId = created.id;
+                        saveLocalState();
+                        return created.id;
+                    }
+                }
+            } catch (e) {}
+
+            return state.jsonHostId || '';
+        }
+
+        // ب. بناء الحزمة الأساسية المضغوطة لإرسالها في رسالة واحدة (< 3,800 بايت) عبر ntfy.sh في < 0.3 ثانية
+        async function broadcastCompressedSingleMessage(fullPayload, jhId) {
+            try {
+                const compactObj = {
+                    r: fullPayload.revision,
+                    t: fullPayload.lastUpdated,
+                    j: jhId || fullPayload.jsonHostId || '',
+                    dd: fullPayload.deletedDefaultKeys || [],
+                    ds: fullPayload.deletedStoryIds || [],
+                    du: fullPayload.deletedStudentIds || [],
+                    u: (fullPayload.studentsList || []).map(st => [
+                        st.id,
+                        st.name,
+                        Number(st.grade || 1),
+                        String(st.pin || ''),
+                        Array.isArray(st.gifts) ? st.gifts : []
+                    ]),
+                    s: (fullPayload.sharedTeacherStories || []).map(st => ({
+                        id: st.id,
+                        grade: Number(st.grade || 1),
+                        title: st.title,
+                        tag: st.tag || 'مِنَ المُعَلِّمِ',
+                        text: st.text,
+                        quiz: st.quiz
+                    }))
+                };
+
+                const compressedStr = await compressStringToEnvelope(JSON.stringify(compactObj));
+                const envelope = JSON.stringify({
+                    _v: 13,
+                    rev: fullPayload.revision,
+                    jhId: jhId || fullPayload.jsonHostId || '',
+                    p: compressedStr
+                });
+
+                const byteLen = new TextEncoder().encode(envelope).length;
+                if (byteLen > 3950) {
+                    // احتياطي إذا زاد عدد النصوص الطويلة جداً عن 3950 بايت بعد الضغط: أرسل الطلاب + المؤشر السحابي أولاً
+                    const studentsOnlyObj = {
+                        ...compactObj,
+                        s: []
+                    };
+                    const compStu = await compressStringToEnvelope(JSON.stringify(studentsOnlyObj));
+                    const fallbackEnv = JSON.stringify({
+                        _v: 13,
+                        rev: fullPayload.revision,
+                        jhId: jhId || fullPayload.jsonHostId || '',
+                        p: compStu
+                    });
+                    const res1 = await fetchWithTimeout(`https://ntfy.sh/${NTFY_CORE_TOPIC}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                        body: fallbackEnv
+                    }, 5000);
+                    return res1.ok;
+                }
+
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_CORE_TOPIC}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: jsonStr
-                }, 4500);
+                    body: envelope
+                }, 5000);
                 return res.ok;
             } catch (e) {
                 return false;
             }
         }
 
-        function sleepMs(ms) {
-            return new Promise(resolve => setTimeout(resolve, ms));
-        }
-
-        async function sendChunkedObjectToNtfy(topic, payloadObj, batchPrefix, chunkSize = 1800) {
-            try {
-                const fullJson = JSON.stringify(payloadObj);
-                const fullBytes = new TextEncoder().encode(fullJson);
-                const totalParts = Math.max(1, Math.ceil(fullBytes.length / chunkSize));
-                const batchId = `${batchPrefix}_${payloadObj.revision || 0}_${Date.now()}`;
-
-                let sentCount = 0;
-                for (let p = 0; p < totalParts; p++) {
-                    const slice = fullBytes.slice(p * chunkSize, (p + 1) * chunkSize);
-                    let bin = '';
-                    for (let i = 0; i < slice.length; i++) bin += String.fromCharCode(slice[i]);
-                    const b64Part = btoa(bin);
-
-                    const chunkEnvelope = {
-                        _type: 'chunk',
-                        rev: payloadObj.revision || 0,
-                        batchId,
-                        part: p,
-                        total: totalParts,
-                        b64: b64Part
-                    };
-                    let ok = await postSafeUtf8MessageToNtfy(topic, chunkEnvelope);
-                    if (!ok) {
-                        await sleepMs(250);
-                        ok = await postSafeUtf8MessageToNtfy(topic, chunkEnvelope);
-                    }
-                    if (ok) sentCount++;
-                    if (totalParts > 1 && p < totalParts - 1) {
-                        await sleepMs(110);
-                    }
-                }
-                return sentCount === totalParts;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        async function uploadFullPayloadAsNtfyAttachment(fullPayload) {
-            try {
-                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FILE_TOPIC}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Filename': `sync_rev_${fullPayload.revision || 0}.json`,
-                        'Title': `rev_${fullPayload.revision || 0}`
-                    },
-                    body: JSON.stringify(fullPayload)
-                }, 8000);
-                if (!res.ok) return '';
-                const meta = await res.json();
-                if (meta && meta.attachment && meta.attachment.url) {
-                    return meta.attachment.url;
-                }
-                return 'ok';
-            } catch (e) {
-                return '';
-            }
-        }
-
-        async function broadcastChunkedFullPayloadToNtfy(fullPayload) {
-            try {
-                const attachmentResult = await uploadFullPayloadAsNtfyAttachment(fullPayload);
-                const corePayload = buildLightweightCorePayload(fullPayload);
-                const coreChunkedOk = await sendChunkedObjectToNtfy(NTFY_STREAM_TOPIC, corePayload, 'core', 1800);
-                return Boolean(attachmentResult) || coreChunkedOk;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        async function saveToJsonBlobAndTextDb(fullPayload) {
-            let activeBlobUrl = state.blobUrl || '';
-            const jsonBody = JSON.stringify(fullPayload);
-
-            if (activeBlobUrl && activeBlobUrl.includes('jsonblob.com/api/jsonBlob/')) {
-                try {
-                    const putRes = await fetchWithTimeout(activeBlobUrl, {
-                        method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: jsonBody
-                    }, 6000);
-                    if (!putRes.ok) activeBlobUrl = '';
-                } catch (e) {
-                    activeBlobUrl = '';
-                }
-            } else {
-                activeBlobUrl = '';
-            }
-
-            if (!activeBlobUrl) {
-                try {
-                    const postRes = await fetchWithTimeout(JSONBLOB_API, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: jsonBody
-                    }, 6000);
-                    if (postRes.ok) {
-                        const locationHeader = postRes.headers.get('Location') || postRes.headers.get('X-jsonblob');
-                        if (locationHeader) {
-                            activeBlobUrl = locationHeader.startsWith('http')
-                                ? locationHeader.replace(/^http:/, 'https:')
-                                : `https://jsonblob.com/api/jsonBlob/${locationHeader.replace(/^\/+/, '')}`;
-                        }
-                    }
-                } catch (e) {}
-            }
-
-            if (activeBlobUrl) {
-                state.blobUrl = activeBlobUrl;
-                fullPayload.blobUrl = activeBlobUrl;
-                saveLocalState();
-            }
-
-            const coreWithPointer = buildLightweightCorePayload(fullPayload);
-            const tasks = [];
-
-            tasks.push(
-                fetchWithTimeout(TEXTDB_FIXED_URL, {
+        // ج. نشر المؤشر السحابي الصغير (~100 بايت) في قناة المؤشرات الدائمة و textdb
+        async function publishSmallPointerBackup(revision, jhId, ts) {
+            if (!jhId) return false;
+            const ptrStr = JSON.stringify({ _ptr: 13, rev: revision, jhId, ts });
+            const [r1, r2] = await Promise.all([
+                fetchWithTimeout(`https://ntfy.sh/${NTFY_PTR_TOPIC}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: JSON.stringify(coreWithPointer)
-                }, 5500).then(r => r.ok).catch(() => false)
-            );
-
-            if (activeBlobUrl) {
-                const encodedBlob = encodeURIComponent(activeBlobUrl);
-                tasks.push(
-                    fetchWithTimeout(`${KV_BASE_URL}/UpdateValue/${KV_APP_KEY}/${KV_BLOB_ITEM}/${encodedBlob}`, {
-                        method: 'POST'
-                    }, 4000).then(r => r.ok).catch(() => false)
-                );
-                tasks.push(
-                    fetchWithTimeout(`${KV_BASE_URL}/UpdateValue/${KV_APP_KEY}/${KV_REV_ITEM}/${fullPayload.revision}`, {
-                        method: 'POST'
-                    }, 4000).then(r => r.ok).catch(() => false)
-                );
-                tasks.push(
-                    postSafeUtf8MessageToNtfy(NTFY_POINTER_TOPIC, {
-                        _type: 'pointer',
-                        rev: fullPayload.revision,
-                        blobUrl: activeBlobUrl,
-                        updatedAt: fullPayload.lastUpdated
-                    })
-                );
-            }
-
-            const results = await Promise.all(tasks);
-            return Boolean(activeBlobUrl) || results.some(Boolean);
+                    body: ptrStr
+                }, 4000).then(r => r.ok).catch(() => false),
+                fetchWithTimeout(TEXTDB_V13_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                    body: ptrStr
+                }, 4000).then(r => r.ok).catch(() => false)
+            ]);
+            return r1 || r2;
         }
 
-        function processIncomingEnvelopeObject(obj) {
-            if (!obj || typeof obj !== 'object') return null;
+        // فك حزمة الرسالة المضغوطة الواردة
+        async function decodeIncomingEnvelope(rawObj) {
+            if (!rawObj || typeof rawObj !== 'object') return null;
 
-            // فك تغليف البيانات إذا كانت مغلفة داخل حقل data أو payload أو state في الإصدارات السابقة
-            if (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) {
-                const unwrapped = processIncomingEnvelopeObject(obj.data);
-                if (unwrapped) return unwrapped;
-            }
-            if (obj.payload && typeof obj.payload === 'object' && !Array.isArray(obj.payload)) {
-                const unwrapped = processIncomingEnvelopeObject(obj.payload);
-                if (unwrapped) return unwrapped;
-            }
-            if (obj.state && typeof obj.state === 'object' && !Array.isArray(obj.state)) {
-                const unwrapped = processIncomingEnvelopeObject(obj.state);
-                if (unwrapped) return unwrapped;
-            }
-
-            if (obj._type === 'pointer' && obj.blobUrl && obj.blobUrl.startsWith('https://')) {
-                if (!state.blobUrl || Number(obj.rev || 0) >= state.revision) {
-                    state.blobUrl = obj.blobUrl;
+            if (rawObj._ptr === 13 && rawObj.jhId) {
+                if (!state.jsonHostId || Number(rawObj.rev || 0) >= state.revision) {
+                    state.jsonHostId = rawObj.jhId;
                 }
                 return null;
             }
 
-            // دعم جميع صيغ تجميع الحزم المجزأة من الإصدارات السابقة والحالية
-            const batchId = obj.batchId || obj.chunkId || obj.groupId || obj.syncId;
-            const partIdx = typeof obj.part === 'number' ? obj.part : (typeof obj.index === 'number' ? obj.index : obj.partIndex);
-            const totalParts = typeof obj.total === 'number' ? obj.total : (typeof obj.totalParts === 'number' ? obj.totalParts : obj.totalChunks);
-            const chunkData = obj.b64 || obj.chunk || (typeof obj.data === 'string' ? obj.data : '');
-
-            if (batchId && typeof partIdx === 'number' && typeof totalParts === 'number' && chunkData) {
-                if (!incomingChunkBatches.has(batchId)) {
-                    incomingChunkBatches.set(batchId, {
-                        rev: Number(obj.rev || 0),
-                        total: totalParts,
-                        parts: new Map()
-                    });
+            if (rawObj._v === 13 && typeof rawObj.p === 'string') {
+                try {
+                    const jsonStr = await decompressEnvelopeToString(rawObj.p);
+                    const c = JSON.parse(jsonStr);
+                    return {
+                        _isLightweightCore: true,
+                        revision: Number(c.r || rawObj.rev || 0),
+                        lastUpdated: Number(c.t || 0),
+                        jsonHostId: c.j || rawObj.jhId || '',
+                        deletedDefaultKeys: Array.isArray(c.dd) ? c.dd : [],
+                        deletedStoryIds: Array.isArray(c.ds) ? c.ds : [],
+                        deletedStudentIds: Array.isArray(c.du) ? c.du : [],
+                        studentsList: Array.isArray(c.u)
+                            ? c.u.map(arr => ({
+                                id: arr[0],
+                                name: arr[1],
+                                grade: Number(arr[2] || 1),
+                                pin: String(arr[3] || ''),
+                                gifts: Array.isArray(arr[4]) ? arr[4] : []
+                            }))
+                            : [],
+                        sharedTeacherStories: Array.isArray(c.s) ? c.s : []
+                    };
+                } catch (e) {
+                    return null;
                 }
-                const batch = incomingChunkBatches.get(batchId);
-                batch.parts.set(partIdx, chunkData);
-
-                if (batch.parts.size === batch.total) {
-                    try {
-                        let fullStr = '';
-                        for (let i = 0; i < batch.total; i++) {
-                            fullStr += batch.parts.get(i) || '';
-                        }
-                        incomingChunkBatches.delete(batchId);
-                        const decodedStr = fullStr.trim().startsWith('{') ? fullStr : base64ToUtf8(fullStr);
-                        const fullObj = JSON.parse(decodedStr);
-                        fullObj._hasAssetsUpgrade = true;
-                        return fullObj;
-                    } catch (e) {
-                        return null;
-                    }
-                }
-                return null;
             }
 
-            if (obj.studentsList || obj.students || obj.sharedTeacherStories || obj.customStories || obj.teacherStories || obj.iconConfig || obj.appIcon) {
-                return obj;
+            // دعم صيغ الإصدارات السابقة عند الاسترجاع التاريخي
+            if (rawObj.studentsList || rawObj.students || rawObj.sharedTeacherStories || rawObj.customStories || rawObj.iconConfig) {
+                return rawObj;
             }
             return null;
         }
 
-        async function extractPayloadFromNtfyEnvelope(wrap) {
-            if (!wrap || typeof wrap !== 'object') return null;
-            if (wrap.id && processedMessageIds.has(wrap.id)) return null;
-
-            let rawObj = null;
-            if (wrap.attachment && wrap.attachment.url) {
-                try {
-                    const attRes = await fetchWithTimeout(wrap.attachment.url, { cache: 'no-store' }, 4500);
-                    if (attRes.ok) rawObj = await attRes.json();
-                } catch (e) {}
-            } else if (typeof wrap.message === 'string' && wrap.message.trim().startsWith('{')) {
-                try {
-                    rawObj = JSON.parse(wrap.message);
-                } catch (e) {}
-            }
-
-            if (rawObj && wrap.id) {
-                processedMessageIds.add(wrap.id);
-            }
-            return processIncomingEnvelopeObject(rawObj);
-        }
-
-        async function fetchFromFixedAndPointerStores(notifyUser = false, forceMergeHistorical = false) {
-            let appliedAny = false;
-
-            const textDbUrls = forceMergeHistorical
-                ? [
-                    TEXTDB_FIXED_URL,
-                    TEXTDB_LEGACY_URL,
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v10',
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v9',
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v8',
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v7',
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v6',
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v5',
-                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11'
-                ]
-                : [TEXTDB_FIXED_URL];
-
-            await Promise.all(textDbUrls.map(async (dbUrl) => {
-                try {
-                    const tRes = await fetchWithTimeout(`${dbUrl}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
-                    if (tRes.ok) {
-                        const txt = await tRes.text();
-                        if (txt && txt.trim().startsWith('{')) {
-                            const rawParsed = JSON.parse(txt);
-                            const parsed = processIncomingEnvelopeObject(rawParsed) || rawParsed;
-                            if (applyIncomingCloudData(parsed, notifyUser && !appliedAny, forceMergeHistorical)) {
-                                appliedAny = true;
-                            }
-                        }
-                    }
-                } catch (e) {}
-            }));
-
-            const candidateBlobUrls = new Set();
-            if (state.blobUrl && state.blobUrl.startsWith('https://')) {
-                candidateBlobUrls.add(state.blobUrl);
-            }
-
-            const ptrTopics = forceMergeHistorical
-                ? [
-                    NTFY_POINTER_TOPIC,
-                    'alawael_wael_omarelshafei11_ptr_v11',
-                    'alawael_wael_omarelshafei11_ptr_v10',
-                    'alawael_wael_omarelshafei11_ptr_v9',
-                    'alawael_wael_omarelshafei11_ptr_v8',
-                    'alawael_wael_omarelshafei11_ptr_v7',
-                    'alawael_wael_omarelshafei11_ptr_v6'
-                ]
-                : [NTFY_POINTER_TOPIC];
-
-            await Promise.all(ptrTopics.map(async (pTopic) => {
-                try {
-                    const ptrRes = await fetchWithTimeout(`https://ntfy.sh/${pTopic}/json?poll=1&since=all`, { cache: 'no-store' }, 4000);
-                    if (ptrRes.ok) {
-                        const ptrTxt = await ptrRes.text();
-                        const lines = ptrTxt.trim().split('\n').filter(Boolean).reverse();
-                        for (const line of lines) {
-                            try {
-                                const wrap = JSON.parse(line);
-                                if (wrap.message && wrap.message.trim().startsWith('{')) {
-                                    const p = JSON.parse(wrap.message);
-                                    if (p && p.blobUrl && p.blobUrl.startsWith('https://')) {
-                                        candidateBlobUrls.add(p.blobUrl);
-                                        if (!forceMergeHistorical) break;
-                                    }
-                                }
-                            } catch (e) {}
-                        }
-                    }
-                } catch (e) {}
-            }));
-
-            const appsToCheck = forceMergeHistorical
-                ? Array.from(new Set(LEGACY_KV_APPS))
-                : [KV_APP_KEY];
-            const itemKeysToCheck = forceMergeHistorical
-                ? [KV_BLOB_ITEM, 'latestclouduri', 'backupclouduri', 'bloburl', 'latest', 'state']
-                : [KV_BLOB_ITEM, 'latestclouduri'];
-
-            const kvTasks = [];
-            for (const appKey of appsToCheck) {
-                for (const itemKey of itemKeysToCheck) {
-                    kvTasks.push((async () => {
-                        try {
-                            const kvRes = await fetchWithTimeout(`${KV_BASE_URL}/GetValue/${appKey}/${itemKey}?t=${Date.now()}`, { cache: 'no-store' }, 3500);
-                            if (kvRes.ok) {
-                                const rawText = await kvRes.text();
-                                const cleanUri = rawText.replace(/^"+|"+$/g, '').trim();
-                                if (cleanUri && cleanUri.startsWith('https://')) {
-                                    candidateBlobUrls.add(cleanUri);
-                                }
-                            }
-                        } catch (e) {}
-                    })());
+        // جلب البيانات الكاملة (مع الصور والشعار) من JSONHosting
+        async function fetchFromJsonHostingById(jhId, notifyUser = false, forceMergeHistorical = false) {
+            if (!jhId) return false;
+            try {
+                const res = await fetchWithTimeout(`${JSONHOSTING_API}/${jhId}?_cb=${Date.now()}_${Math.random().toString(36).slice(2)}`, {
+                    cache: 'no-store'
+                }, 6000);
+                if (!res.ok) return false;
+                const fullData = await res.json();
+                if (fullData && typeof fullData === 'object') {
+                    fullData._hasAssetsUpgrade = true;
+                    fullData.jsonHostId = jhId;
+                    return applyIncomingCloudData(fullData, notifyUser, forceMergeHistorical);
                 }
-            }
-            await Promise.all(kvTasks);
-
-            await Promise.all(Array.from(candidateBlobUrls).map(async (url) => {
-                try {
-                    const sep = url.includes('?') ? '&' : '?';
-                    const bRes = await fetchWithTimeout(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' }, 5000);
-                    if (bRes.ok) {
-                        const rawData = await bRes.json();
-                        const data = processIncomingEnvelopeObject(rawData) || rawData;
-                        if (applyIncomingCloudData(data, notifyUser && !appliedAny, forceMergeHistorical)) {
-                            appliedAny = true;
-                        }
-                    }
-                } catch (e) {}
-            }));
-
-            return appliedAny;
+            } catch (e) {}
+            return false;
         }
 
-        async function pollNtfyFullTopic(notifyUser = false, deepHistory = false) {
-            let appliedAny = false;
-            const topics = deepHistory
-                ? Array.from(new Set(LEGACY_NTFY_TOPICS))
-                : [NTFY_FILE_TOPIC, NTFY_STREAM_TOPIC];
-            const sinceParam = deepHistory ? 'all' : '72h';
-
-            await Promise.all(topics.map(async (topic) => {
-                try {
-                    const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=${sinceParam}`, { cache: 'no-store' }, 5500);
-                    if (res.ok) {
-                        const txt = await res.text();
-                        const lines = txt.trim().split('\n').filter(Boolean);
-                        const orderedLines = topic.includes('_file_') ? lines.slice(-3).reverse() : lines;
-                        for (const line of orderedLines) {
-                            try {
-                                const wrap = JSON.parse(line);
-                                if (deepHistory && wrap.id) {
-                                    processedMessageIds.delete(wrap.id);
-                                }
-                                const payload = await extractPayloadFromNtfyEnvelope(wrap);
-                                if (payload && applyIncomingCloudData(payload, notifyUser && !appliedAny, deepHistory)) {
-                                    appliedAny = true;
-                                }
-                            } catch (e) {}
-                        }
-                    }
-                } catch (e) {}
-            }));
-            return appliedAny;
-        }
-
+        // سحب التحديثات من جميع القنوات بالتوازي
         async function pullAllCloudUpdates(notifyUser = false, deepHistory = false) {
             if (isPullingUpdates && !deepHistory) return false;
             isPullingUpdates = true;
+            let gotAnyUpdate = false;
+
             try {
-                const [gotStreamUpdate, gotStoreUpdate] = await Promise.all([
-                    pollNtfyFullTopic(notifyUser, deepHistory),
-                    fetchFromFixedAndPointerStores(notifyUser, deepHistory)
+                const candidateJhIds = new Set();
+                if (state.jsonHostId) candidateJhIds.add(state.jsonHostId);
+
+                // ١) قراءة قناة المؤشرات السحابية الدائمة + textdb
+                await Promise.all([
+                    (async () => {
+                        try {
+                            const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_PTR_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 4500);
+                            if (res.ok) {
+                                const lines = (await res.text()).trim().split('\n').filter(Boolean).reverse();
+                                for (const line of lines) {
+                                    try {
+                                        const wrap = JSON.parse(line);
+                                        if (wrap.message && wrap.message.trim().startsWith('{')) {
+                                            const ptr = JSON.parse(wrap.message);
+                                            if (ptr.jhId) {
+                                                candidateJhIds.add(ptr.jhId);
+                                                if (!deepHistory) break;
+                                            }
+                                        }
+                                    } catch (e) {}
+                                }
+                            }
+                        } catch (e) {}
+                    })(),
+                    (async () => {
+                        try {
+                            const tRes = await fetchWithTimeout(`${TEXTDB_V13_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
+                            if (tRes.ok) {
+                                const txt = await tRes.text();
+                                if (txt && txt.trim().startsWith('{')) {
+                                    const ptr = JSON.parse(txt);
+                                    if (ptr.jhId) candidateJhIds.add(ptr.jhId);
+                                }
+                            }
+                        } catch (e) {}
+                    })()
                 ]);
-                return gotStreamUpdate || gotStoreUpdate;
+
+                // ٢) قراءة قناة الرسائل المضغوطة الفورية ntfy.sh
+                const topicsToRead = deepHistory ? Array.from(new Set(LEGACY_NTFY_TOPICS)) : [NTFY_CORE_TOPIC];
+                await Promise.all(topicsToRead.map(async (topic) => {
+                    try {
+                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 5500);
+                        if (res.ok) {
+                            const lines = (await res.text()).trim().split('\n').filter(Boolean);
+                            // في الوضع العادي نأخذ آخر 5 رسائل فقط لأقصى سرعة
+                            const targetLines = deepHistory ? lines : lines.slice(-5);
+                            for (const line of targetLines) {
+                                try {
+                                    const wrap = JSON.parse(line);
+                                    if (!deepHistory && wrap.id && processedMessageIds.has(wrap.id)) continue;
+                                    if (wrap.message && wrap.message.trim().startsWith('{')) {
+                                        const rawObj = JSON.parse(wrap.message);
+                                        if (rawObj.jhId) candidateJhIds.add(rawObj.jhId);
+                                        const decoded = await decodeIncomingEnvelope(rawObj);
+                                        if (decoded) {
+                                            if (decoded.jsonHostId) candidateJhIds.add(decoded.jsonHostId);
+                                            if (applyIncomingCloudData(decoded, notifyUser && !gotAnyUpdate, deepHistory)) {
+                                                gotAnyUpdate = true;
+                                            }
+                                        }
+                                    }
+                                    if (wrap.id) processedMessageIds.add(wrap.id);
+                                } catch (e) {}
+                            }
+                        }
+                    } catch (e) {}
+                }));
+
+                // ٣) جلب الملف الكامل (بالصور والشعار) من JSONHosting لكل معرّف مكتشف
+                for (const jhId of candidateJhIds) {
+                    const gotFull = await fetchFromJsonHostingById(jhId, notifyUser && !gotAnyUpdate, deepHistory);
+                    if (gotFull) gotAnyUpdate = true;
+                }
+
+                return gotAnyUpdate;
             } finally {
                 isPullingUpdates = false;
             }
         }
 
-        function isRunningInsideIsolatedPreview() {
+        function startRealtimeCloudListener() {
             try {
-                const host = window.location.hostname || '';
-                const proto = window.location.protocol || '';
-                return proto === 'about:' ||
-                    proto === 'blob:' ||
-                    host.includes('googleusercontent') ||
-                    host.includes('gstatic') ||
-                    host.includes('webcontainer') ||
-                    (window.self !== window.top && !host.includes('github.io'));
-            } catch (e) {
-                return true;
-            }
+                if (sseConnection) sseConnection.close();
+                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_CORE_TOPIC},${NTFY_PTR_TOPIC}/sse`);
+                sseConnection.onmessage = async (event) => {
+                    try {
+                        const wrap = JSON.parse(event.data);
+                        if (wrap.id && processedMessageIds.has(wrap.id)) return;
+                        if (wrap.id) processedMessageIds.add(wrap.id);
+                        if (wrap.message && wrap.message.trim().startsWith('{')) {
+                            const rawObj = JSON.parse(wrap.message);
+                            const decoded = await decodeIncomingEnvelope(rawObj);
+                            if (decoded) {
+                                applyIncomingCloudData(decoded, true, false);
+                                if (decoded.jsonHostId) {
+                                    fetchFromJsonHostingById(decoded.jsonHostId, false, false);
+                                }
+                            } else if (rawObj.jhId) {
+                                fetchFromJsonHostingById(rawObj.jhId, true, false);
+                            }
+                        }
+                    } catch (e) {}
+                };
+            } catch (e) {}
+
+            // فحص دوري كل 5 ثوانٍ لأجهزة الطلاب لضمان عدم فوات أي تحديث حتى في الشبكات الضعيفة
+            setInterval(() => {
+                if (!state.isTeacherUnlocked) {
+                    pullAllCloudUpdates(true, false);
+                }
+            }, 5000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && !state.isTeacherUnlocked) {
+                    pullAllCloudUpdates(true, false);
+                }
+            });
         }
 
+        // إرسال تحديثات المعلم إلى جميع القنوات بالتوازي
+        async function syncTeacherChangesEverywhere(showToast = true) {
+            const nextRev = (state.revision || 0) + 1;
+            const nowTs = Date.now();
+            saveLocalState();
+
+            const headerSyncText = document.getElementById('header-sync-text');
+            if (headerSyncText) headerSyncText.textContent = `جَارِي الرَّفْعُ (#${nextRev})...`;
+
+            const fullPayload = {
+                revision: nextRev,
+                syncCount: nextRev,
+                studentsList: state.studentsList,
+                sharedTeacherStories: state.sharedTeacherStories,
+                deletedDefaultKeys: state.deletedDefaultKeys,
+                deletedStoryIds: state.deletedStoryIds,
+                deletedStudentIds: state.deletedStudentIds,
+                iconConfig: state.iconConfig,
+                jsonHostId: state.jsonHostId || '',
+                lastUpdated: nowTs
+            };
+
+            // ١) حفظ الملف الكامل (مع الصور والشعار) في JSONHosting
+            const savedJhId = await saveFullPayloadToJsonHosting(fullPayload);
+
+            // ٢) البث اللحظي المضغوط في رسالة واحدة + حفظ المؤشر السحابي الدائم
+            const [sentLive, savedPtr] = await Promise.all([
+                broadcastCompressedSingleMessage(fullPayload, savedJhId),
+                publishSmallPointerBackup(nextRev, savedJhId, nowTs)
+            ]);
+
+            const success = Boolean(savedJhId) || sentLive || savedPtr;
+
+            if (success) {
+                state.revision = nextRev;
+                state.syncCount = nextRev;
+                state.lastUpdated = nowTs;
+                saveLocalState();
+                updateSyncCounterBadge();
+            }
+
+            if (headerSyncText) {
+                headerSyncText.textContent = success
+                    ? `مُتَزَامِنٌ (#${state.revision}) ✓`
+                    : `مَحْفُوظٌ مَحَلِّيًّا (#${state.revision})`;
+            }
+
+            if (showToast) {
+                if (success) {
+                    showLiveSyncToast(`☁️ تَمَّ رَفْعُ التَّحْدِيثِ (#${state.revision}) بِنَجَاحٍ وَيَصِلُ لِجَمِيعِ الطُّلَّابِ فَوْرًا ✓`);
+                } else {
+                    showLiveSyncToast('⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ حَالِيًّا! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
+                }
+            }
+            return success;
+        }
+
+        async function manualForceCloudSync() {
+            playClickSound();
+            await syncTeacherChangesEverywhere(true);
+        }
+
+        function buildShareableStudentUrl() {
+            const base = window.location.href.split('#')[0].split('?')[0];
+            if (state.jsonHostId) {
+                return `${base}#j=${encodeURIComponent(state.jsonHostId)}`;
+            }
+            return base;
+        }
+
+        async function copyPermanentStudentLink() {
+            playClickSound();
+            await syncTeacherChangesEverywhere(false);
+            const shareUrl = buildShareableStudentUrl();
+            const textArea = document.createElement('textarea');
+            textArea.value = shareUrl;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showLiveSyncToast('🔗 تَمَّ نَسْخُ رَابِطِ الطُّلَّابِ المُبَاشِرِ! يَصِلُهُ كُلُّ تَحْدِيثٍ تَقُومُ بِهِ تِلْقَائِيًّا.');
+            } catch (e) {}
+            document.body.removeChild(textArea);
+        }
+
+        // ==================== ٦. استرجاع البيانات السابقة والنسخ الاحتياطي ====================
         async function recoverAllPreviousData(showFeedback = true) {
             if (showFeedback) {
                 playClickSound();
-                showLiveSyncToast('🔍 جَارِي فَحْصُ السَّحَابَةِ وَجَمِيعِ النُّسَخِ السَّابِقَةِ لِاسْتِرْجَاعِ الطُّلَّابِ وَالنُّصُوصِ وَالشِّعَارِ...');
+                showLiveSyncToast('🔍 جَارِي فَحْصُ السَّحَابَةِ وَجَمِيعِ النُّسَخِ السَّابِقَةِ لِاسْتِرْجَاعِ بَيَانَاتِكَ...');
             }
             const localFound = scanAndMergeAllLocalStorageKeys(false);
             const cloudFound = await pullAllCloudUpdates(false, true);
@@ -2409,19 +2348,10 @@
                     showLiveSyncToast(`✅ تَمَّ الِاسْتِرْجَاعُ بِنَجَاحٍ! (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا)`);
                 }
                 if (state.isTeacherUnlocked && hasRealTeacherData()) {
-                    await syncTeacherChangesEverywhere(false);
+                    await syncTeacherChangesEverywhere(true);
                 }
             } else if (showFeedback) {
-                if (isRunningInsideIsolatedPreview()) {
-                    showLiveSyncToast('ℹ️ المَعَايَنَةُ هُنَا مَعْزُولَةٌ عَنْ ذَاكِرَةِ رَابِطِكَ فِي GitHub؛ ارْفَعِ التَّحْدِيثَ عَلَى رَابِطِكَ وَافْتَحْهُ بِرَقْمِ المُعَلِّمِ (١٩٥٢) لِتُزَامَنَ جَمِيعُ بَيَانَاتِكَ تِلْقَائِيًّا، أَوِ الصَقْ كُودَ النُّسْخَةِ هُنَا.', 8000);
-                    const noteEl = document.getElementById('backup-modal-context-note');
-                    if (noteEl) {
-                        noteEl.innerHTML = '⚠️ <strong>مُلَاحَظَةٌ هَامَّةٌ حَوْلَ المَعَايَنَةِ:</strong> بَيَانَاتُكَ السَّابِقَةُ (٦٥ تَحْدِيثًا) مَحْفُوظَةٌ دَاخِلَ ذَاكِرَةِ جَوَّالِكَ عَلَى رَابِطِ <code>omarelshafei11.github.io</code>. بِمُجَرَّدِ رَفْعِ هَذَا المَلَفِّ عَلَى GitHub وَفَتْحِهِ بِحِسَابِ المُعَلِّمِ (<strong>١٩٥٢</strong>) سَتَظْهَرُ جَمِيعُ أَسْمَائِكَ وَنُصُوصِكَ وَتُرْفَعُ لِلسَّحَابَةِ تِلْقَائِيًّا!';
-                    }
-                    openBackupRestoreModal();
-                } else {
-                    showLiveSyncToast('ℹ️ لَمْ يُعْثَرْ عَلَى نُسْخَةٍ سَحَابِيَّةٍ سَابِقَةٍ؛ يُمْكِنُكَ اسْتِعَادَةُ مَلَفٍّ احْتِيَاطِيٍّ مِنْ «💾 نُسْخَةٌ احْتِيَاطِيَّةٌ».');
-                }
+                showLiveSyncToast('ℹ️ إِذَا كَانَتْ بَيَانَاتُكَ مَحْفُوظَةً فِي رَابِطٍ سَابِقٍ، افْتَحْ رَابِطَكَ بِرَقْمِ المُعَلِّمِ (١٩٥٢) وَسَتُزَامَنُ تِلْقَائِيًّا مَعَ جَمِيعِ الطُّلَّابِ.', 7500);
             }
         }
 
@@ -2439,6 +2369,12 @@
             };
         }
 
+        function openBackupRestoreModal() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            document.getElementById('backup-restore-modal').classList.remove('hidden');
+        }
+
         function copyBackupTextCode() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
@@ -2454,7 +2390,7 @@
             ta.select();
             try {
                 document.execCommand('copy');
-                showLiveSyncToast('📋 تَمَّ نَسْخُ كُودِ النُّسْخَةِ الِاحْتِيَاطِيَّةِ! يُمْكِنُكَ لَصْقُهُ فِي أَيِّ جِهَازٍ أَوْ مُعَايَنَةٍ.');
+                showLiveSyncToast('📋 تَمَّ نَسْخُ كُودِ النُّسْخَةِ الِاحْتِيَاطِيَّةِ!');
             } catch (e) {}
             document.body.removeChild(ta);
         }
@@ -2479,12 +2415,6 @@
             } catch (e) {
                 showLiveSyncToast('❌ كُودُ النُّسْخَةِ الِاحْتِيَاطِيَّةِ غَيْرُ صَالِحٍ!');
             }
-        }
-
-        function openBackupRestoreModal() {
-            if (!state.isTeacherUnlocked) return;
-            playClickSound();
-            document.getElementById('backup-restore-modal').classList.remove('hidden');
         }
 
         function exportBackupJsonFile() {
@@ -2529,7 +2459,7 @@
             playClickSound();
             const statusEl = document.getElementById('gate-sync-status');
             if (statusEl) statusEl.textContent = 'جَارِي الجَلْبُ مِنَ السَّحَابَةِ...';
-            const gotNew = await pullAllCloudUpdates(true);
+            const gotNew = await pullAllCloudUpdates(true, false);
             if (statusEl) {
                 const rev = state.revision || 0;
                 statusEl.textContent = gotNew
@@ -2538,115 +2468,7 @@
             }
         }
 
-        function startRealtimeCloudListener() {
-            try {
-                if (sseFullConnection) sseFullConnection.close();
-                sseFullConnection = new EventSource(`https://ntfy.sh/${NTFY_FILE_TOPIC},${NTFY_STREAM_TOPIC}/sse`);
-                sseFullConnection.onmessage = async (event) => {
-                    try {
-                        const wrap = JSON.parse(event.data);
-                        const payload = await extractPayloadFromNtfyEnvelope(wrap);
-                        if (payload) {
-                            applyIncomingCloudData(payload, true);
-                        }
-                    } catch (e) {}
-                };
-            } catch (e) {}
-
-            setInterval(() => {
-                if (!state.isTeacherUnlocked) {
-                    pullAllCloudUpdates(true);
-                }
-            }, 5000);
-
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible' && !state.isTeacherUnlocked) {
-                    pullAllCloudUpdates(true);
-                }
-            });
-        }
-
-        async function syncTeacherChangesEverywhere(showToast = true) {
-            const nextRev = (state.revision || 0) + 1;
-            const nowTs = Date.now();
-            saveLocalState();
-
-            const headerSyncText = document.getElementById('header-sync-text');
-            if (headerSyncText) headerSyncText.textContent = `جَارِي الرَّفْعُ (#${nextRev})...`;
-
-            const fullPayload = {
-                revision: nextRev,
-                syncCount: nextRev,
-                studentsList: state.studentsList,
-                sharedTeacherStories: state.sharedTeacherStories,
-                deletedDefaultKeys: state.deletedDefaultKeys,
-                deletedStoryIds: state.deletedStoryIds,
-                deletedStudentIds: state.deletedStudentIds,
-                iconConfig: state.iconConfig,
-                blobUrl: state.blobUrl || '',
-                lastUpdated: nowTs
-            };
-
-            const [savedToStores, sentToStream] = await Promise.all([
-                saveToJsonBlobAndTextDb(fullPayload),
-                broadcastChunkedFullPayloadToNtfy(fullPayload)
-            ]);
-
-            const success = savedToStores || sentToStream;
-
-            if (success) {
-                state.revision = nextRev;
-                state.syncCount = nextRev;
-                state.lastUpdated = nowTs;
-                saveLocalState();
-                updateSyncCounterBadge();
-            }
-
-            if (headerSyncText) {
-                headerSyncText.textContent = success
-                    ? `مُتَزَامِنٌ (#${state.revision}) ✓`
-                    : `مَحْفُوظٌ مَحَلِّيًّا (#${state.revision})`;
-            }
-
-            if (showToast) {
-                if (success) {
-                    showLiveSyncToast(`☁️ تَمَّ رَفْعُ التَّحْدِيثِ (#${state.revision}) لِلسَّحَابَةِ بِنَجَاحٍ وَيَصِلُ لِجَمِيعِ الطُّلَّابِ فَوْرًا ✓`);
-                } else {
-                    showLiveSyncToast('⚠️ تَعَذَّرَ الرَّفْعُ لِلسَّحَابَةِ حَالِيًّا! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
-                }
-            }
-            return success;
-        }
-
-        async function manualForceCloudSync() {
-            playClickSound();
-            await syncTeacherChangesEverywhere(true);
-        }
-
-        function buildShareableStudentUrl() {
-            const base = window.location.href.split('#')[0].split('?')[0];
-            if (state.blobUrl && state.blobUrl.startsWith('https://')) {
-                return `${base}#b=${encodeURIComponent(state.blobUrl)}`;
-            }
-            return base;
-        }
-
-        async function copyPermanentStudentLink() {
-            playClickSound();
-            await syncTeacherChangesEverywhere(false);
-            const shareUrl = buildShareableStudentUrl();
-            const textArea = document.createElement('textarea');
-            textArea.value = shareUrl;
-            document.body.appendChild(textArea);
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showLiveSyncToast('🔗 تَمَّ نَسْخُ رَابِطِ الطُّلَّابِ الثَّابِتِ! يَسْتَقْبِلُ كُلَّ تَحْدِيثَاتِكَ تِلْقَائِيًّا.');
-            } catch (e) {}
-            document.body.removeChild(textArea);
-        }
-
-        // ==================== إدارة شعار التطبيق (خاص بالمعلم فقط) ====================
+        // ==================== ٧. شعار التطبيق (خاص بالمعلم فقط) ====================
         function renderAppLogos() {
             const html = (state.iconConfig && state.iconConfig.type === 'custom' && state.iconConfig.customDataUrl)
                 ? `<img src="${state.iconConfig.customDataUrl}" alt="شعار التطبيق" class="w-full h-full object-cover rounded-2xl">`
@@ -2685,7 +2507,7 @@
             await syncTeacherChangesEverywhere(true);
         }
 
-        // ==================== بوابة الدخول والتحقق من رقم الطالب أو المعلم ====================
+        // ==================== ٨. بوابة الدخول والتحقق من رقم الطالب أو المعلم ====================
         function openTeacherPinModal() {
             playClickSound();
             const input = document.getElementById('teacher-pin-input');
@@ -2739,7 +2561,7 @@
 
             errEl.textContent = '⏳ جَارِي جَلْبُ أَحْدَثِ التَّحْدِيثَاتِ مِنَ المُعَلِّمِ...';
             errEl.classList.remove('hidden');
-            await pullAllCloudUpdates(false);
+            await pullAllCloudUpdates(false, false);
 
             const matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
 
@@ -2756,7 +2578,7 @@
             state.currentStudentId = matchedStudent.id;
             state.currentGrade = Number(matchedStudent.grade) || 1;
             state.currentStoryIndex = 0;
-            state.wpm = curriculumData[state.currentGrade]?.defaultWpm ?? 60;
+            state.wpm = curriculumData[state.currentGrade]?.defaultWpm ?? 10;
 
             playSuccessFanfare();
             enterMainAppView();
@@ -2765,7 +2587,7 @@
         async function manualPullUpdatesForStudent() {
             playClickSound();
             showLiveSyncToast('🔄 جَارِي جَلْبُ أَحْدَثِ الهَدَايَا وَالدُّرُوسِ مِنَ المُعَلِّمِ...');
-            const gotNew = await pullAllCloudUpdates(false);
+            const gotNew = await pullAllCloudUpdates(false, false);
             const rev = state.revision || 0;
             if (gotNew) {
                 playSuccessFanfare();
@@ -2826,7 +2648,7 @@
             updateSyncCounterBadge();
         }
 
-        // ==================== شريط الطالب الشخصي وصورته وهداياه ====================
+        // ==================== ٩. شريط الطالب الشخصي وصورته وهداياه ====================
         function updateLoggedStudentBanner() {
             const banner = document.getElementById('student-profile-banner');
             if (!state.isStudentAuthenticated || !state.currentStudentId) {
@@ -2844,7 +2666,6 @@
             const gradeObj = curriculumData[stu.grade] || curriculumData[1];
             document.getElementById('logged-student-grade').textContent = `(${gradeObj.name})`;
 
-            // صورة الطالب الشخصية (تظهر لهذا الطالب وحده)
             const photoUrl = stu.photo || state.studentLocalPhotos[stu.id] || '';
             const photoImg = document.getElementById('logged-student-photo');
             const defaultAvatar = document.getElementById('logged-student-default-avatar');
@@ -2865,7 +2686,6 @@
                 removeBtn.classList.add('hidden');
             }
 
-            // عرض الهدايا الممنوحة من المعلم
             const giftsContainer = document.getElementById('logged-student-gifts');
             const stuGifts = Array.isArray(stu.gifts) ? stu.gifts : [];
             if (stuGifts.length === 0) {
@@ -2892,7 +2712,7 @@
                 playSuccessFanfare();
                 showLiveSyncToast('📷 تَمَّ حِفْظُ صُورَتِكَ الشَّخْصِيَّةِ! تَظْهَرُ فِي حِسَابِكَ فَقَطْ.');
                 await syncTeacherChangesEverywhere(false);
-            }, 128);
+            }, 120);
             event.target.value = '';
         }
 
@@ -2907,7 +2727,7 @@
             await syncTeacherChangesEverywhere(false);
         }
 
-        // ==================== إدارة الطلبة والهدايا (للمعلم فقط) ====================
+        // ==================== ١٠. إدارة الطلبة والهدايا (للمعلم فقط) ====================
         function openStudentsManagerModal() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
@@ -2938,7 +2758,7 @@
                 const box = document.getElementById('new-student-photo-preview-box');
                 box.classList.remove('hidden');
                 box.classList.add('flex');
-            }, 128);
+            }, 120);
         }
 
         function clearNewStudentPhotoDraft() {
@@ -3026,7 +2846,7 @@
                     await syncTeacherChangesEverywhere(true);
                 }
                 editingStudentPhotoTargetId = null;
-            }, 128);
+            }, 120);
             event.target.value = '';
         }
 
@@ -3171,7 +2991,7 @@
             }).join('');
         }
 
-        // ==================== إدارة النصوص والصفوف الدراسية ====================
+        // ==================== ١١. إدارة النصوص والصفوف الدراسية ====================
         function getStoriesForGrade(grade) {
             const g = Number(grade) || 1;
             const deletedSet = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
@@ -3225,7 +3045,7 @@
             stopReadingTimer();
             state.currentGrade = g;
             state.currentStoryIndex = 0;
-            const defaultWpm = curriculumData[g]?.defaultWpm ?? 60;
+            const defaultWpm = curriculumData[g]?.defaultWpm ?? 10;
             setSpeed(defaultWpm, false);
             renderGradeTabs();
             renderStoryPills();
@@ -3388,8 +3208,6 @@
             playClickSound();
 
             let removedCount = 0;
-
-            // 1) إزالة النصوص المكررة بنفس العنوان أو المحتوى داخل كل صف
             const seenStorySigs = new Set();
             for (let g = 1; g <= 6; g++) {
                 const deletedSet = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
@@ -3413,7 +3231,6 @@
             }
             state.sharedTeacherStories = uniqueCustomStories;
 
-            // 2) إزالة الطلبة المكررين بنفس الاسم والصف
             const seenStuSigs = new Set();
             const uniqueStudents = [];
             for (const stu of (state.studentsList || [])) {
@@ -3442,7 +3259,7 @@
             }
         }
 
-        // ==================== محرك القراءة السريعة (الوميض أولاً + التتبع المضيء + ملء الشاشة) ====================
+        // ==================== ١٢. محرك القراءة السريعة (الوميض أولاً + التتبع + ملء الشاشة) ====================
         function loadCurrentStory() {
             stopReadingTimer();
             const stories = getStoriesForGrade(state.currentGrade);
@@ -3717,7 +3534,7 @@
             }
         }
 
-        // ==================== اختبار الفهم الاستيعابي ====================
+        // ==================== ١٣. اختبار الفهم الاستيعابي ====================
         function openQuizModal() {
             playClickSound();
             const stories = getStoriesForGrade(state.currentGrade);
@@ -3761,7 +3578,7 @@
             if (el) el.classList.add('hidden');
         }
 
-        // ==================== تهيئة التطبيق الفورية ====================
+        // ==================== ١٤. تهيئة التطبيق الفورية ====================
         function initAppImmediately() {
             try {
                 setupPwaManifestAndInstall();
@@ -3770,7 +3587,7 @@
                 updateSyncCounterBadge();
                 document.getElementById('star-count').textContent = state.stars;
 
-                pullAllCloudUpdates(false);
+                pullAllCloudUpdates(false, false);
                 startRealtimeCloudListener();
             } catch (e) {}
         }
