@@ -68,7 +68,6 @@
             line-height: 1.7;
         }
 
-        /* شريط التمرير المخصص للسرعة */
         input[type="range"] {
             accent-color: #1d4ed8;
         }
@@ -87,7 +86,7 @@
 
     <!-- إشعار المزامنة الفورية العائم -->
     <div id="live-sync-toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 hidden transform transition-all duration-300">
-        <div class="bg-slate-900/95 text-white border border-amber-400/50 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
+        <div class="bg-slate-900/95 text-white border border-amber-400/60 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
             <span class="text-xl shrink-0">☁️</span>
             <p id="live-sync-toast-text" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
         </div>
@@ -111,9 +110,16 @@
                 </p>
 
                 <!-- مؤشر حالة المزامنة السحابية -->
-                <div class="mt-3 inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/70 px-3 py-1 rounded-full text-xs text-emerald-300 font-bold">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
-                    <span id="gate-sync-status">مُتَّصِلٌ بِالسَّحَابَةِ — التَّحْدِيثَاتُ تَصِلُ تِلْقَائِيًّا</span>
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                    <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/70 px-3 py-1 rounded-full text-xs text-emerald-300 font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+                        <span id="gate-sync-status">مُتَّصِلٌ بِالسَّحَابَةِ — التَّحْدِيثَاتُ تَصِلُ تِلْقَائِيًّا</span>
+                    </div>
+                    <button type="button" onclick="manualPullUpdatesOnGate()"
+                            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 px-2.5 py-1 rounded-full text-xs font-bold transition active:scale-95">
+                        <span>🔄</span>
+                        <span>تَحْدِيثٌ الآنَ</span>
+                    </button>
                 </div>
             </div>
 
@@ -292,6 +298,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="openGithubSyncSettingsModal()" id="github-sync-config-btn"
+                                class="bg-indigo-800 hover:bg-indigo-900 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                            ⚙️ رَبْطُ GitHub الدَّائِمُ
+                        </button>
                         <button type="button" onclick="manualForceCloudSync()"
                                 class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
                             ☁️ مُزَامَنَةٌ فَوْرِيَّةٌ
@@ -367,13 +377,13 @@
                     </div>
 
                     <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0 w-full sm:w-auto justify-center">
-                        <button type="button" id="mode-highlight-btn" onclick="setReadingMode('highlight')"
-                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
-                            📖 التَّتَبُّعُ المُضِيءُ
-                        </button>
                         <button type="button" id="mode-rsvp-btn" onclick="setReadingMode('rsvp')"
-                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs">
                             ⚡ الوَمِيضُ السَّرِيعُ
+                        </button>
+                        <button type="button" id="mode-highlight-btn" onclick="setReadingMode('highlight')"
+                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                            📖 التَّتَبُّعُ المُضِيءُ
                         </button>
                     </div>
                 </div>
@@ -400,17 +410,17 @@
                     <div id="reading-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-blue-600 transition-all duration-150" style="width: 0%"></div>
                 </div>
 
-                <!-- منطقة عرض النص (وضع التتبع المضيء) -->
-                <div id="highlight-display" class="p-5 sm:p-8 min-h-[220px] sm:min-h-[260px] text-2xl sm:text-3xl leading-[2.3] text-slate-800 arabic-intact-text">
-                    <!-- تُحقن الكلمات المتصلة هنا -->
-                </div>
-
-                <!-- منطقة عرض النص (وضع الوميض السريع) -->
-                <div id="rsvp-display" class="hidden p-6 sm:p-10 min-h-[220px] sm:min-h-[260px] flex flex-col items-center justify-center bg-slate-900 text-white">
+                <!-- منطقة عرض النص (وضع الوميض السريع - يظهر أولاً) -->
+                <div id="rsvp-display" class="p-6 sm:p-10 min-h-[220px] sm:min-h-[260px] flex flex-col items-center justify-center bg-slate-900 text-white">
                     <div class="text-xs text-amber-300/80 font-bold mb-3">رَكِّزْ نَظَرَكَ فِي مُنْتَصَفِ الشَّاشَةِ</div>
                     <div id="rsvp-word-box" class="rsvp-word-box text-4xl sm:text-6xl font-bold text-amber-300 px-6 py-4 rounded-2xl bg-slate-800/90 border-2 border-amber-400/50 min-w-[200px] text-center shadow-xl">
                         اسْتَعِدَّ
                     </div>
+                </div>
+
+                <!-- منطقة عرض النص (وضع التتبع المضيء) -->
+                <div id="highlight-display" class="hidden p-5 sm:p-8 min-h-[220px] sm:min-h-[260px] text-2xl sm:text-3xl leading-[2.3] text-slate-800 arabic-intact-text">
+                    <!-- تُحقن الكلمات المتصلة هنا -->
                 </div>
 
                 <!-- أزرار التحكم بالتشغيل -->
@@ -450,7 +460,61 @@
         </div>
     </div>
 
-    <!-- ب. نافذة إدارة الطلبة والهدايا والأرقام السرية (للمعلم فقط) -->
+    <!-- ب. نافذة ربط GitHub الدائم (للمعلم فقط) -->
+    <div id="github-sync-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-2 border-indigo-400 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <div>
+                    <h3 class="text-lg font-bold text-indigo-950">⚙️ رَبْطُ المُزَامَنَةِ الدَّائِمَةِ مَعَ GitHub</h3>
+                    <p class="text-xs text-slate-500">يَحْفَظُ بَيَانَاتِ الطُّلَّابِ وَالنُّصُوصَ دَاخِلَ مِلَفِّ <code class="bg-slate-100 px-1 rounded">sync_data.json</code> فِي رَابِطِكَ مُبَاشَرَةً</p>
+                </div>
+                <button type="button" onclick="closeModal('github-sync-modal')" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
+            </div>
+
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3 text-xs text-indigo-950 space-y-1.5 leading-relaxed">
+                <div class="font-bold">💡 لِمَاذَا هَذَا الرَّبْطُ مُهِمٌّ؟</div>
+                <p>• البَثُّ السَّحَابِيُّ الفَوْرِيُّ يَعْمَلُ تِلْقَائِيًّا الآنَ دُونَ أَيِّ إِعْدَادٍ لِوُصُولِ التَّحْدِيثَاتِ لَحْظِيًّا.</p>
+                <p>• عِنْدَ وَضْعِ <strong>مِفْتَاحِ GitHub Token</strong> مَرَّةً وَاحِدَةً هُنَا، تُحْفَظُ تَعْدِيلَاتُكَ دَائِمًا فِي مُسْتَوْدَعِكِ لِتَصِلَ لِأَيِّ طَالِبٍ يَفْتَحُ الرَّابِطَ فِي أَيِّ يَوْمٍ أَوْ جِهَازٍ.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسْمُ المُسْتَخْدِمِ (GitHub Owner):</label>
+                    <input type="text" id="gh-owner-input" dir="ltr" value="omarelshafei11"
+                           class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono bg-slate-50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسْمُ المُسْتَوْدَعِ (Repository):</label>
+                    <input type="text" id="gh-repo-input" dir="ltr" value="alawael-reading"
+                           class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono bg-slate-50">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">مِفْتَاحُ الرَّبْطِ السِّرِّيُّ (GitHub Personal Access Token):</label>
+                <input type="password" id="gh-token-input" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx أو github_pat_..."
+                       class="w-full px-3 py-2.5 rounded-xl border-2 border-indigo-300 focus:border-indigo-700 focus:outline-none text-sm font-mono">
+                <p class="text-[11px] text-slate-500 mt-1">
+                    لِاسْتِخْرَاجِهِ مِنْ GitHub: <strong>Settings</strong> ← <strong>Developer settings</strong> ← <strong>Personal access tokens</strong> ← تَفْعِيلُ صَلَاحِيَّةِ <strong>repo</strong> أَوْ <strong>Contents (Read &amp; write)</strong>.
+                </p>
+            </div>
+
+            <div id="gh-sync-status-box" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="saveAndTestGithubSyncConfig()"
+                        class="flex-1 bg-indigo-800 hover:bg-indigo-900 text-amber-300 font-bold py-2.5 px-4 rounded-xl shadow-md transition">
+                    💾 حِفْظٌ وَمُزَامَنَةٌ مَعَ GitHub الآنَ
+                </button>
+                <button type="button" onclick="closeModal('github-sync-modal')"
+                        class="px-4 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 rounded-xl transition">
+                    إِغْلَاقٌ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ج. نافذة إدارة الطلبة والهدايا والأرقام السرية (للمعلم فقط) -->
     <div id="students-manager-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl border-2 border-purple-300">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0">
@@ -518,7 +582,7 @@
         </div>
     </div>
 
-    <!-- ج. نافذة إضافة نص جديد (للمعلم فقط) -->
+    <!-- د. نافذة إضافة نص جديد (للمعلم فقط) -->
     <div id="add-story-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-2 border-emerald-300 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-200 pb-2">
@@ -572,7 +636,7 @@
         </div>
     </div>
 
-    <!-- د. نافذة تغيير صورة التطبيق (للمعلم فقط) -->
+    <!-- هـ. نافذة تغيير صورة التطبيق (للمعلم فقط) -->
     <div id="icon-settings-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-300 space-y-4 text-center">
             <h3 class="text-lg font-bold text-blue-950">🖼️ تَغْيِيرُ شِعَارِ التَّطْبِيقِ (لِلْمُعَلِّمِ فَقَطْ)</h3>
@@ -595,7 +659,7 @@
         </div>
     </div>
 
-    <!-- هـ. نافذة اختبار الفهم الاستيعابي -->
+    <!-- و. نافذة اختبار الفهم الاستيعابي -->
     <div id="quiz-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
             <div class="flex items-center justify-between">
@@ -608,7 +672,7 @@
         </div>
     </div>
 
-    <!-- و. نافذة تأكيد الحذف / الاستعادة -->
+    <!-- ز. نافذة تأكيد الحذف / الاستعادة -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-rose-300 text-center space-y-4">
             <div class="text-4xl">⚠️</div>
@@ -624,9 +688,12 @@
     <!-- ==================== ٤. المنطق البرمجي وبيانات المنهج والمزامنة ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v5';
-        const NTFY_TOPIC = 'alawael_wael_live_sync_v5_2026';
-        const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v6';
+        const NTFY_TOPIC = 'alawael_wael_omarelshafei11_live_v6';
+        const DEFAULT_GH_OWNER = 'omarelshafei11';
+        const DEFAULT_GH_REPO = 'alawael-reading';
+        const DEFAULT_GH_BRANCH = 'main';
+        const GH_SYNC_FILE_PATH = 'sync_data.json';
 
         // الشعار الافتراضي المتجه (بدون أشخاص)
         const DEFAULT_LOGO_SVG = `
@@ -643,13 +710,10 @@
                 </defs>
                 <rect width="120" height="120" rx="26" fill="url(#bgGrad)"/>
                 <circle cx="60" cy="60" r="46" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <!-- كتاب مفتوح -->
                 <path d="M26 76 Q43 68 60 76 Q77 68 94 76 L94 46 Q77 38 60 46 Q43 38 26 46 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
                 <line x1="60" y1="46" x2="60" y2="76" stroke="#d97706" stroke-width="2"/>
-                <!-- صاروخ الانطلاق -->
                 <path d="M60 18 C67 28 69 38 69 44 L51 44 C51 38 53 28 60 18 Z" fill="url(#goldGrad)"/>
                 <circle cx="60" cy="33" r="3.5" fill="#1e3a8a"/>
-                <!-- نجوم -->
                 <polygon points="32,26 34,31 39,31 35,34 36,39 32,36 28,39 29,34 25,31 30,31" fill="#fde047"/>
                 <polygon points="88,26 90,31 95,31 91,34 92,39 88,36 84,39 85,34 81,31 86,31" fill="#fde047"/>
                 <text x="60" y="99" text-anchor="middle" fill="#fde047" font-size="14" font-weight="bold">الأَوَائِلُ</text>
@@ -1080,7 +1144,7 @@
             currentGrade: 1,
             currentStoryIndex: 0,
             wpm: 60,
-            mode: 'highlight',
+            mode: 'rsvp',
             isPlaying: false,
             isPaused: false,
             currentWordIndex: 0,
@@ -1096,7 +1160,12 @@
             deletedDefaultKeys: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
-            cloudBlobId: '',
+            githubConfig: {
+                owner: DEFAULT_GH_OWNER,
+                repo: DEFAULT_GH_REPO,
+                branch: DEFAULT_GH_BRANCH,
+                token: ''
+            },
             lastUpdated: 0
         };
 
@@ -1105,6 +1174,26 @@
         let draftNewStudentPhoto = null;
         let editingStudentPhotoTargetId = null;
         let sseConnection = null;
+
+        // ==================== دوال ترميز UTF-8 الآمنة للتشكيل ====================
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        function base64ToUtf8(b64) {
+            const clean = (b64 || '').replace(/\s+/g, '');
+            const binary = atob(clean);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new TextDecoder('utf-8').decode(bytes);
+        }
 
         // ==================== مؤثرات صوتية خفيفة ====================
         function getAudioContext() {
@@ -1163,10 +1252,10 @@
             clearTimeout(toast._hideTimer);
             toast._hideTimer = setTimeout(() => {
                 toast.classList.add('hidden');
-            }, 4200);
+            }, 4500);
         }
 
-        // ==================== التخزين المحلي والمزامنة السحابية الفورية ====================
+        // ==================== التخزين المحلي والمزامنة السحابية المزدوجة ====================
         function saveLocalState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1176,7 +1265,7 @@
                     deletedDefaultKeys: state.deletedDefaultKeys,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
-                    cloudBlobId: state.cloudBlobId,
+                    githubConfig: state.githubConfig,
                     lastUpdated: state.lastUpdated
                 }));
             } catch (e) {}
@@ -1193,12 +1282,29 @@
                     if (Array.isArray(parsed.deletedDefaultKeys)) state.deletedDefaultKeys = parsed.deletedDefaultKeys;
                     if (Array.isArray(parsed.sharedTeacherStories)) state.sharedTeacherStories = parsed.sharedTeacherStories;
                     if (parsed.iconConfig && typeof parsed.iconConfig === 'object') state.iconConfig = parsed.iconConfig;
-                    if (typeof parsed.cloudBlobId === 'string') state.cloudBlobId = parsed.cloudBlobId;
+                    if (parsed.githubConfig && typeof parsed.githubConfig === 'object') {
+                        state.githubConfig = {
+                            owner: parsed.githubConfig.owner || DEFAULT_GH_OWNER,
+                            repo: parsed.githubConfig.repo || DEFAULT_GH_REPO,
+                            branch: parsed.githubConfig.branch || DEFAULT_GH_BRANCH,
+                            token: parsed.githubConfig.token || ''
+                        };
+                    }
                     if (typeof parsed.lastUpdated === 'number') state.lastUpdated = parsed.lastUpdated;
                 }
             } catch (e) {}
 
-            // إضافة طالب تجريبي واحد فقط إذا كانت القائمة فارغة تماماً لتسهيل المعاينة
+            // دعم استيراد التحديث المضمن في الرابط (?sync=...) إذا شاركه المعلم
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                const syncParam = urlParams.get('sync');
+                if (syncParam) {
+                    const decoded = JSON.parse(base64ToUtf8(decodeURIComponent(syncParam)));
+                    applyIncomingCloudData(decoded, false);
+                }
+            } catch (e) {}
+
+            // طالب تجريبي افتراضي واحد لتسهيل التجربة قبل إضافة الطلبة
             if (!Array.isArray(state.studentsList) || state.studentsList.length === 0) {
                 state.studentsList = [
                     {
@@ -1218,14 +1324,35 @@
             const incomingTs = Number(data.lastUpdated || 0);
             if (incomingTs > 0 && incomingTs <= state.lastUpdated) return false;
 
-            if (Array.isArray(data.studentsList)) state.studentsList = data.studentsList;
+            if (Array.isArray(data.studentsList)) {
+                // الحفاظ على الصور المخزنة مسبقاً إذا كانت الحزمة السريعة خفيفة بدون صور
+                const oldPhotoMap = {};
+                (state.studentsList || []).forEach(s => {
+                    if (s && s.id && s.photo) oldPhotoMap[s.id] = s.photo;
+                });
+                state.studentsList = data.studentsList.map(st => ({
+                    ...st,
+                    photo: (st.photo !== undefined && st.photo !== '') ? st.photo : (oldPhotoMap[st.id] || '')
+                }));
+            }
             if (Array.isArray(data.sharedTeacherStories)) state.sharedTeacherStories = data.sharedTeacherStories;
             if (Array.isArray(data.deletedDefaultKeys)) state.deletedDefaultKeys = data.deletedDefaultKeys;
-            if (data.iconConfig && typeof data.iconConfig === 'object') state.iconConfig = data.iconConfig;
+            if (data.iconConfig && typeof data.iconConfig === 'object') {
+                if (data.iconConfig.type === 'custom' && !data.iconConfig.customDataUrl && state.iconConfig.customDataUrl) {
+                    // الإبقاء على الصورة المخصصة المخزنة محلياً
+                } else {
+                    state.iconConfig = data.iconConfig;
+                }
+            }
             if (incomingTs > 0) state.lastUpdated = incomingTs;
 
             saveLocalState();
             renderAppLogos();
+
+            const gateStatusEl = document.getElementById('gate-sync-status');
+            if (gateStatusEl) {
+                gateStatusEl.textContent = 'مُحَدَّثٌ بِآخِرِ تَعْدِيلَاتِ المُعَلِّمِ أُسْتَاذِ وَائِلٍ ✓';
+            }
 
             if (!document.getElementById('main-app').classList.contains('hidden')) {
                 if (state.isStudentAuthenticated && state.currentStudentId && !state.isTeacherUnlocked) {
@@ -1256,95 +1383,203 @@
             return true;
         }
 
-        async function fetchCloudBlobById(blobId, notifyUser = true) {
-            if (!blobId) return false;
+        // ١. الجلب من ملف sync_data.json داخل مستودع GitHub مباشرة (دائم ولا ينتهي)
+        async function fetchFromGithubRepository(notifyUser = false) {
+            const owner = (state.githubConfig && state.githubConfig.owner) || DEFAULT_GH_OWNER;
+            const repo = (state.githubConfig && state.githubConfig.repo) || DEFAULT_GH_REPO;
+            const branch = (state.githubConfig && state.githubConfig.branch) || DEFAULT_GH_BRANCH;
+
+            let updated = false;
+
+            // أ) محاولة الجلب المباشر من نفس الدومين (GitHub Pages: ./sync_data.json)
             try {
-                const res = await fetch(`${JSONBLOB_API}/${blobId}`, {
-                    method: 'GET',
-                    headers: { 'Accept': 'application/json' },
-                    cache: 'no-store'
-                });
-                if (!res.ok) return false;
-                const payload = await res.json();
-                state.cloudBlobId = blobId;
-                saveLocalState();
-                return applyIncomingCloudData(payload, notifyUser);
-            } catch (e) {
-                return false;
-            }
-        }
-
-        async function discoverLatestFromCloud(notifyUser = false) {
-            try {
-                // ١. التحقق من رابط المشاركة المباشر (?cloud=...)
-                const urlParams = new URLSearchParams(window.location.search);
-                const urlBlobId = urlParams.get('cloud');
-                if (urlBlobId && urlBlobId !== state.cloudBlobId) {
-                    state.cloudBlobId = urlBlobId;
-                    saveLocalState();
-                }
-
-                // ٢. الاستعلام من قناة البث السحابية الفورية عن أحدث معرف قاعدة بيانات
-                const ntfyRes = await fetch(`https://ntfy.sh/${NTFY_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' });
-                if (ntfyRes.ok) {
-                    const rawText = await ntfyRes.text();
-                    const lines = rawText.trim().split('\n').filter(Boolean);
-                    let latestBlobId = state.cloudBlobId;
-                    let latestTime = state.lastUpdated;
-
-                    for (const line of lines) {
-                        try {
-                            const evt = JSON.parse(line);
-                            if (evt.message) {
-                                const msgObj = JSON.parse(evt.message);
-                                if (msgObj && msgObj.blobId && Number(msgObj.lastUpdated || 0) >= latestTime) {
-                                    latestBlobId = msgObj.blobId;
-                                    latestTime = Number(msgObj.lastUpdated || 0);
-                                }
-                            }
-                        } catch (e) {}
-                    }
-
-                    if (latestBlobId) {
-                        await fetchCloudBlobById(latestBlobId, notifyUser);
-                        return;
-                    }
-                }
-
-                // ٣. الجلب المباشر من آخر معرف محفوظ محلياً
-                if (state.cloudBlobId) {
-                    await fetchCloudBlobById(state.cloudBlobId, notifyUser);
+                const localRes = await fetch(`./${GH_SYNC_FILE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+                if (localRes.ok) {
+                    const json = await localRes.json();
+                    if (applyIncomingCloudData(json, notifyUser)) updated = true;
                 }
             } catch (e) {}
+
+            // ب) الجلب الفوري من GitHub Contents API (يُحدَّث خلال ثانية واحدة من حفظ المعلم)
+            try {
+                const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${GH_SYNC_FILE_PATH}?ref=${branch}&t=${Date.now()}`;
+                const apiRes = await fetch(apiUrl, {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' },
+                    cache: 'no-store'
+                });
+                if (apiRes.ok) {
+                    const meta = await apiRes.json();
+                    if (meta && meta.content) {
+                        const decodedStr = base64ToUtf8(meta.content);
+                        const json = JSON.parse(decodedStr);
+                        if (applyIncomingCloudData(json, notifyUser)) updated = true;
+                    }
+                }
+            } catch (e) {}
+
+            return updated;
+        }
+
+        // ٢. الجلب من البث السحابي الفوري المباشر (ntfy.sh) بدون وسيط
+        async function fetchFromNtfyStreamCache(notifyUser = false) {
+            try {
+                const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' });
+                if (!res.ok) return false;
+                const rawText = await res.text();
+                const lines = rawText.trim().split('\n').filter(Boolean);
+                let latestPayload = null;
+                let latestTs = state.lastUpdated;
+
+                for (const line of lines) {
+                    try {
+                        const wrapper = JSON.parse(line);
+                        if (wrapper && wrapper.message) {
+                            const candidate = JSON.parse(wrapper.message);
+                            if (candidate && Number(candidate.lastUpdated || 0) > latestTs) {
+                                latestPayload = candidate;
+                                latestTs = Number(candidate.lastUpdated || 0);
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                if (latestPayload) {
+                    return applyIncomingCloudData(latestPayload, notifyUser);
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function pullAllCloudUpdates(notifyUser = false) {
+            const ghOk = await fetchFromGithubRepository(notifyUser);
+            const ntfyOk = await fetchFromNtfyStreamCache(notifyUser && !ghOk);
+            return ghOk || ntfyOk;
+        }
+
+        async function manualPullUpdatesOnGate() {
+            playClickSound();
+            const statusEl = document.getElementById('gate-sync-status');
+            if (statusEl) statusEl.textContent = 'جَارِي الجَلْبُ مِنَ السَّحَابَةِ...';
+            const gotNew = await pullAllCloudUpdates(true);
+            if (statusEl) {
+                statusEl.textContent = gotNew
+                    ? 'تَمَّ التَّحْدِيثُ بِنَجَاحٍ ✓'
+                    : 'أَنْتَ عَلَى أَحْدَثِ نُسْخَةٍ مِنَ المُعَلِّمِ ✓';
+            }
         }
 
         function startRealtimeCloudListener() {
             try {
                 if (sseConnection) sseConnection.close();
                 sseConnection = new EventSource(`https://ntfy.sh/${NTFY_TOPIC}/sse`);
-                sseConnection.onmessage = async (event) => {
+                sseConnection.onmessage = (event) => {
                     try {
                         const wrapper = JSON.parse(event.data);
-                        if (!wrapper.message) return;
-                        const msg = JSON.parse(wrapper.message);
-                        if (msg && msg.blobId && Number(msg.lastUpdated || 0) > state.lastUpdated) {
-                            await fetchCloudBlobById(msg.blobId, true);
+                        if (!wrapper || !wrapper.message) return;
+                        const payload = JSON.parse(wrapper.message);
+                        if (payload && Number(payload.lastUpdated || 0) > state.lastUpdated) {
+                            applyIncomingCloudData(payload, true);
                         }
                     } catch (e) {}
                 };
             } catch (e) {}
 
-            // فحص دوري خفيف كل ١٥ ثانية كضمان إضافي لجميع المتصفحات
+            // فحص دوري خفيف كل ١٢ ثانية لضمان وصول التحديثات لجميع الأجهزة
             setInterval(() => {
-                discoverLatestFromCloud(true);
-            }, 15000);
+                pullAllCloudUpdates(true);
+            }, 12000);
+        }
+
+        // كتابة التحديثات مباشرة في مستودع GitHub (sync_data.json)
+        async function pushPayloadToGithubRepo(fullPayload) {
+            const cfg = state.githubConfig || {};
+            const token = (cfg.token || '').trim();
+            if (!token) return { ok: false, reason: 'no_token' };
+
+            const owner = (cfg.owner || DEFAULT_GH_OWNER).trim();
+            const repo = (cfg.repo || DEFAULT_GH_REPO).trim();
+            const branch = (cfg.branch || DEFAULT_GH_BRANCH).trim();
+            const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${GH_SYNC_FILE_PATH}`;
+
+            try {
+                let existingSha = '';
+                const getRes = await fetch(`${apiUrl}?ref=${branch}&t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github.v3+json'
+                    },
+                    cache: 'no-store'
+                });
+                if (getRes.ok) {
+                    const existingJson = await getRes.json();
+                    if (existingJson && existingJson.sha) existingSha = existingJson.sha;
+                }
+
+                const bodyObj = {
+                    message: `تحديث بيانات الطلاب والنصوص (${new Date().toISOString()})`,
+                    content: utf8ToBase64(JSON.stringify(fullPayload)),
+                    branch: branch
+                };
+                if (existingSha) bodyObj.sha = existingSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyObj)
+                });
+
+                if (putRes.ok) {
+                    return { ok: true };
+                } else {
+                    const errData = await putRes.json().catch(() => ({}));
+                    return { ok: false, reason: errData.message || `HTTP ${putRes.status}` };
+                }
+            } catch (e) {
+                return { ok: false, reason: e.message || 'network_error' };
+            }
+        }
+
+        // إرسال حزمة البث اللحظي المباشر عبر ntfy.sh (بحد أقصى 3.8 كيلوبايت)
+        async function pushPayloadToNtfyDirect(fullPayload) {
+            try {
+                let packetStr = JSON.stringify(fullPayload);
+                if (packetStr.length > 3800) {
+                    // نسخة خفيفة بدون الصور الكبيرة لضمان نجاح الإرسال السريع دائماً
+                    const lightPayload = {
+                        studentsList: (fullPayload.studentsList || []).map(s => ({
+                            id: s.id,
+                            name: s.name,
+                            grade: s.grade,
+                            pin: s.pin,
+                            gifts: s.gifts || []
+                        })),
+                        sharedTeacherStories: fullPayload.sharedTeacherStories || [],
+                        deletedDefaultKeys: fullPayload.deletedDefaultKeys || [],
+                        iconConfig: { type: fullPayload.iconConfig?.type || 'default', customDataUrl: '' },
+                        lastUpdated: fullPayload.lastUpdated
+                    };
+                    packetStr = JSON.stringify(lightPayload);
+                }
+
+                const res = await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+                    method: 'POST',
+                    body: packetStr
+                });
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
         }
 
         async function syncTeacherChangesEverywhere(showToast = true) {
             state.lastUpdated = Date.now();
             saveLocalState();
 
-            const payload = {
+            const fullPayload = {
                 studentsList: state.studentsList,
                 sharedTeacherStories: state.sharedTeacherStories,
                 deletedDefaultKeys: state.deletedDefaultKeys,
@@ -1352,67 +1587,18 @@
                 lastUpdated: state.lastUpdated
             };
 
-            try {
-                let savedBlobId = state.cloudBlobId;
-                let updatedOk = false;
+            const [ntfyOk, ghResult] = await Promise.all([
+                pushPayloadToNtfyDirect(fullPayload),
+                pushPayloadToGithubRepo(fullPayload)
+            ]);
 
-                if (savedBlobId) {
-                    const putRes = await fetch(`${JSONBLOB_API}/${savedBlobId}`, {
-                        method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    });
-                    if (putRes.ok) updatedOk = true;
-                }
-
-                if (!updatedOk) {
-                    const postRes = await fetch(JSONBLOB_API, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    });
-                    if (postRes.ok) {
-                        const loc = postRes.headers.get('Location') || postRes.headers.get('X-jsonblob') || '';
-                        const extracted = loc.split('/').pop();
-                        if (extracted) {
-                            savedBlobId = extracted;
-                            state.cloudBlobId = savedBlobId;
-                            saveLocalState();
-                            updatedOk = true;
-                        }
-                    }
-                }
-
-                if (updatedOk && savedBlobId) {
-                    // تحديث الرابط في شريط العنوان بصمت ليشمل معرف السحابة
-                    try {
-                        const u = new URL(window.location.href);
-                        u.searchParams.set('cloud', savedBlobId);
-                        window.history.replaceState({}, '', u.toString());
-                    } catch (e) {}
-
-                    // بث إشعار فوري لجميع أجهزة الطلبة المفتوحة الآن
-                    await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
-                        method: 'POST',
-                        body: JSON.stringify({
-                            blobId: savedBlobId,
-                            lastUpdated: state.lastUpdated
-                        })
-                    });
-
-                    if (showToast) {
-                        showLiveSyncToast('☁️ تَمَّتِ المُزَامَنَةُ السَّحَابِيَّةُ! التَّعْدِيلُ ظَهَرَ لَدَى جَمِيعِ الطُّلَّابِ.');
-                    }
-                }
-            } catch (e) {
-                if (showToast) {
-                    showLiveSyncToast('💾 تَمَّ الحِفْظُ مَحَلِّيًّا، تَأَكَّدْ مِنَ الِاتِّصَالِ بِالإِنْتَرْنِتْ لِلْمُزَامَنَةِ السَّحَابِيَّةِ.');
+            if (showToast) {
+                if (ghResult.ok) {
+                    showLiveSyncToast('☁️ تَمَّ الحِفْظُ الدَّائِمُ فِي GitHub وَالبَثُّ الفَوْرِيُّ لِجَمِيعِ الطُّلَّابِ ✓');
+                } else if (ntfyOk) {
+                    showLiveSyncToast('⚡ تَمَّ البَثُّ الفَوْرِيُّ لِلطُّلَّابِ! (ارْبِطْ GitHub Token لِلْحِفْظِ الدَّائِمِ)');
+                } else {
+                    showLiveSyncToast('💾 تَمَّ الحِفْظُ مَحَلِّيًّا، تَأَكَّدْ مِنَ الِاتِّصَالِ بِالإِنْتَرْنِتْ لِلْمُزَامَنَةِ.');
                 }
             }
         }
@@ -1424,12 +1610,30 @@
 
         function copyPermanentStudentLink() {
             playClickSound();
-            let shareUrl = window.location.href.split('#')[0];
-            try {
-                const u = new URL(shareUrl);
-                if (state.cloudBlobId) u.searchParams.set('cloud', state.cloudBlobId);
-                shareUrl = u.toString();
-            } catch (e) {}
+            let shareUrl = window.location.href.split('#')[0].split('?')[0];
+
+            // إذا لم يكن المعلم قد ربط GitHub Token بعد، نضمّن البيانات المختصرة في الرابط كاحتياط إضافي
+            const hasGhToken = !!(state.githubConfig && state.githubConfig.token && state.githubConfig.token.trim());
+            if (!hasGhToken) {
+                try {
+                    const compactState = {
+                        studentsList: (state.studentsList || []).map(s => ({
+                            id: s.id,
+                            name: s.name,
+                            grade: s.grade,
+                            pin: s.pin,
+                            gifts: s.gifts || []
+                        })),
+                        sharedTeacherStories: state.sharedTeacherStories || [],
+                        deletedDefaultKeys: state.deletedDefaultKeys || [],
+                        lastUpdated: state.lastUpdated || Date.now()
+                    };
+                    const encoded = encodeURIComponent(utf8ToBase64(JSON.stringify(compactState)));
+                    if (encoded.length < 3500) {
+                        shareUrl = `${shareUrl}?sync=${encoded}`;
+                    }
+                } catch (e) {}
+            }
 
             const textArea = document.createElement('textarea');
             textArea.value = shareUrl;
@@ -1440,6 +1644,75 @@
                 showLiveSyncToast('🔗 تَمَّ نَسْخُ رَابِطِ الطُّلَّابِ المُتَزَامِنِ! أَرْسِلْهُ لَهُمْ فِي الوَاتْسَاب.');
             } catch (e) {}
             document.body.removeChild(textArea);
+        }
+
+        // ==================== إعدادات ربط GitHub الدائم (للمعلم فقط) ====================
+        function updateGithubBtnBadge() {
+            const btn = document.getElementById('github-sync-config-btn');
+            if (!btn) return;
+            const hasToken = !!(state.githubConfig && state.githubConfig.token && state.githubConfig.token.trim());
+            if (hasToken) {
+                btn.textContent = '✅ GitHub مُتَّصِلٌ';
+                btn.className = 'bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95';
+            } else {
+                btn.textContent = '⚙️ رَبْطُ GitHub الدَّائِمُ';
+                btn.className = 'bg-indigo-800 hover:bg-indigo-900 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95';
+            }
+        }
+
+        function openGithubSyncSettingsModal() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            document.getElementById('gh-owner-input').value = state.githubConfig?.owner || DEFAULT_GH_OWNER;
+            document.getElementById('gh-repo-input').value = state.githubConfig?.repo || DEFAULT_GH_REPO;
+            document.getElementById('gh-token-input').value = state.githubConfig?.token || '';
+            const statusBox = document.getElementById('gh-sync-status-box');
+            statusBox.classList.add('hidden');
+            document.getElementById('github-sync-modal').classList.remove('hidden');
+        }
+
+        async function saveAndTestGithubSyncConfig() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            const owner = (document.getElementById('gh-owner-input').value || DEFAULT_GH_OWNER).trim();
+            const repo = (document.getElementById('gh-repo-input').value || DEFAULT_GH_REPO).trim();
+            const token = (document.getElementById('gh-token-input').value || '').trim();
+            const statusBox = document.getElementById('gh-sync-status-box');
+
+            state.githubConfig = {
+                owner,
+                repo,
+                branch: DEFAULT_GH_BRANCH,
+                token
+            };
+            saveLocalState();
+            updateGithubBtnBadge();
+
+            statusBox.classList.remove('hidden');
+            statusBox.className = 'p-3 rounded-xl text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200';
+            statusBox.textContent = '⏳ جَارِي اخْتِبَارُ الِاتِّصَالِ وَرَفْعِ البَيَانَاتِ إِلَى GitHub...';
+
+            state.lastUpdated = Date.now();
+            saveLocalState();
+            const fullPayload = {
+                studentsList: state.studentsList,
+                sharedTeacherStories: state.sharedTeacherStories,
+                deletedDefaultKeys: state.deletedDefaultKeys,
+                iconConfig: state.iconConfig,
+                lastUpdated: state.lastUpdated
+            };
+
+            const res = await pushPayloadToGithubRepo(fullPayload);
+            await pushPayloadToNtfyDirect(fullPayload);
+
+            if (res.ok) {
+                playSuccessFanfare();
+                statusBox.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-950 border border-emerald-300';
+                statusBox.textContent = '✅ تَمَّ الرَّبْطُ وَالحِفْظُ فِي GitHub بِنَجَاحٍ! أَيُّ تَعْدِيلٍ تَقُومُ بِهِ الآنَ سَيَصِلُ لِلطُّلَّابِ دَائِمًا وَمُبَاشَرَةً.';
+            } else {
+                statusBox.className = 'p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-950 border border-rose-300';
+                statusBox.textContent = `❌ تَعَذَّرَ الرَّبْطُ بِـ GitHub (${res.reason}). تَأَكَّدْ مِنْ صِحَّةِ المِفْتَاحِ (Token) وَصَلَاحِيَّةِ repo.`;
+            }
         }
 
         // ==================== إدارة شعار التطبيق (خاص بالمعلم فقط) ====================
@@ -1470,7 +1743,7 @@
                 renderAppLogos();
                 playSuccessFanfare();
                 await syncTeacherChangesEverywhere(true);
-            }, 192);
+            }, 144);
         }
 
         async function resetAppIconToDefault() {
@@ -1482,7 +1755,7 @@
         }
 
         // ==================== بوابة الدخول والتحقق من رقم الطالب أو المعلم ====================
-        function verifyStudentPinAndEnter() {
+        async function verifyStudentPinAndEnter() {
             playClickSound();
             const pinInput = document.getElementById('student-pin-input');
             const errEl = document.getElementById('student-pin-error');
@@ -1494,7 +1767,6 @@
                 return;
             }
 
-            // السماح بدخول المعلم مباشرة إذا أدخل رقمه السري 1952
             if (entered === TEACHER_MASTER_PIN) {
                 errEl.classList.add('hidden');
                 pinInput.value = '';
@@ -1502,7 +1774,13 @@
                 return;
             }
 
-            const matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
+            let matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
+            if (!matchedStudent) {
+                // محاولة جلب أحدث قائمة طلبة من السحابة فوراً قبل الرفض
+                await pullAllCloudUpdates(false);
+                matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
+            }
+
             if (!matchedStudent) {
                 errEl.textContent = '❌ الرَّقْمُ السِّرِّيُّ غَيْرُ صَحِيحٍ! تَأَكَّدْ مِنَ الرَّقْمِ الَّذِي أَعْطَاكَ إِيَّاهُ أُسْتَاذُ وَائِلٍ.';
                 errEl.classList.remove('hidden');
@@ -1593,6 +1871,7 @@
                 teacherBar.classList.remove('hidden');
                 teacherBtn.textContent = '🔓 المُعَلِّمُ مَفْتُوحٌ';
                 teacherBtn.className = 'bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition';
+                updateGithubBtnBadge();
             } else {
                 teacherBar.classList.add('hidden');
                 teacherBtn.textContent = '🔐 المُعَلِّمُ';
@@ -1614,7 +1893,7 @@
             return '';
         }
 
-        function compressSquareAvatar(file, callback, size = 112) {
+        function compressSquareAvatar(file, callback, size = 96) {
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
@@ -1628,7 +1907,7 @@
                     const sx = Math.floor((img.width - minSide) / 2);
                     const sy = Math.floor((img.height - minSide) / 2);
                     ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                    callback(canvas.toDataURL('image/jpeg', 0.65));
                 };
                 img.src = e.target.result;
             };
@@ -1680,7 +1959,6 @@
             const gName = curriculumData[student.grade]?.name || '';
             document.getElementById('logged-student-grade').textContent = `(${gName})`;
 
-            // عرض صورة الطالب الشخصية (تظهر لهذا الطالب فقط)
             const photoUrl = getStudentActivePhoto(student);
             const photoEl = document.getElementById('logged-student-photo');
             const defaultAvatarEl = document.getElementById('logged-student-default-avatar');
@@ -1705,7 +1983,6 @@
                 if (removeBtnEl) removeBtnEl.classList.add('hidden');
             }
 
-            // عرض الهدايا والأوسمة الممنوحة من المعلم
             const giftsContainer = document.getElementById('logged-student-gifts');
             const gifts = Array.isArray(student.gifts) ? student.gifts : [];
             if (gifts.length === 0) {
@@ -1910,12 +2187,7 @@
             if (!st) return;
             playClickSound();
             const gName = curriculumData[st.grade]?.name || '';
-            let link = window.location.href.split('#')[0];
-            try {
-                const u = new URL(link);
-                if (state.cloudBlobId) u.searchParams.set('cloud', state.cloudBlobId);
-                link = u.toString();
-            } catch (e) {}
+            const link = window.location.href.split('#')[0].split('?')[0];
 
             const msg = `🎓 بَيَانَاتُ الدُّخُولِ لِمِنَصَّةِ الأَوَائِلِ مَعَ أُسْتَاذِ وَائِلٍ:\n• البَطَلُ: ${st.name}\n• الصَّفُّ: ${gName}\n• الرَّقْمُ السِّرِّيُّ الخَاصُّ: ${st.pin}\n• الرَّابِطُ: ${link}`;
             const ta = document.createElement('textarea');
@@ -2119,7 +2391,6 @@
             document.getElementById('current-story-title').textContent = story.title;
             document.getElementById('current-story-tag').textContent = story.tag || 'نَصٌّ قِرَائِيٌّ';
 
-            // تقسيم النص إلى كلمات متصلة تماماً دون تقطيع أي حرف أو حركة تشكيل
             const cleanWords = story.text.trim().split(/\s+/).filter(Boolean);
             state.words = cleanWords;
             state.currentWordIndex = 0;
@@ -2480,8 +2751,8 @@
                 renderAppLogos();
                 document.getElementById('star-count').textContent = state.stars;
 
-                // تشغيل المزامنة السحابية الفورية في الخلفية دون تأخير فتح الواجهة
-                discoverLatestFromCloud(false);
+                // جلب التحديثات فوراً من مستودع GitHub ومن البث السحابي المباشر
+                pullAllCloudUpdates(false);
                 startRealtimeCloudListener();
             } catch (e) {}
         });
