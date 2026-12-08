@@ -17,10 +17,10 @@
     <!-- تحميل Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- تحميل خط النسخ العربي الأصيل بوزن خفيف وسريع -->
+    <!-- تحميل خط النسخ العربي الأصيل بشكل غير معطِّل لسرعة فتح التطبيق -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <style>
         /* اعتماد خط النسخ العربي الواضح في جميع عناصر التطبيق */
@@ -255,7 +255,7 @@
                     </button>
                     <button onclick="openPublishUpdatesModal()" class="text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1">
                         <span>☁️</span>
-                        <span>المَزَامَنَةُ التِّلْقَائِيَّةُ لِلطُّلَّابِ</span>
+                        <span>المَزَامَنَةُ السَّحَابِيَّةُ الفَوْرِيَّةُ</span>
                     </button>
                     <button onclick="openInstallAppModal()" class="text-xs sm:text-sm font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl transition active:scale-95">
                         🖼️ صُورَةُ التَّطْبِيقِ
@@ -483,14 +483,28 @@
                 <!-- يُملأ تلقائياً -->
             </div>
 
-            <!-- الطريقة ١ (الأساسية): الربط التلقائي اليومي المباشر مع مستودع GitHub -->
+            <!-- حالة البث السحابي الفوري المباشر (يعمل تلقائياً بدون أي إعداد) -->
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 mb-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-xs sm:text-sm text-sky-950">⚡ البَثُّ السَّحَابِيُّ الفَوْرِيُّ لِلْحِصَّةِ (تِلْقَائِيٌّ)</span>
+                    <span class="text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">يَعْمَلُ مُبَاشَرَةً ✓</span>
+                </div>
+                <p class="text-xs text-sky-900 leading-relaxed mb-2.5">
+                    أَيُّ نَصٍّ تُضِيفُهُ أَوْ تَحْذِفُهُ أَوْ رَقْمٍ سِرِّيٍّ تُغَيِّرُهُ يَصِلُ <strong>فَوْرًا خِلَالَ ثَانِيَةٍ وَاحِدَةٍ</strong> إِلَى جَوَّالَاتِ وَأَجْهِزَةِ جَمِيعِ الطُّلَّابِ دُونَ أَنْ يُحَدِّثُوا الصَّفْحَةَ.
+                </p>
+                <button type="button" onclick="broadcastNowToStudents()" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs sm:text-sm py-2 px-3 rounded-xl shadow-xs transition active:scale-95">
+                    📡 إِرْسَالُ وَتَحْدِيثُ جَمِيعِ أَجْهِزَةِ الطُّلَّابِ الآنَ
+                </button>
+            </div>
+
+            <!-- الطريقة ١: الحفظ السحابي الدائم في مستودع GitHub -->
             <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 mb-3.5">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <span class="font-bold text-sm sm:text-base text-emerald-950">١. المَزَامَنَةُ التِّلْقَائِيَّةُ المُبَاشِرَةُ (تُعَدُّ مَرَّةً وَاحِدَةً)</span>
+                    <span class="font-bold text-sm sm:text-base text-emerald-950">١. الحِفْظُ السَّحَابِيُّ الدَّائِمُ (لِبَقَاءِ التَّعْدِيلَاتِ دَائِمًا)</span>
                     <span id="gh-sync-badge" class="text-[11px] font-bold bg-amber-500 text-white px-2.5 py-0.5 rounded-full">غَيْرُ مَرْبُوطٍ</span>
                 </div>
                 <p class="text-xs text-emerald-900 leading-relaxed mb-2.5">
-                    بَعْدَ وَضْعِ مِفْتَاحِ الرَّبْطِ مَرَّةً وَاحِدَةً فِي جِهَازِكَ؛ أَيُّ نَصٍّ تُضِيفُهُ أَوْ تَحْذِفُهُ أَوْ رَقْمٍ سِرِّيٍّ تُغَيِّرُهُ سَيَصِلُ <strong>تِلْقَائِيًّا</strong> إِلَى جَوَّالَاتِ وَأَجْهِزَةِ جَمِيعِ الطُّلَّابِ دُونَ أَنْ تَرْفَعَ أَيَّ مَلَفٍّ يَدَوِيًّا!
+                    لِحِفْظِ النُّصُوصِ وَالأَرْقَامِ السِّرِّيَّةِ بِشَكْلٍ دَائِمٍ فِي سَحَابَةِ مُسْتَوْدَعِكَ حَتَّى لَوْ فَتَحَ الطَّالِبُ التَّطْبِيقَ بَعْدَ أَيَّامٍ أَوْ أَسَابِيعَ:
                 </p>
 
                 <div class="space-y-2 mb-2.5">
@@ -908,90 +922,315 @@
     <!-- ===================================================================== -->
     <script>
         // =====================================================================
-        // 1. إعداد أيقونة التطبيق وملف Manifest للتثبيت كتطبيق مستقل
+        // 1. الثوابت وحالة التطبيق ومكتبة نصوص المنهج السعودي والإثرائية (1 - 6)
         // =====================================================================
-        const ICON_PRESETS = {
-            royal: { bg1: '#0f172a', bg2: '#1e3a8a', badge: '👑', letter: 'الأوائل', accent: '#fbbf24' },
-            rocket: { bg1: '#1e1b4b', bg2: '#312e81', badge: '🚀', letter: 'الأوائل', accent: '#38bdf8' },
-            book: { bg1: '#78350f', bg2: '#b45309', badge: '📖', letter: 'الأوائل', accent: '#fef08a' },
-            emerald: { bg1: '#064e3b', bg2: '#047857', badge: '⭐', letter: 'الأوائل', accent: '#fde047' }
+        const TEACHER_SECRET_PIN = '1952';
+        const STORAGE_KEY = 'alawael_wael_app_state_v4';
+        const GH_SYNC_KEY = 'alawael_wael_gh_sync_v1';
+        const CUSTOM_FB_KEY = 'alawael_wael_firebase_cfg_v1';
+
+        const DEFAULT_GRADE_PINS = {
+            1: '1111',
+            2: '2222',
+            3: '3333',
+            4: '4444',
+            5: '5555',
+            6: '6666'
         };
 
-        let generatedPresetUrls = {};
+        const state = {
+            grade: 1,
+            storyIndex: 0,
+            words: [],
+            currentIndex: 0,
+            wpm: 30,
+            isPlaying: false,
+            timerId: null,
+            countdownTimer: null,
+            readingMode: 'rsvp',
+            chunkSize: 1,
+            fontSizeLevel: 2,
+            stars: 0,
+            soundEnabled: true,
+            isStudentAuthenticated: false,
+            isTeacherUnlocked: false,
+            loginSelectedGrade: 1,
+            unlockedGrades: {},
+            pendingTeacherAction: null,
+            pendingGradeUnlock: null,
+            gradePins: { ...DEFAULT_GRADE_PINS },
+            deletedDefaultKeys: [],
+            sharedTeacherStories: [],
+            iconConfig: { mode: 'preset', presetId: 'royal', customDataUrl: null },
+            lastUpdated: 0,
+            isCloudConnected: false,
+            hlWordEls: [],
+            lastHighlightedIdx: -1
+        };
+        window.appState = state;
+        let pendingDeleteIndex = null;
+
+        // مكتبة النصوص الأساسية المتدرجة (الحروف والكلمات الثلاثية + المنهج السعودي لغتي + قصص إثرائية)
+        const DEFAULT_CURRICULUM = {
+            1: {
+                name: 'الأَوَّلُ الِابْتِدَائِيُّ',
+                shortName: 'الأَوَّلُ',
+                defaultWpm: 30,
+                stories: [
+                    {
+                        id: 'g1_alpha_1',
+                        title: 'الحُرُوفُ الهِجَائِيَّةُ (أ - ي)',
+                        text: 'أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي',
+                        questions: [{ q: 'كَمْ عَدَدُ الحُرُوفِ الهِجَائِيَّةِ العَرَبِيَّةِ؟', options: ['٢٨ حَرْفًا', '٢٠ حَرْفًا', '١٥ حَرْفًا'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_harakat_2',
+                        title: 'الحُرُوفُ بِالحَرَكَاتِ',
+                        text: 'أَ أُ إِ بَ بُ بِ تَ تُ تِ ثَ ثُ ثِ جَ جُ جِ حَ حُ حِ خَ خُ خِ دَ دُ دِ رَ رُ رِ سَ سُ سِ',
+                        questions: [{ q: 'مَا الحَرَكَاتُ القَصِيرَةُ الثَّلَاثُ؟', options: ['الفَتْحَةُ وَالضَّمَّةُ وَالكَسْرَةُ', 'السُّكُونُ فَقَطْ', 'الشَّدَّةُ فَقَطْ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_lughati_letters',
+                        title: 'حُرُوفُ لُغَتِي (المَنْهَجُ السُّعُودِيُّ)',
+                        text: 'مَ بَ لَ دَ نَ رَ صَ فَ سَ قَ تَ حَ طَ كَ و ج ش ض ع ظ ذ غ ي ث خ',
+                        questions: [{ q: 'مَا أَوَّلُ حَرْفٍ يَتَعَلَّمُهُ الطَّالِبُ فِي مَنْهَجِ لُغَتِي؟', options: ['حَرْفُ المِيمِ (م)', 'حَرْفُ اليَاءِ (ي)', 'حَرْفُ الظَّاءِ (ظ)'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_tri_fatha_1',
+                        title: 'الكَلِمَاتُ الثُّلَاثِيَّةُ بِالفَتْحِ (١)',
+                        text: 'كَتَبَ قَرَأَ دَرَسَ رَسَمَ لَعِبَ ذَهَبَ رَجَعَ جَلَسَ وَقَفَ فَتَحَ',
+                        questions: [{ q: 'مَا الكَلِمَةُ الَّتِي تَدُلُّ عَلَى القِرَاءَةِ؟', options: ['قَرَأَ', 'رَسَمَ', 'وَقَفَ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_tri_fatha_2',
+                        title: 'الكَلِمَاتُ الثُّلَاثِيَّةُ بِالفَتْحِ (٢)',
+                        text: 'أَكَلَ شَرِبَ سَجَدَ رَكَعَ حَمِدَ شَكَرَ نَجَحَ فَرِحَ سَمِعَ عَمِلَ',
+                        questions: [{ q: 'مَا ضِدُّ كَلِمَةِ (فَرِحَ)؟', options: ['حَزِنَ', 'نَجَحَ', 'شَكَرَ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_tri_nouns',
+                        title: 'الكَلِمَاتُ الثُّلَاثِيَّةُ المُشَكَّلَةُ',
+                        text: 'قَلَمٌ كِتَابٌ بَيْتٌ بَابٌ شَمْسٌ قَمَرٌ نَجْمٌ بَحْرٌ نَهْرٌ جَبَلٌ',
+                        questions: [{ q: 'بِمَاذَا نَكْتُبُ الدَّرْسَ؟', options: ['قَلَمٌ', 'بَحْرٌ', 'قَمَرٌ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_usrati',
+                        title: 'أُسْرَتِي (لُغَتِي)',
+                        text: 'قَالَ فَوَّازٌ: أَنَا أُحِبُّ أُسْرَتِي. أَبِي سَعْدٌ مُهَنْدِسٌ، وَأُمِّي مَرْيَمُ مُعَلِّمَةٌ، وَأُخْتِي نُورَةُ، وَأَخِي يَاسِرٌ. نَحْنُ أُسْرَةٌ سَعِيدَةٌ نَتَعَاوَنُ فِي كُلِّ شَيْءٍ.',
+                        questions: [{ q: 'مَا مِهْنَةُ وَالِدِ فَوَّازٍ؟', options: ['مُهَنْدِسٌ', 'طَبِيبٌ', 'طَيَّارٌ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_madrasti',
+                        title: 'مَدْرَسَتِي (لُغَتِي)',
+                        text: 'فِي مَدْرَسَتِي سَاحَةٌ وَاسِعَةٌ وَفُصُولٌ فَسِيحَةٌ. أَدْرُسُ فِيهَا العُلُومَ وَالرِّيَاضِيَّاتِ وَلُغَتِي الجَمِيلَةَ. أُحِبُّ مُعَلِّمِي وَأَحْتَرِمُ زُمَلَائِي.',
+                        questions: [{ q: 'كَيْفَ هِيَ سَاحَةُ المَدْرَسَةِ؟', options: ['وَاسِعَةٌ', 'صَغِيرَةٌ', 'مُظْلِمَةٌ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_ramadan',
+                        title: 'فَوَّازٌ وَشَهْرُ رَمَضَانَ (لُغَتِي)',
+                        text: 'عَلِمَتِ الأُسْرَةُ بِدُخُولِ شَهْرِ رَمَضَانَ فَفَرِحَتْ. طَلَبَ فَوَّازٌ مِنْ أَبِيهِ أَنْ يَصُومَ مَعَهُمْ، فَقَالَ الأَبُ: مَا زِلْتَ صَغِيرًا يَا بُنَيَّ، سَتَتَدَرَّبُ عَلَى الصِّيَامِ.',
+                        questions: [{ q: 'لِمَاذَا فَرِحَتِ الأُسْرَةُ؟', options: ['بِدُخُولِ شَهْرِ رَمَضَانَ', 'بِالسَّفَرِ', 'بِالعِيدِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g1_tree',
+                        title: 'الشَّجَرَةُ الحَزِينَةُ (لُغَتِي)',
+                        text: 'فِي يَوْمِ العِيدِ السَّعِيدِ تَجَمَّعَ الأَطْفَالُ فِي الحَدِيقَةِ يَلْعَبُونَ، وَبَيْنَمَا كَانَتِ العَصَافِيرُ تَطِيرُ فَرِحَةً، لَاحَظَ أَحَدُ العَصَافِيرِ أَنَّ الشَّجَرَةَ تَبْكِي لِأَنَّهَا لَا تَسْتَطِيعُ الحَرَكَةَ، فَتَجَمَّعَتِ العَصَافِيرُ فَوْقَ أَغْصَانِهَا وَغَنَّتْ لَهَا فَفَرِحَتْ.',
+                        questions: [{ q: 'كَيْفَ أَسْعَدَتِ العَصَافِيرُ الشَّجَرَةَ؟', options: ['تَجَمَّعَتْ فَوْقَ أَغْصَانِهَا وَغَنَّتْ لَهَا', 'سَقَتْهَا بِالمَاءِ', 'تَرَكَتْهَا وَحِيدَةً'], answer: 0 }]
+                    }
+                ]
+            },
+            2: {
+                name: 'الثَّانِي الِابْتِدَائِيُّ',
+                shortName: 'الثَّانِي',
+                defaultWpm: 60,
+                stories: [
+                    {
+                        id: 'g2_silat_rahim',
+                        title: 'صِلَةُ الرَّحِمِ (لُغَتِي)',
+                        text: 'عِنْدَ عَوْدَةِ فَوَّازٍ وَنُورَةَ مِنَ المَدْرَسَةِ بِصُحْبَةِ أَبِيهِمَا، اسْتَمَعُوا إِلَى إِذَاعَةِ القُرْآنِ الكَرِيمِ تَتَحَدَّثُ عَنْ صِلَةِ الرَّحِمِ، فَسَأَلَ فَوَّازٌ أَبَاهُ: مَا مَعْنَى الرَّحِمِ يَا أَبِي؟ قَالَ الأَبُ: الرَّحِمُ هُمُ الأَقَارِبُ وَزِيَارَتُهُمْ تَجْلِبُ البَرَكَةَ.',
+                        questions: [{ q: 'مَا مَعْنَى الرَّحِمِ كَمَا قَالَ الأَبُ؟', options: ['الأَقَارِبُ', 'الجِيرَانُ', 'الأَصْدِقَاءُ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g2_friends',
+                        title: 'الصَّدِيقَانِ (لُغَتِي)',
+                        text: 'دَعَا عَمَّارٌ صَدِيقَهُ خَالِدًا لِيَلْعَبَ مَعَهُ بِقِطَارِهِ الجَدِيدِ، وَطَلَبَ مِنْهُ أَنْ يَمْسِكَهُ حَتَّى يَنْتَهِيَ مِنْ تَرْكِيبِ القُضْبَانِ، لَكِنَّهُ سَقَطَ مِنْ يَدِهِ فَتَكَسَّرَ، فَاعْتَذَرَ خَالِدٌ وَاشْتَرَى لَهُ أَبُوهُ قِطَارًا جَدِيدًا.',
+                        questions: [{ q: 'بِمَاذَا كَانَ يَلْعَبُ عَمَّارٌ وَخَالِدٌ؟', options: ['بِالقِطَارِ الجَدِيدِ', 'بِالكُرَةِ', 'بِالطَّائِرَةِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g2_flag',
+                        title: 'عَلَمُ بِلَادِي (لُغَتِي)',
+                        text: 'جَلَسَ طَارِقٌ مَعَ نُورَةَ يَنْظُرَانِ إِلَى فَوَّازٍ وَهُوَ يَرْسُمُ عَلَمَ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ لِيُشَارِكَ فِي مَعْرِضِ اليَوْمِ الوَطَنِيِّ فِي مَدْرَسَتِهِ، وَلَوَّنَهُ بِاللَّوْنِ الأَخْضَرِ وَكَتَبَ فِيهِ كَلِمَةَ التَّوْحِيدِ.',
+                        questions: [{ q: 'بِأَيِّ لَوْنٍ لَوَّنَ فَوَّازٌ عَلَمَ المَمْلَكَةِ؟', options: ['الأَخْضَرِ', 'الأَزْرَقِ', 'الأَصْفَرِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g2_permission',
+                        title: 'آدَابُ الِاسْتِئْذَانِ (لُغَتِي)',
+                        text: 'طَلَبَتِ المُعَلِّمَةُ مِنْ نُورَةَ أَنْ تُشَارِكَ فِي صَحِيفَةِ الحَائِطِ، فَكَتَبَتْ نُورَةُ هَذَا المَوْضُوعَ: إِنَّ الِاسْتِئْذَانَ أَدَبٌ إِسْلَامِيٌّ رَفِيعٌ، فَعِنْدَمَا نُرِيدُ الدُّخُولَ عَلَى أَحَدٍ نَسْتَأْذِنُ ثَلَاثًا وَنُسَلِّمُ.',
+                        questions: [{ q: 'كَمْ مَرَّةً نَسْتَأْذِنُ عِنْدَ الدُّخُولِ؟', options: ['ثَلَاثَ مَرَّاتٍ', 'مَرَّةً وَاحِدَةً', 'عَشْرَ مَرَّاتٍ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g2_bee',
+                        title: 'النَّحْلَةُ النَّشِيطَةُ (إِثْرَائِيٌّ)',
+                        text: 'تَخْرُجُ النَّحْلَةُ النَّشِيطَةُ كُلَّ صَبَاحٍ بَاكِرًا لِتَجْمَعَ الرَّحِيقَ مِنَ الأَزْهَارِ المُلَوَّنَةِ، ثُمَّ تَعُودُ إِلَى الخَلِيَّةِ لِتَصْنَعَ العَسَلَ اللَّذِيذَ الَّذِي فِيهِ شِفَاءٌ لِلنَّاسِ.',
+                        questions: [{ q: 'مِنْ أَيْنَ تَجْمَعُ النَّحْلَةُ الرَّحِيقَ؟', options: ['مِنَ الأَزْهَارِ', 'مِنَ البَحْرِ', 'مِنَ الرِّمَالِ'], answer: 0 }]
+                    }
+                ]
+            },
+            3: {
+                name: 'الثَّالِثُ الِابْتِدَائِيُّ',
+                shortName: 'الثَّالِثُ',
+                defaultWpm: 90,
+                stories: [
+                    {
+                        id: 'g3_adel_plane',
+                        title: 'عَادِلٌ فِي الطَّائِرَةِ (لُغَتِي)',
+                        text: 'دَخَلَ الوَالِدُ حَامِلًا فِي يَدِهِ تَذَاكِرَ السَّفَرِ، فَاسْتَقْبَلَتْهُ الأُسْرَةُ بِفَرَحٍ، وَأَسْرَعَ الجَمِيعُ لِتَجْهِيزِ حَقَائِبِهِمُ الكَبِيرَةِ إِلَّا عَادِلًا فَقَدِ اكْتَفَى بِحَقِيبَةٍ يَدَوِيَّةٍ صَغِيرَةٍ، وَفِي الطَّائِرَةِ التَزَمَ بِرَبْطِ حِزَامِ الأَمَانِ وَآدَابِ السَّفَرِ.',
+                        questions: [{ q: 'مَاذَا التَزَمَ عَادِلٌ عِنْدَ صُعُودِ الطَّائِرَةِ؟', options: ['رَبْطَ حِزَامِ الأَمَانِ وَآدَابَ السَّفَرِ', 'الرَّكْضَ فِي المَمَرِّ', 'فَتْحَ النَّافِذَةِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g3_riyadh',
+                        title: 'الرِّيَاضُ وَالمَلِكُ الشُّجَاعُ (لُغَتِي)',
+                        text: 'زَارَتْ نُورَةُ مَعَ أُسْرَتِهَا مَدِينَةَ الرِّيَاضِ، وَفِي الطَّرِيقِ سَأَلَتْ أَبَاهَا: لِمَ سُمِّيَتْ مَدِينَةُ الرِّيَاضِ بِهَذَا الِاسْمِ يَا أَبِي؟ قَالَ الوَالِدُ: سُمِّيَتِ الرِّيَاضُ بِهَذَا الِاسْمِ لِأَنَّهَا كَانَتْ رِيَاضًا خَضْرَاءَ كَثِيرَةَ البَسَاتِينِ وَالحَدَائِقِ الغَنَّاءِ.',
+                        questions: [{ q: 'لِمَاذَا سُمِّيَتِ الرِّيَاضُ بِهَذَا الِاسْمِ؟', options: ['لِأَنَّهَا كَانَتْ رِيَاضًا خَضْرَاءَ كَثِيرَةَ البَسَاتِينِ', 'لِأَنَّهَا عَلَى شَاطِئِ البَحْرِ', 'لِأَنَّهَا جَبَلٌ عَالٍ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g3_cooperation',
+                        title: 'التَّعَاوُنُ (لُغَتِي)',
+                        text: 'فِي يَوْمِ البِيئَةِ العَالَمِيِّ طَلَبَ المُعَلِّمُ مِنْ تَلَامِيذِهِ المُشَارَكَةَ بِاقْتِرَاحَاتٍ يُحَافِظُونَ بِهَا عَلَى بِيئَةِ المَدْرَسَةِ، فَتَعَاوَنَ الجَمِيعُ فِي زِرَاعَةِ الشَّتَلَاتِ وَتَنْظِيفِ السَّاحَةِ حَتَّى أَصْبَحَتِ المَدْرَسَةُ حَدِيقَةً جَمِيلَةً.',
+                        questions: [{ q: 'كَيْفَ حَافَظَ التَّلَامِيذُ عَلَى بِيئَةِ المَدْرَسَةِ؟', options: ['بِزِرَاعَةِ الشَّتَلَاتِ وَتَنْظِيفِ السَّاحَةِ', 'بِتَرْكِ الأَوْرَاقِ عَلَى الأَرْضِ', 'بِإِغْلَاقِ الفُصُولِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g3_jabir',
+                        title: 'جَابِرُ بْنُ حَيَّانَ أَبُو الكِيمْيَاءِ (لُغَتِي)',
+                        text: 'هُوَ أَبُو عَبْدِ اللهِ جَابِرُ بْنُ حَيَّانَ الكُوفِيُّ، كَانَ وَالِدُهُ صَيْدَلِيًّا مَارَسَ هَذِهِ المِهْنَةَ مُدَّةً طَوِيلَةً، فَكَانَ ذَلِكَ دَافِعًا لِشَغَفِ جَابِرٍ بِعِلْمِ الكِيمْيَاءِ، وَأَلَّفَ عَدَدًا كَبِيرًا مِنَ الكُتُبِ فِي عُلُومٍ مُخْتَلِفَةٍ وَيُعَدُّ أَوَّلَ مَنْ صَنَعَ الوَرَقَ غَيْرَ القَابِلِ لِلِاحْتِرَاقِ.',
+                        questions: [{ q: 'بِمَاذَا لُقِّبَ جَابِرُ بْنُ حَيَّانَ؟', options: ['أَبُو الكِيمْيَاءِ', 'أَبُو الطِّبِّ', 'أَبُو الفَلَكِ'], answer: 0 }]
+                    }
+                ]
+            },
+            4: {
+                name: 'الرَّابِعُ الِابْتِدَائِيُّ',
+                shortName: 'الرَّابِعُ',
+                defaultWpm: 120,
+                stories: [
+                    {
+                        id: 'g4_abha',
+                        title: 'مَدِينَتِي أَبْهَا (لُغَتِي الجَمِيلَةُ)',
+                        text: 'اسْمِي أَحْمَدُ، وَأَسْكُنُ فِي مَدِينَةِ أَبْهَا الجَمِيلَةِ، وَهِيَ مِنْ أَجْمَلِ مَصَايِفِ بِلَادِي، وَتُسَمَّى عَرُوسَ الجَبَلِ؛ حَيْثُ تَتَمَتَّعُ بِطَبِيعَتِهَا الخَلَّابَةِ وَجَوِّهَا اللَّطِيفِ وَأَمْطَارِهَا الغَزِيرَةِ وَمُتَنَزَّهَاتِهَا الرَّائِعَةِ مِثْلِ مُتَنَزَّهِ عَسِيرٍ الوَطَنِيِّ.',
+                        questions: [{ q: 'بِمَاذَا تُلَقَّبُ مَدِينَةُ أَبْهَا؟', options: ['عَرُوسُ الجَبَلِ', 'عَرُوسُ البَحْرِ', 'مَدِينَةُ الذَّهَبِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g4_majalis',
+                        title: 'مَجَالِسُ عِلْمٍ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'كَانَ الأَصْمَعِيُّ يَجْلِسُ فِي مَجَالِسِ العِلْمِ وَالأَدَبِ، فَيُفِيدُ الحَاضِرِينَ بِعِلْمِهِ الغَزِيرِ وَفَصَاحَةِ لِسَانِهِ وَسُرْعَةِ بَدِيهَتِهِ، وَقَدْ حَثَّ الإِسْلَامُ عَلَى طَلَبِ العِلْمِ وَاحْتِرَامِ العُلَمَاءِ وَالإِنْصَاتِ إِلَيْهِمْ.',
+                        questions: [{ q: 'بِمَاذَا اشْتُهِرَ الأَصْمَعِيُّ؟', options: ['بِعِلْمِهِ الغَزِيرِ وَفَصَاحَةِ لِسَانِهِ', 'بِبِنَاءِ السُّفُنِ', 'بِالزِّرَاعَةِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g4_ostrich',
+                        title: 'طَيْرٌ لَا يَطِيرُ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'النَّعَامَةُ طَيْرٌ كَبِيرُ الحَجْمِ لَا يَسْتَطِيعُ الطَّيَرَانَ؛ لِأَنَّ جِسْمَهُ ثَقِيلٌ وَجَنَاحَيْهِ صَغِيرَانِ، وَلَكِنَّ اللهَ وَهَبَهُ رِجْلَيْنِ طَوِيلَتَيْنِ قَوِيَّتَيْنِ تُسَاعِدَانِهِ عَلَى الجَرْيِ بِسُرْعَةٍ فَائِقَةٍ تَفُوقُ سُرْعَةَ الخَيْلِ.',
+                        questions: [{ q: 'لِمَاذَا لَا تَسْتَطِيعُ النَّعَامَةُ الطَّيَرَانَ؟', options: ['لِأَنَّ جِسْمَهَا ثَقِيلٌ وَجَنَاحَيْهَا صَغِيرَانِ', 'لِأَنَّهَا تَعِيشُ فِي المَاءِ', 'لِأَنَّهَا لَا تَمْلِكُ رِيشًا'], answer: 0 }]
+                    },
+                    {
+                        id: 'g4_best_deeds',
+                        title: 'أَحَبُّ الأَعْمَالِ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'إِنَّ إِدْخَالَ السُّرُورِ عَلَى قَلْبِ المُسْلِمِ وَقَضَاءَ حَوَائِجِ المُحْتَاجِينَ وَإِطْعَامَ الطَّعَامِ وَإِفْشَاءَ السَّلَامِ مِنْ أَحَبِّ الأَعْمَالِ إِلَى اللهِ تَعَالَى، وَبِهَا يَنْتَشِرُ الحُبُّ وَالتَّآلُفُ فِي المُجْتَمَعِ.',
+                        questions: [{ q: 'مَا أَثَرُ الأَعْمَالِ الصَّالِحَةِ فِي المُجْتَمَعِ؟', options: ['يَنْتَشِرُ الحُبُّ وَالتَّآلُفُ', 'يَزْدَادُ الخِصَامُ', 'يَقِلُّ التَّعَاوُنُ'], answer: 0 }]
+                    }
+                ]
+            },
+            5: {
+                name: 'الخَامِسُ الِابْتِدَائِيُّ',
+                shortName: 'الخَامِسُ',
+                defaultWpm: 150,
+                stories: [
+                    {
+                        id: 'g5_akhlaq',
+                        title: 'أَخْلَاقُ المُؤْمِنِينَ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'يَتَحَلَّى المُؤْمِنُ الصَّادِقُ بِمَكَارِمِ الأَخْلَاقِ؛ فَلَا يَسْخَرُ مِنْ أَحَدٍ وَلَا يَلْمِزُ وَلَا يَتَنَابَزُ بِالأَلْقَابِ، وَيَجْتَنِبُ كَثِيرًا مِنَ الظَّنِّ وَالغِيبَةِ، فَبِذَلِكَ تَصْفُو القُلُوبُ وَتَتَمَاسَكُ الأُمَّةُ.',
+                        questions: [{ q: 'مَا ثَمَرَةُ التَّحَلِّي بِمَكَارِمِ الأَخْلَاقِ؟', options: ['تَصْفُو القُلُوبُ وَتَتَمَاسَكُ الأُمَّةُ', 'تَكْثُرُ الخِلَافَاتُ', 'تَضْعُفُ الرَّوَابِطُ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g5_inventions',
+                        title: 'الِاخْتِرَاعَاتُ المُبْتَكَرَةُ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'بَدَأَتْ كَثِيرٌ مِنَ الِاخْتِرَاعَاتِ العَظِيمَةِ بِفِكْرَةٍ بَسِيطَةٍ وَتَأَمُّلٍ عَمِيقٍ فِي الظَّوَاهِرِ الطَّبِيعِيَّةِ، ثُمَّ تَحَوَّلَتْ بِالصَّبْرِ وَالتَّجْرِبَةِ العِلْمِيَّةِ إِلَى أَجْهِزَةٍ خَدَمَتِ البَشَرِيَّةَ فِي الطِّبِّ وَالِاتِّصَالَاتِ وَالنَّقْلِ.',
+                        questions: [{ q: 'كَيْفَ تَتَحَوَّلُ الفِكْرَةُ البَسِيطَةُ إِلَى اخْتِرَاعٍ نَاجِحٍ؟', options: ['بِالصَّبْرِ وَالتَّجْرِبَةِ العِلْمِيَّةِ', 'بِالكَسَلِ وَالِانْتِظَارِ', 'بِتَرْكِ العَمَلِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g5_watani',
+                        title: 'وَطَنِي المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ (لُغَتِي)',
+                        text: 'وَطَنِي الحَبِيبُ المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ مَهْبِطُ الوَحْيِ وَقِبْلَةُ المُسْلِمِينَ، يَضُمُّ الحَرَمَيْنِ الشَّرِيفَيْنِ فِي مَكَّةَ المُكَرَّمَةِ وَالمَدِينَةِ المُنَوَّرَةِ، وَيَشْهَدُ نَهْضَةً حَضَارِيَّةً وَتَنْمَوِيَّةً شَامِلَةً فِي شَتَّى المَيَادِينِ.',
+                        questions: [{ q: 'أَيْنَ يَقَعُ الحَرَمَانِ الشَّرِيفَانِ؟', options: ['فِي مَكَّةَ المُكَرَّمَةِ وَالمَدِينَةِ المُنَوَّرَةِ', 'فِي جُدَّةَ وَالدَّمَّامِ', 'فِي الطَّائِفِ وَأَبْهَا'], answer: 0 }]
+                    },
+                    {
+                        id: 'g5_inventors',
+                        title: 'مُخْتَرِعُونَ وَمُكْتَشِفُونَ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'سَاهَمَ العُلَمَاءُ المُسْلِمُونَ وَالعَالَمِيُّونَ فِي تَقَدُّمِ الحَضَارَةِ الإِنْسَانِيَّةِ، فَابْتَكَرُوا البُوصَلَةَ وَالإِسْطُرْلَابَ وَالكَامِيرَا وَالمِصْبَاحَ الكَهْرَبَائِيَّ، مِمَّا سَهَّلَ حَيَاةَ الإِنْسَانِ وَفَتَحَ آفَاقَ المَعْرِفَةِ.',
+                        questions: [{ q: 'مَا أَثَرُ ابْتِكَارَاتِ العُلَمَاءِ عَلَى حَيَاةِ الإِنْسَانِ؟', options: ['سَهَّلَتْ حَيَاةَ الإِنْسَانِ وَفَتَحَتْ آفَاقَ المَعْرِفَةِ', 'عَقَّدَتِ الحَيَاةَ', 'أَوْقَفَتِ العِلْمَ'], answer: 0 }]
+                    }
+                ]
+            },
+            6: {
+                name: 'السَّادِسُ الِابْتِدَائِيُّ',
+                shortName: 'السَّادِسُ',
+                defaultWpm: 175,
+                stories: [
+                    {
+                        id: 'g6_khadijah',
+                        title: 'سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'هِيَ أُمُّ المُؤْمِنِينَ خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللهُ عَنْهَا، أَوَّلُ مَنْ آمَنَ بِالرَّسُولِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَآزَرَتْهُ بِمَالِهَا وَنَفْسِهَا فِي أَصْعَبِ المَوَاقِفِ، فَبَشَّرَهَا جِبْرِيلُ عَلَيْهِ السَّلَامُ بِبَيْتٍ فِي الجَنَّةِ مِنْ قَصَبٍ لَا صَخَبَ فِيهِ وَلَا نَصَبَ.',
+                        questions: [{ q: 'مَنْ أَوَّلُ مَنْ آمَنَ بِالنَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ؟', options: ['خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللهُ عَنْهَا', 'عَائِشَةُ رَضِيَ اللهُ عَنْهَا', 'حَفْصَةُ رَضِيَ اللهُ عَنْهَا'], answer: 0 }]
+                    },
+                    {
+                        id: 'g6_abubakr',
+                        title: 'أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللهُ عَنْهُ (لُغَتِي)',
+                        text: 'عَبْدُ اللهِ بْنُ أَبِي قُحَافَةَ، صَاحِبُ رَسُولِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فِي الغَارِ وَأَوَّلُ الخُلَفَاءِ الرَّاشِدِينَ، لُقِّبَ بِالصِّدِّيقِ لِتَصْدِيقِهِ الفَوْرِيِّ لِخَبَرِ الإِسْرَاءِ وَالمِعْرَاجِ، وَأَنْفَقَ مَالَهُ كُلَّهُ فِي سَبِيلِ اللهِ.',
+                        questions: [{ q: 'لِمَاذَا لُقِّبَ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ بِالصِّدِّيقِ؟', options: ['لِتَصْدِيقِهِ الفَوْرِيِّ لِخَبَرِ الإِسْرَاءِ وَالمِعْرَاجِ', 'لِكِبَرِ سِنِّهِ', 'لِكَثْرَةِ تِجَارَتِهِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g6_vision2030',
+                        title: 'الِابْتِكَارُ وَرُؤْيَةُ المَمْلَكَةِ ٢٠٣٠ (لُغَتِي)',
+                        text: 'تُشَجِّعُ رُؤْيَةُ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ ٢٠٣٠ أَبْنَاءَ الوَطَنِ عَلَى الإِبْدَاعِ وَالِابْتِكَارِ وَبِنَاءِ اقْتِصَادٍ مَعْرِفِيٍّ مُزْدَهِرٍ يَعْتَمِدُ عَلَى العُقُولِ الشَّابَّةِ وَالتَّقْنِيَاتِ الحَدِيثَةِ وَالطَّاقَةِ النَّظِيفَةِ.',
+                        questions: [{ q: 'عَلَى مَاذَا يَعْتَمِدُ الِاقْتِصَادُ المَعْرِفِيُّ فِي رُؤْيَةِ ٢٠٣٠؟', options: ['عَلَى العُقُولِ الشَّابَّةِ وَالتَّقْنِيَاتِ الحَدِيثَةِ', 'عَلَى الِاسْتِهْلَاكِ فَقَطْ', 'عَلَى تَرْكِ التَّعْلِيمِ'], answer: 0 }]
+                    },
+                    {
+                        id: 'g6_health',
+                        title: 'الوَعْيُ الصِّحِّيُّ وَالغِذَائِيُّ (لُغَتِي الجَمِيلَةُ)',
+                        text: 'يُعَدُّ الغِذَاءُ المُتَوَازِنُ وَمُمَارَسَةُ الرِّيَاضَةِ بِانْتِظَامٍ وَالنَّوْمُ المُبَكِّرُ أَسَاسَ الصِّحَّةِ السَّلِيمَةِ وَالذِّهْنِ الصَّافِي، فَالْعَقْلُ السَّلِيمُ فِي الجِسْمِ السَّلِيمِ وَبِهِ يَسْتَطِيعُ الطَّالِبُ التَّفَوُّقَ الدِّرَاسِيَّ.',
+                        questions: [{ q: 'مَا أَسَاسُ الصِّحَّةِ السَّلِيمَةِ وَالذِّهْنِ الصَّافِي؟', options: ['الغِذَاءُ المُتَوَازِنُ وَالرِّيَاضَةُ وَالنَّوْمُ المُبَكِّرُ', 'السَّهَرُ الطَّوِيلُ', 'الإِكْثَارُ مِنَ الحَلْوَيَاتِ'], answer: 0 }]
+                    }
+                ]
+            }
+        };
+
+        let curriculumData = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+
+        // =====================================================================
+        // 2. أيقونات التطبيق الخفيفة (SVG فورية) وتهيئة التثبيت كتطبيق (PWA)
+        // =====================================================================
+        function makeSvgIconDataUrl(bg1, bg2, emoji, badgeText) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${bg1}"/>
+                        <stop offset="100%" stop-color="${bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="192" height="192" rx="42" fill="url(#g)"/>
+                <rect x="8" y="8" width="176" height="176" rx="36" fill="none" stroke="#fbbf24" stroke-width="5"/>
+                <text x="96" y="102" font-size="76" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+                <text x="96" y="158" font-size="22" font-weight="bold" fill="#fde68a" font-family="serif" text-anchor="middle">${badgeText}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const PRESET_ICONS = {
+            royal: makeSvgIconDataUrl('#0f172a', '#1e3a8a', '📖', 'الأوائل'),
+            rocket: makeSvgIconDataUrl('#1e3a8a', '#0284c7', '🚀', 'الأوائل'),
+            book: makeSvgIconDataUrl('#78350f', '#b45309', '👑', 'الأوائل'),
+            emerald: makeSvgIconDataUrl('#064e3b', '#059669', '⭐', 'الأوائل')
+        };
+
         let deferredInstallPrompt = null;
-
-        function createPresetIconDataUrl(presetKey) {
-            if (generatedPresetUrls[presetKey]) return generatedPresetUrls[presetKey];
-            const cfg = ICON_PRESETS[presetKey] || ICON_PRESETS.royal;
-            const canvas = document.createElement('canvas');
-            canvas.width = 192;
-            canvas.height = 192;
-            const ctx = canvas.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, 192, 192);
-            grad.addColorStop(0, cfg.bg1);
-            grad.addColorStop(1, cfg.bg2);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 192, 192);
-
-            ctx.strokeStyle = cfg.accent;
-            ctx.lineWidth = 6;
-            ctx.strokeRect(10, 10, 172, 172);
-
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.font = '68px serif';
-            ctx.fillText(cfg.badge, 96, 74);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 34px "Noto Naskh Arabic", serif';
-            ctx.fillText(cfg.letter, 96, 142);
-
-            const url = canvas.toDataURL('image/png');
-            generatedPresetUrls[presetKey] = url;
-            return url;
-        }
-
-        function applyAppIcon(dataUrl) {
-            ['login-app-icon', 'header-app-icon', 'preview-app-icon'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.src = dataUrl;
-            });
-            const fav = document.getElementById('dynamic-favicon');
-            const apple = document.getElementById('dynamic-apple-icon');
-            if (fav) fav.href = dataUrl;
-            if (apple) apple.href = dataUrl;
-
-            try {
-                const manifestObj = {
-                    name: 'الأوائل مع أستاذ وائل للقراءة السريعة',
-                    short_name: 'الأوائل للقراءة',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: '#0f172a',
-                    theme_color: '#1e3a8a',
-                    dir: 'rtl',
-                    lang: 'ar',
-                    icons: [{ src: dataUrl, sizes: '192x192', type: 'image/png' }]
-                };
-                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-                const manifestEl = document.getElementById('dynamic-manifest');
-                if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
-            } catch (e) {}
-        }
-
-        function initializeAppIcons() {
-            Object.keys(ICON_PRESETS).forEach(key => {
-                const url = createPresetIconDataUrl(key);
-                const thumb = document.getElementById(`preset-thumb-${key}`);
-                if (thumb) thumb.src = url;
-            });
-            const currentUrl = (state.iconConfig.mode === 'custom' && state.iconConfig.customDataUrl)
-                ? state.iconConfig.customDataUrl
-                : createPresetIconDataUrl(state.iconConfig.presetId || 'royal');
-            applyAppIcon(currentUrl);
-        }
-
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
@@ -999,14 +1238,46 @@
             if (box) box.classList.remove('hidden');
         });
 
-        function triggerNativePwaInstall() {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            deferredInstallPrompt.userChoice.then(() => {
-                deferredInstallPrompt = null;
-                const box = document.getElementById('direct-pwa-install-box');
-                if (box) box.classList.add('hidden');
+        function getActiveIconDataUrl() {
+            if (state.iconConfig && state.iconConfig.mode === 'custom' && state.iconConfig.customDataUrl) {
+                return state.iconConfig.customDataUrl;
+            }
+            const key = (state.iconConfig && state.iconConfig.presetId) || 'royal';
+            return PRESET_ICONS[key] || PRESET_ICONS.royal;
+        }
+
+        function initializeAppIcons() {
+            const activeUrl = getActiveIconDataUrl();
+            ['login-app-icon', 'header-app-icon', 'preview-app-icon'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.src = activeUrl;
             });
+
+            Object.keys(PRESET_ICONS).forEach(key => {
+                const thumb = document.getElementById(`preset-thumb-${key}`);
+                if (thumb) thumb.src = PRESET_ICONS[key];
+            });
+
+            const fav = document.getElementById('dynamic-favicon');
+            const apple = document.getElementById('dynamic-apple-icon');
+            if (fav) fav.href = activeUrl;
+            if (apple) apple.href = activeUrl;
+
+            try {
+                const manifestObj = {
+                    name: 'الأوائل مع أستاذ وائل للقراءة السريعة',
+                    short_name: 'الأوائل للقراءة',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#1e3a8a',
+                    icons: [{ src: activeUrl, sizes: '192x192', type: activeUrl.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png' }]
+                };
+                const manifestEl = document.getElementById('dynamic-manifest');
+                if (manifestEl) {
+                    manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+                }
+            } catch (e) {}
         }
 
         function handleAppIconClick() {
@@ -1017,14 +1288,15 @@
 
         function openInstallAppModal() {
             playClickSound();
+            initializeAppIcons();
             const uploadControls = document.getElementById('teacher-icon-upload-controls');
             const presetsSection = document.getElementById('teacher-icon-presets-section');
             if (state.isTeacherUnlocked) {
-                uploadControls.classList.remove('hidden');
-                presetsSection.classList.remove('hidden');
+                if (uploadControls) uploadControls.classList.remove('hidden');
+                if (presetsSection) presetsSection.classList.remove('hidden');
             } else {
-                uploadControls.classList.add('hidden');
-                presetsSection.classList.add('hidden');
+                if (uploadControls) uploadControls.classList.add('hidden');
+                if (presetsSection) presetsSection.classList.add('hidden');
             }
             document.getElementById('install-app-modal').classList.remove('hidden');
         }
@@ -1034,13 +1306,13 @@
             document.getElementById('install-app-modal').classList.add('hidden');
         }
 
-        function selectPresetIcon(presetKey) {
+        function selectPresetIcon(presetId) {
             if (!state.isTeacherUnlocked) return;
-            playClickSound();
-            state.iconConfig = { mode: 'preset', presetId: presetKey, customDataUrl: null };
+            playSuccessFanfare();
+            state.iconConfig = { mode: 'preset', presetId, customDataUrl: null };
             state.lastUpdated = Date.now();
-            applyAppIcon(createPresetIconDataUrl(presetKey));
             saveLocalState();
+            initializeAppIcons();
             if (window.cloudActions) {
                 window.cloudActions.saveGlobalConfig({ iconConfig: state.iconConfig, updatedAt: state.lastUpdated });
             }
@@ -1051,6 +1323,7 @@
             if (!state.isTeacherUnlocked) return;
             const file = event.target.files && event.target.files[0];
             if (!file) return;
+
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
@@ -1059,16 +1332,17 @@
                     canvas.width = 128;
                     canvas.height = 128;
                     const ctx = canvas.getContext('2d');
-                    const minDim = Math.min(img.width, img.height);
-                    const sx = (img.width - minDim) / 2;
-                    const sy = (img.height - minDim) / 2;
-                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 128, 128);
-                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    const size = Math.min(img.width, img.height);
+                    const sx = (img.width - size) / 2;
+                    const sy = (img.height - size) / 2;
+                    ctx.drawImage(img, sx, sy, size, size, 0, 0, 128, 128);
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.8);
 
                     state.iconConfig = { mode: 'custom', presetId: 'royal', customDataUrl: compressedUrl };
                     state.lastUpdated = Date.now();
-                    applyAppIcon(compressedUrl);
                     saveLocalState();
+                    initializeAppIcons();
+                    playSuccessFanfare();
                     if (window.cloudActions) {
                         window.cloudActions.saveGlobalConfig({ iconConfig: state.iconConfig, updatedAt: state.lastUpdated });
                     }
@@ -1079,472 +1353,41 @@
             reader.readAsDataURL(file);
         }
 
-        // =====================================================================
-        // 2. مكتبة النصوص الشاملة (الحروف + الكلمات الثلاثية + المنهج السعودي + القصص)
-        // =====================================================================
-        const DEFAULT_CURRICULUM_DATA = {
-            1: {
-                name: "الأول الابتدائي",
-                shortName: "أول ابتدائي",
-                defaultWpm: 30,
-                stories: [
-                    {
-                        id: "g1_letters_1",
-                        title: "الحُرُوفُ الهِجَائِيَّةُ (أ - ي)",
-                        text: "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي",
-                        questions: [
-                            { q: "مَا أَوَّلُ حَرْفٍ فِي الحُرُوفِ الهِجَائِيَّةِ؟", options: ["أ", "ب", "ي"], answer: 0 },
-                            { q: "مَا آخِرُ حَرْفٍ فِي الحُرُوفِ الهِجَائِيَّةِ؟", options: ["م", "و", "ي"], answer: 2 }
-                        ]
-                    },
-                    {
-                        id: "g1_letters_2",
-                        title: "الحُرُوفُ بِالحَرَكَاتِ (فَتْحَة - ضَمَّة - كَسْرَة)",
-                        text: "أَ أُ إِ بَ بُ بِ تَ تُ تِ ثَ ثُ ثِ جَ جُ جِ حَ حُ حِ خَ خُ خِ دَ دُ دِ رَ رُ رِ سَ سُ سِ عَ عُ عِ فَ فُ فِ كَ كُ كِ لَ لُ لِ مَ مُ مِ نَ نُ نِ",
-                        questions: [
-                            { q: "كَيْفَ نَنْطِقُ حَرْفَ البَاءِ وَفَوْقَهُ فَتْحَةٌ؟", options: ["بَ", "بُ", "بِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_letters_3",
-                        title: "حُرُوفُ لُغَتِي (حَسَبَ تَرْتِيبِ المَنْهَجِ)",
-                        text: "مَ بَ لَ دَ نَ رَ صَ فَ سَ قَ تَ حَ أَ طَ زَ و جَ شَ ضَ عَ كَ خَ يَ ذَ هـ ثَ غَ ظَ",
-                        questions: [
-                            { q: "مَا أَوَّلُ حَرْفٍ يَدْرُسُهُ الطَّالِبُ فِي كِتَابِ لُغَتِي؟", options: ["حَرْفُ المِيمِ (مَ)", "حَرْفُ الظَّاءِ (ظَ)", "حَرْفُ الغَيْنِ (غَ)"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_tri_1",
-                        title: "الكَلِمَاتُ الثُّلَاثِيَّةُ بِالفَتْحِ (١)",
-                        text: "كَتَبَ دَرَسَ قَرَأَ ذَهَبَ خَرَجَ دَخَلَ جَلَسَ وَقَفَ أَكَلَ شَرِبَ لَعِبَ فَرِحَ نَجَحَ رَسَمَ سَمِعَ عَمِلَ",
-                        questions: [
-                            { q: "أَيُّ كَلِمَةٍ تَدُلُّ عَلَى القِرَاءَةِ؟", options: ["قَرَأَ", "جَلَسَ", "وَقَفَ"], answer: 0 },
-                            { q: "أَيُّ كَلِمَةٍ تَدُلُّ عَلَى التَّفَوُّقِ؟", options: ["نَجَحَ", "خَرَجَ", "أَكَلَ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_tri_2",
-                        title: "الكَلِمَاتُ الثُّلَاثِيَّةُ بِالفَتْحِ (٢)",
-                        text: "سَجَدَ رَكَعَ حَمِدَ شَكَرَ صَدَقَ أَمَرَ سَأَلَ وَعَدَ نَصَرَ غَفَرَ رَحِمَ بَدَأَ تَرَكَ حَمَلَ نَزَلَ طَلَعَ",
-                        questions: [
-                            { q: "أَيُّ كَلِمَةٍ مِنَ الكَلِمَاتِ الثُّلَاثِيَّةِ التَّالِيَةِ؟", options: ["شَكَرَ", "المَدْرَسَةُ", "العُصْفُورُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_tri_3",
-                        title: "الكَلِمَاتُ الثُّلَاثِيَّةُ (أَسْمَاءٌ مُشَكَّلَةٌ)",
-                        text: "قَلَمٌ كِتَابٌ بَيْتٌ بَابٌ جَبَلٌ بَحْرٌ نَهْرٌ شَمْسٌ قَمَرٌ نَجْمٌ وَلَدٌ بِنْتٌ أَسَدٌ جَمَلٌ نَمِرٌ صَقْرٌ",
-                        questions: [
-                            { q: "أَيُّ كَلِمَةٍ تَدُلُّ عَلَى أَدَاةٍ نَكْتُبُ بِهَا؟", options: ["قَلَمٌ", "بَحْرٌ", "قَمَرٌ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_sa_1",
-                        title: "أُسْرَتِي (لُغَتِي)",
-                        text: "أَنَا فَوَّازٌ، وَهَذِهِ أُسْرَتِي السَّعِيدَةُ. أَبِي سَعْدٌ مُهَنْدِسٌ مَاهِرٌ، وَأُمِّي مَرْيَمُ مُعَلِّمَةٌ نَشِيطَةٌ، وَأُخْتِي نُورَةُ تِلْمِيذَةٌ مُجْتَهِدَةٌ، وَأَخِي يَاسِرٌ طِفْلٌ صَغِيرٌ. نَحْنُ نُحِبُّ بَعْضَنَا وَنَتَعَاوَنُ فِي كُلِّ أَمْرٍ.",
-                        questions: [
-                            { q: "مَا مِهْنَةُ أَبِي فَوَّازٍ؟", options: ["مُهَنْدِسٌ", "طَبِيبٌ", "نَجَّارٌ"], answer: 0 },
-                            { q: "مَا اسْمُ أُخْتِ فَوَّازٍ؟", options: ["نُورَةُ", "سَارَةُ", "هِنْدُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_sa_2",
-                        title: "مَدْرَسَتِي (لُغَتِي)",
-                        text: "أَنَا أُحِبُّ مَدْرَسَتِي كَثِيرًا؛ فَفِيهَا أَتَعَلَّمُ القِرَاءَةَ وَالكِتَابَةَ وَالحِسَابَ. فَصْلِي نَظِيفٌ وَمُرَتَّبٌ، وَمُعَلِّمِي يُشَجِّعُنِي دَائِمًا عَلَى التَّفَوُّقِ، وَأَنَا أَلْعَبُ مَعَ أَصْدِقَائِي فِي سَاحَةِ المَدْرَسَةِ بِهُدُوءٍ وَنِظَامٍ.",
-                        questions: [
-                            { q: "مَاذَا نَتَعَلَّمُ فِي المَدْرَسَةِ؟", options: ["القِرَاءَةَ وَالكِتَابَةَ", "النَّوْمَ", "السَّفَرَ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_sa_3",
-                        title: "فَوَّازٌ وَشَهْرُ رَمَضَانَ (لُغَتِي)",
-                        text: "عَلِمَتِ الأُسْرَةُ بِدُخُولِ شَهْرِ رَمَضَانَ فَفَرِحَتْ كَثِيرًا. طَلَبَ فَوَّازٌ مِنْ أَبِيهِ أَنْ يَصُومَ مَعَهُمْ، فَقَالَ الأَبُ: مَا زِلْتَ صَغِيرًا يَا بُنَيَّ، وَلَكِنْ يُمْكِنُكَ أَنْ تَتَدَرَّبَ عَلَى الصِّيَامِ حَتَّى تَكْبُرَ.",
-                        questions: [
-                            { q: "لِمَاذَا فَرِحَتِ الأُسْرَةُ؟", options: ["بِدُخُولِ شَهْرِ رَمَضَانَ", "بِالسَّفَرِ", "بِشِرَاءِ سَيَّارَةٍ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_sa_4",
-                        title: "الشَّجَرَةُ الحَزِينَةُ (لُغَتِي)",
-                        text: "فِي يَوْمِ العِيدِ السَّعِيدِ، تَجَمَّعَ الأَطْفَالُ فِي الحَدِيقَةِ يَلْعَبُونَ، وَبَيْنَمَا كَانَتِ العَصَافِيرُ تَطِيرُ فَرِحَةً، لَاحَظَ أَحَدُ العَصَافِيرِ أَنَّ الشَّجَرَةَ تَبْكِي، فَقَالَ: سَأُغَرِّدُ لَكِ حَتَّى تَفْرَحِي.",
-                        questions: [
-                            { q: "مَنْ سَاعَدَ الشَّجَرَةَ لِتَفْرَحَ؟", options: ["العُصْفُورُ", "الأَسَدُ", "السَّمَكَةُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_en_1",
-                        title: "الأَرْنَبُ الصَّغِيرُ",
-                        text: "قَفَزَ الأَرْنَبُ الصَّغِيرُ فِي الحَقْلِ الأَخْضَرِ. أَكَلَ الأَرْنَبُ جَزَرَةً طَازَجَةً ثُمَّ شَرِبَ مَاءً صَافِيًا، وَعَادَ إِلَى بَيْتِهِ سَعِيدًا.",
-                        questions: [
-                            { q: "مَاذَا أَكَلَ الأَرْنَبُ الصَّغِيرُ؟", options: ["جَزَرَةً طَازَجَةً", "تُفَّاحَةً حَمْرَاءَ", "قِطْعَةَ خُبْزٍ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g1_en_2",
-                        title: "النَّحْلَةُ النَّشِيطَةُ",
-                        text: "تَطِيرُ النَّحْلَةُ بَيْنَ الأَزْهَارِ المُلَوَّنَةِ كُلَّ صَبَاحٍ؛ لِتَجْمَعَ الرَّحِيقَ اللَّذِيذَ وَتَصْنَعَ لَنَا العَسَلَ المُفِيدَ.",
-                        questions: [
-                            { q: "مَاذَا تَصْنَعُ لَنَا النَّحْلَةُ؟", options: ["العَسَلَ المُفِيدَ", "الحَلِيبَ", "العَصِيرَ"], answer: 0 }
-                        ]
-                    }
-                ]
-            },
-            2: {
-                name: "الثاني الابتدائي",
-                shortName: "ثاني ابتدائي",
-                defaultWpm: 60,
-                stories: [
-                    {
-                        id: "g2_sa_1",
-                        title: "صِلَةُ الرَّحِمِ (لُغَتِي)",
-                        text: "عِنْدَ عَوْدَةِ فَوَّازٍ وَنُورَةَ مِنَ المَدْرَسَةِ بِصُحْبَةِ أَبِيهِمَا، اسْتَمَعُوا إِلَى مُذِيعٍ يَقْرَأُ فِي الإِذَاعَةِ قَوْلَ الرَّسُولِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: مَنْ كَانَ يُؤْمِنُ بِاللهِ وَاليَوْمِ الآخِرِ فَلْيَصِلْ رَحِمَهُ.",
-                        questions: [
-                            { q: "عَمَّا تَحَدَّثَ الحَدِيثُ الشَّرِيفُ فِي الإِذَاعَةِ؟", options: ["صِلَةُ الرَّحِمِ", "الرِّيَاضَةُ", "السَّفَرُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g2_sa_2",
-                        title: "الصَّدِيقَانِ (لُغَتِي)",
-                        text: "دَعَا عَمَّارٌ صَدِيقَهُ خَالِدًا لِيَلْعَبَ مَعَهُ بِقِطَارِهِ الجَدِيدِ، وَطَلَبَ مِنْهُ أَنْ يَمْسِكَهُ حَتَّى يَنْتَهِيَ مِنْ تَرْكِيبِ القُضْبَانِ، لَكِنَّهُ سَقَطَ مِنْ يَدِهِ فَتَكَسَّرَ، فَاعْتَذَرَ خَالِدٌ وَسَامَحَهُ عَمَّارٌ.",
-                        questions: [
-                            { q: "بِمَاذَا لَعِبَ الصَّدِيقَانِ؟", options: ["بِالقِطَارِ الجَدِيدِ", "بِالكُرَةِ", "بِالدَّرَّاجَةِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g2_sa_3",
-                        title: "عَلَمُ بِلَادِي (لُغَتِي)",
-                        text: "جَلَسَ طَارِقٌ مَعَ نُورَةَ يَنْظُرَانِ إِلَى فَوَّازٍ وَهُوَ يَرْسُمُ عَلَمَ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ لِيُشَارِكَ فِي مَعْرِضِ اليَوْمِ الوَطَنِيِّ فِي مَدْرَسَتِهِ. لَوَّنَ فَوَّازٌ العَلَمَ بِاللَّوْنِ الأَخْضَرِ.",
-                        questions: [
-                            { q: "مَا لَوْنُ عَلَمِ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ؟", options: ["الأَخْضَرُ", "الأَزْرَقُ", "الأَصْفَرُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g2_sa_4",
-                        title: "آدَابُ الِاسْتِئْذَانِ (لُغَتِي)",
-                        text: "طَلَبَ المُعَلِّمُ مِنْ تَلَامِيذِهِ التَّحَدُّثَ عَنْ آدَابِ الِاسْتِئْذَانِ، فَقَالَ حَازِمٌ: عِنْدَمَا أُرِيدُ الدُّخُولَ إِلَى غُرْفَةِ أَبِي وَأُمِّي أَطْرُقُ البَابَ بِهُدُوءٍ وَأَنْتَظِرُ حَتَّى يُؤْذَنَ لِي.",
-                        questions: [
-                            { q: "مَاذَا نَفْعَلُ قَبْلَ الدُّخُولِ إِلَى غُرْفَةٍ مُغْلَقَةٍ؟", options: ["نَطْرُقُ البَابَ بِهُدُوءٍ وَنَسْتَأْذِنُ", "نَفْتَحُ البَابَ بِقُوَّةٍ", "نَصْرُخُ بِصَوْتٍ عَالٍ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g2_en_1",
-                        title: "العُصْفُورُ وَالنَّمْلَةُ",
-                        text: "نَزَلَتْ نَمْلَةٌ صَغِيرَةٌ إِلَى النَّهْرِ لِتَشْرَبَ، فَجَرَفَهَا المَاءُ. رَآهَا عُصْفُورٌ فَوْقَ الشَّجَرَةِ فَأَلْقَى لَهَا وَرَقَةَ شَجَرٍ، فَتَسَلَّقَتْهَا النَّمْلَةُ وَنَجَتْ.",
-                        questions: [
-                            { q: "كَيْفَ أَنْقَذَ العُصْفُورُ النَّمْلَةَ؟", options: ["أَلْقَى لَهَا وَرَقَةَ شَجَرٍ", "نَادَى الصَّيَّادَ", "بَنَى جِسْرًا"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g2_en_2",
-                        title: "الرَّاعِي الصَّادِقُ",
-                        text: "كَانَ سَالِمٌ يَرْعَى أَغْنَامَهُ كُلَّ يَوْمٍ بِأَمَانَةٍ وَصِدْقٍ، فَأَحَبَّهُ أَهْلُ القَرْيَةِ جَمِيعًا لِأَنَّهُ لَا يَكْذِبُ أَبَدًا وَيُحَافِظُ عَلَى الأَمَانَةِ.",
-                        questions: [
-                            { q: "لِمَاذَا أَحَبَّ أَهْلُ القَرْيَةِ سَالِمًا؟", options: ["لِأَنَّهُ صَادِقٌ وَأَمِينٌ", "لِأَنَّهُ سَرِيعُ الجَرْيِ", "لِأَنَّهُ يَمْلِكُ قَصْرًا"], answer: 0 }
-                        ]
-                    }
-                ]
-            },
-            3: {
-                name: "الثالث الابتدائي",
-                shortName: "ثالث ابتدائي",
-                defaultWpm: 90,
-                stories: [
-                    {
-                        id: "g3_sa_1",
-                        title: "عَادِلٌ فِي الطَّائِرَةِ (لُغَتِي)",
-                        text: "دَخَلَ الوَالِدُ حَامِلًا فِي يَدِهِ تَذَاكِرَ السَّفَرِ، فَاسْتَقْبَلَتْهُ الأُسْرَةُ بِفَرَحٍ، وَأَسْرَعَ الجَمِيعُ لِتَجْهِيزِ حَقَائِبِهِمُ الكَبِيرَةِ إِلَّا عَادِلًا فَقَدِ اكْتَفَى بِحَقِيبَةٍ يَدَوِيَّةٍ صَغِيرَةٍ، وَرَبَطَ حِزَامَ الأَمَانِ فِي الطَّائِرَةِ.",
-                        questions: [
-                            { q: "مَاذَا فَعَلَ عَادِلٌ عِنْدَمَا جَلَسَ فِي مَقْعَدِهِ بِالطَّائِرَةِ؟", options: ["رَبَطَ حِزَامَ الأَمَانِ", "وَقَفَ فِي المَمَرِّ", "فَتَحَ النَّافِذَةَ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g3_sa_2",
-                        title: "الرِّيَاضُ وَالمَلِكُ الشُّجَاعُ (لُغَتِي)",
-                        text: "زَارَتْ نُورَةُ مَعَ أُسْرَتِهَا مَدِينَةَ الرِّيَاضِ، وَفِي الطَّرِيقِ سَأَلَتْ أَبَاهَا: لِمَاذَا سُمِّيَتْ مَدِينَةُ الرِّيَاضِ بِهَذَا الِاسْمِ يَا أَبِي؟ قَالَ الوَالِدُ: سُمِّيَتِ الرِّيَاضُ بِهَذَا الِاسْمِ لِأَنَّهَا كَانَتْ رِيَاضًا خَضْرَاءَ كَثِيرَةَ البَسَاتِينِ وَالحَدَائِقِ.",
-                        questions: [
-                            { q: "لِمَاذَا سُمِّيَتْ مَدِينَةُ الرِّيَاضِ بِهَذَا الِاسْمِ؟", options: ["لِأَنَّهَا كَانَتْ رِيَاضًا خَضْرَاءَ كَثِيرَةَ البَسَاتِينِ", "لِقُرْبِهَا مِنَ البَحْرِ", "لِكَثْرَةِ جِبَالِهَا الثَّلْجِيَّةِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g3_sa_3",
-                        title: "التَّعَاوُنُ (لُغَتِي)",
-                        text: "فِي يَوْمِ البِيئَةِ العَالَمِيِّ، طَلَبَ المُعَلِّمُ مِنْ تَلَامِيذِهِ المُشَارَكَةَ بِاقْتِرَاحَاتٍ يُحَافِظُونَ بِهَا عَلَى بِيئَةِ المَدْرَسَةِ. اقْتَرَحَ فَوَّازٌ زِرَاعَةَ سَاحَةِ المَدْرَسَةِ، فَتَعَاوَنَ التَّلَامِيذُ وَزَرَعُوا الشَّتْلَاتِ حَتَّى أَصْبَحَتِ السَّاحَةُ حَدِيقَةً خَضْرَاءَ.",
-                        questions: [
-                            { q: "مَاذَا اقْتَرَحَ فَوَّازٌ لِلْمُحَافَظَةِ عَلَى بِيئَةِ المَدْرَسَةِ؟", options: ["زِرَاعَةَ سَاحَةِ المَدْرَسَةِ", "طِلَاءَ الجُدْرَانِ", "شِرَاءَ كَرَاسِيَّ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g3_sa_4",
-                        title: "جَابِرُ بْنُ حَيَّانَ أَبُو الكِيمْيَاءِ (لُغَتِي)",
-                        text: "هُوَ أَبُو عَبْدِ اللهِ جَابِرُ بْنُ حَيَّانَ الكُوفِيُّ، كَانَ وَالِدُهُ صَيْدَلِيًّا مَارَسَ هَذِهِ المِهْنَةَ مُدَّةً طَوِيلَةً، فَكَانَ عَمَلُهُ دَافِعًا لِشَغَفِ جَابِرٍ بِعِلْمِ الكِيمْيَاءِ، فَأَلَّفَ كُتُبًا كَثِيرَةً وَاخْتَرَعَ وَرَقًا غَيْرَ قَابِلٍ لِلِاحْتِرَاقِ.",
-                        questions: [
-                            { q: "بِمَاذَا لُقِّبَ جَابِرُ بْنُ حَيَّانَ؟", options: ["أَبُو الكِيمْيَاءِ", "أَبُو الطِّبِّ", "أَبُو الفَلَكِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g3_en_1",
-                        title: "مَكْتَبَةُ المَدْرَسَةِ",
-                        text: "تُعَدُّ مَكْتَبَةُ المَدْرَسَةِ كَنْزًا مِنَ المَعْرِفَةِ؛ فَفِيهَا الكُتُبُ العِلْمِيَّةُ وَالقِصَصُ المُشَوِّقَةُ وَالمَوْسُوعَاتُ الثَّقَافِيَّةُ الَّتِي تُنَمِّي عُقُولَنَا.",
-                        questions: [
-                            { q: "مَا فَائِدَةُ القِرَاءَةِ فِي المَكْتَبَةِ؟", options: ["تُنَمِّي العُقُولَ وَتَزِيدُ المَعْرِفَةَ", "تُضَيِّعُ الوَقْتَ", "تُتْعِبُ العَيْنَ فَقَطْ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g3_en_2",
-                        title: "أَهَمِّيَّةُ المَاءِ",
-                        text: "المَاءُ سِرُّ الحَيَاةِ عَلَى كَوْكَبِ الأَرْضِ؛ يَحْتَاجُ إِلَيْهِ الإِنْسَانُ وَالحَيَوَانُ وَالنَّبَاتُ لِلْبَقَاءِ، لِذَا يَجِبُ أَنْ نُحَافِظَ عَلَى كُلِّ قَطْرَةٍ وَلَا نُسْرِفَ.",
-                        questions: [
-                            { q: "مَا وَاجِبُنَا تُجَاهَ المَاءِ؟", options: ["المُحَافَظَةُ عَلَيْهِ وَعَدَمُ الإِسْرَافِ", "تَرْكُ الصُّنْبُورِ مَفْتُوحًا", "تَلْوِيثُ الأَنْهَارِ"], answer: 0 }
-                        ]
-                    }
-                ]
-            },
-            4: {
-                name: "الرابع الابتدائي",
-                shortName: "رابع ابتدائي",
-                defaultWpm: 120,
-                stories: [
-                    {
-                        id: "g4_sa_1",
-                        title: "مَدِينَتِي أَبْهَا (لُغَتِي الجَمِيلَةُ)",
-                        text: "اسْمِي رَكَانُ، وَأَسْكُنُ فِي مَدِينَةِ أَبْهَا، وَهِيَ مِنْ أَجْمَلِ مَصَايِفِ بِلَادِي، وَتُسَمَّى عَرُوسَ الجَبَلِ؛ حَيْثُ يَتَمَتَّعُ الزَّائِرُونَ فِيهَا بِالمَنَاظِرِ الخَلَّابَةِ وَالنسِيمِ العَلِيلِ، وَمِنْ أَهَمِّ المُتَنَزَّهَاتِ فِيهَا مُتَنَزَّهُ عَسِيرٍ الوَطَنِيُّ.",
-                        questions: [
-                            { q: "بِمَاذَا تُلَقَّبُ مَدِينَةُ أَبْهَا؟", options: ["عَرُوسُ الجَبَلِ", "عَرُوسُ البَحْرِ", "مَدِينَةُ الذَّهَبِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g4_sa_2",
-                        title: "مَجَالِسُ عِلْمٍ (لُغَتِي الجَمِيلَةُ)",
-                        text: "دَخَلَ الحَسَنُ بْنُ الفَضْلِ عَلَى أَحَدِ الخُلَفَاءِ، وَعِنْدَهُ كَثِيرٌ مِنْ أَهْلِ العِلْمِ، فَأَحَبَّ الحَسَنُ أَنْ يَتَكَلَّمَ، فَزَجَرَهُ الخَلِيفَةُ وَقَالَ: أَصَبِيٌّ يَتَكَلَّمُ فِي هَذَا المَقَامِ؟ فَقَالَ الحَسَنُ: يَا أَمِيرَ المُؤْمِنِينَ، إِنْ كُنْتُ صَبِيًّا فَلَسْتُ بِأَصْغَرَ مِنْ هُدْهُدِ سُلَيْمَانَ.",
-                        questions: [
-                            { q: "مَا الصِّفَةُ الَّتِي ظَهَرَتْ فِي الحَسَنِ بْنِ الفَضْلِ؟", options: ["الشَّجَاعَةُ وَالفَصَاحَةُ وَالعِلْمُ", "الخَوْفُ وَالتَّرَدُّدُ", "الغَضَبُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g4_sa_3",
-                        title: "طَيْرٌ لَا يَطِيرُ (لُغَتِي الجَمِيلَةُ)",
-                        text: "كُلُّ الطُّيُورِ لَهَا أَجْنِحَةٌ وَرِيشٌ، وَلَكِنَّ قُدْرَتَهَا عَلَى الطَّيَرَانِ مُتَفَاوِتَةٌ؛ فَهُنَاكَ طُيُورٌ تَطِيرُ فِي الفَضَاءِ، وَهُنَاكَ طُيُورٌ لَا تَطِيرُ مِثْلَ النَّعَامِ وَطَائِرِ البِطْرِيقِ وَالدِّيكِ الرُّومِيِّ وَالطَّاوُوسِ.",
-                        questions: [
-                            { q: "أَيُّ طَائِرٍ مِمَّا يَلِي لَا يَسْتَطِيعُ الطَّيَرَانَ؟", options: ["البِطْرِيقُ", "الصَّقْرُ", "النَّسْرُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g4_sa_4",
-                        title: "أَحَبُّ الأَعْمَالِ (لُغَتِي الجَمِيلَةُ)",
-                        text: "يَحُثُّنَا دِينُنَا الإِسْلَامِيُّ عَلَى إِتْقَانِ العَمَلِ وَالمُبَادَرَةِ إِلَى الخَيْرِ؛ فَمَنْ عَمِلَ عَمَلًا فَأَتْقَنَهُ نَالَ رِضَا اللهِ وَمَحَبَّةَ النَّاسِ، وَأَسْهَمَ فِي رُقِيِّ وَطَنِهِ وَازْدِهَارِهِ.",
-                        questions: [
-                            { q: "مَا ثَمَرَةُ إِتْقَانِ العَمَلِ؟", options: ["نَيْلُ رِضَا اللهِ وَرُقِيُّ الوَطَنِ", "الشُّعُورُ بِالمَلَلِ", "تَأْخِيرُ الإِنْجَازِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g4_en_1",
-                        title: "النَّخْلَةُ المُبَارَكَةُ",
-                        text: "تُعَدُّ النَّخْلَةُ رَمْزًا لِلْعَطَاءِ وَالأَصَالَةِ فِي وَطَنِنَا العَرَبِيِّ؛ فَهِيَ تَتَحَمَّلُ حَرَارَةَ الصَّيْفِ وَنُدْرَةَ المِيَاهِ، وَتُعْطِينَا التَّمْرَ الغَنِيَّ بِالفَوَائِدِ الغِذَائِيَّةِ.",
-                        questions: [
-                            { q: "بِمَاذَا تَتَمَيَّزُ النَّخْلَةُ؟", options: ["تَتَحَمَّلُ الحَرَارَةَ وَتُعْطِي التَّمْرَ", "تَعِيشُ فِي الثُّلُوجِ فَقَطْ", "لَا تُثْمِرُ أَبَدًا"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g4_en_2",
-                        title: "الِاجْتِهَادُ وَالمُثَابَرَةُ",
-                        text: "النَّجَاحُ الحَقِيقِيُّ لَا يَأْتِي بِالمُصَادَفَةِ، بَلْ هُوَ ثَمَرَةُ التَّخْطِيطِ الجَيِّدِ وَالمُثَابَرَةِ المُسْتَمِرَّةِ وَالصَّبْرِ عِنْدَ مُوَاجَهَةِ الصُّعُوبَاتِ.",
-                        questions: [
-                            { q: "كَيْفَ يَتَحَقَّقُ النَّجَاحُ الحَقِيقِيُّ؟", options: ["بِالتَّخْطِيطِ وَالمُثَابَرَةِ", "بِالمُصَادَفَةِ وَالحَظِّ", "بِتَأْجِيلِ الأَعْمَالِ"], answer: 0 }
-                        ]
-                    }
-                ]
-            },
-            5: {
-                name: "الخامس الابتدائي",
-                shortName: "خامس ابتدائي",
-                defaultWpm: 150,
-                stories: [
-                    {
-                        id: "g5_sa_1",
-                        title: "أَخْلَاقُ المُؤْمِنِينَ (لُغَتِي الجَمِيلَةُ)",
-                        text: "الأَخْلَاقُ الفَاضِلَةُ أَسَاسُ بِنَاءِ المُجْتَمَعَاتِ المُتَمَاسِكَةِ؛ فَقَدْ دَعَا الإِسْلَامُ إِلَى الصِّدْقِ وَالأَمَانَةِ وَالتَّسَامُحِ وَإِفْشَاءِ السَّلَامِ وَاجْتِنَابِ السُّخْرِيَةِ وَالغِيبَةِ لِتَسُودَ المَوَدَّةُ بَيْنَ النَّاسِ.",
-                        questions: [
-                            { q: "مَا أَسَاسُ بِنَاءِ المُجْتَمَعَاتِ المُتَمَاسِكَةِ؟", options: ["الأَخْلَاقُ الفَاضِلَةُ", "الأَمْوَالُ فَقَطْ", "المَبَانِي العَالِيَةُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g5_sa_2",
-                        title: "الِاخْتِرَاعَاتُ المُبْتَكَرَةُ (لُغَتِي الجَمِيلَةُ)",
-                        text: "يَبْدَأُ كُلُّ اخْتِرَاعٍ عَظِيمٍ بِفِكْرَةٍ بَسِيطَةٍ وَتَسَاؤُلٍ ذَكِيٍّ، ثُمَّ يَتَحَوَّلُ بِالبَحْثِ وَالتَّجْرِبَةِ وَالمُثَابَرَةِ إِلَى وَاقِعٍ يُسَهِّلُ حَيَاةَ البَشَرِ فِي الطِّبِّ وَالهَنْدَسَةِ وَالِاتِّصَالَاتِ.",
-                        questions: [
-                            { q: "كَيْفَ يَبْدَأُ كُلُّ اخْتِرَاعٍ عَظِيمٍ؟", options: ["بِفِكْرَةٍ بَسِيطَةٍ وَتَسَاؤُلٍ ذَكِيٍّ", "بِالكَسَلِ", "بِالتَّقْلِيدِ الأَعْمَى"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g5_sa_3",
-                        title: "وَطَنِي المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ (لُغَتِي)",
-                        text: "تَتَمَتَّعُ المَمْلَكَةُ العَرَبِيَّةُ السُّعُودِيَّةُ بِمَكَانَةٍ دِينِيَّةٍ وَتَارِيخِيَّةٍ وَاقْتِصَادِيَّةٍ عَظِيمَةٍ؛ فَهِيَ قِبْلَةُ المُسْلِمِينَ وَمَهْبِطُ الوَحْيِ، وَفِيهَا الحَرَمَانِ الشَّرِيفَانِ فِي مَكَّةَ المُكَرَّمَةِ وَالمَدِينَةِ المُنَوَّرَةِ.",
-                        questions: [
-                            { q: "أَيْنَ يَقَعُ الحَرَمَانِ الشَّرِيفَانِ؟", options: ["فِي مَكَّةَ المُكَرَّمَةِ وَالمَدِينَةِ المُنَوَّرَةِ", "فِي جَدَّةَ وَالدَّمَّامِ", "فِي أَبْهَا وَالطَّائِفِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g5_sa_4",
-                        title: "مُخْتَرِعُونَ وَمُكْتَشِفُونَ (لُغَتِي)",
-                        text: "سَاهَمَ العُلَمَاءُ المُسْلِمُونَ وَالعَرَبُ فِي نَهْضَةِ العُلُومِ الإِنْسَانِيَّةِ؛ فَبَرَعَ ابْنُ الهَيْثَمِ فِي عِلْمِ البَصَرِيَّاتِ، وَأَبُو بَكْرٍ الرَّازِيُّ فِي الطِّبِّ، وَالخَوَارِزْمِيُّ فِي الرِّيَاضِيَّاتِ وَالجَبْرِ.",
-                        questions: [
-                            { q: "فِي أَيِّ عِلْمٍ بَرَعَ الخَوَارِزْمِيُّ؟", options: ["الرِّيَاضِيَّاتِ وَالجَبْرِ", "البَحْرِيَّةِ", "الفُنُونِ التَّشْكِيلِيَّةِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g5_en_1",
-                        title: "الحَسَنُ بْنُ الهَيْثَمِ",
-                        text: "يُعَدُّ الحَسَنُ بْنُ الهَيْثَمِ مُؤَسِّسَ عِلْمِ البَصَرِيَّاتِ الحَدِيثِ؛ فَقَدْ أَثْبَتَ بِالتَّجْرِبَةِ العِلْمِيَّةِ أَنَّ الرُّؤْيَةَ تَحْدُثُ عِنْدَمَا يَنْعَكِسُ الضَّوْءُ مِنَ الأَجْسَامِ إِلَى العَيْنِ، وَاخْتَرَعَ القَمَرَةَ الَّتِي مَهَّدَتْ لِصِنَاعَةِ الكَامِيرَا.",
-                        questions: [
-                            { q: "مَاذَا أَثْبَتَ ابْنُ الهَيْثَمِ حَوْلَ الرُّؤْيَةِ؟", options: ["أَنَّ الضَّوْءَ يَنْعَكِسُ مِنَ الأَجْسَامِ إِلَى العَيْنِ", "أَنَّ العَيْنَ تُطْلِقُ أَشِعَّةً", "أَنَّ الضَّوْءَ لَا يَنْتَقِلُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g5_en_2",
-                        title: "اللُّغَةُ العَرَبِيَّةُ الخَالِدَةُ",
-                        text: "اللُّغَةُ العَرَبِيَّةُ هِيَ لُغَةُ القُرْآنِ الكَرِيمِ وَوِعَاءُ الحَضَارَةِ وَالثَّقَافَةِ الإِسْلَامِيَّةِ، تَتَمَيَّزُ بِبَلَاغَتِهَا وَغِنَى مُفْرَدَاتِهَا وَقُدْرَتِهَا عَلَى التَّعْبِيرِ الدَّقِيقِ فِي شَتَّى العُلُومِ وَالآدَابِ.",
-                        questions: [
-                            { q: "بِمَاذَا تَتَمَيَّزُ اللُّغَةُ العَرَبِيَّةُ؟", options: ["بِبَلَاغَتِهَا وَغِنَى مُفْرَدَاتِهَا", "بِقِلَّةِ كَلِمَاتِهَا", "بِصُعُوبَةِ التَّعْبِيرِ"], answer: 0 }
-                        ]
-                    }
-                ]
-            },
-            6: {
-                name: "السادس الابتدائي",
-                shortName: "سادس ابتدائي",
-                defaultWpm: 175,
-                stories: [
-                    {
-                        id: "g6_sa_1",
-                        title: "سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ (لُغَتِي الجَمِيلَةُ)",
-                        text: "هِيَ فَاطِمَةُ بِنْتُ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، أَصْغَرُ بَنَاتِ رَسُولِ اللهِ وَأَحَبُّهُنَّ إِلَيْهِ، كَانَتْ أَشْبَهَ النَّاسِ بِأَبِيهَا مَشْيَةً وَحَدِيثًا وَخُلُقًا، وَقَدْ بَشَّرَهَا النَّبِيُّ بِأَنَّهَا سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ.",
-                        questions: [
-                            { q: "بِمَاذَا بَشَّرَ النَّبِيُّ ﷺ ابْنَتَهُ فَاطِمَةَ رَضِيَ اللهُ عَنْهَا؟", options: ["بِأَنَّهَا سَيِّدَةُ نِسَاءِ أَهْلِ الجَنَّةِ", "بِالسَّفَرِ إِلَى الشَّامِ", "بِإِمَارَةِ المَدِينَةِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g6_sa_2",
-                        title: "أَبُو بَكْرٍ الصِّدِّيقُ رَضِيَ اللهُ عَنْهُ (لُغَتِي)",
-                        text: "هُوَ عَبْدُ اللهِ بْنُ أَبِي قُحَافَةَ، أَوَّلُ الخُلَفَاءِ الرَّاشِدِينَ، وَأَوَّلُ مَنْ آمَنَ مِنَ الرِّجَالِ، لُقِّبَ بِالصِّدِّيقِ لِتَصْدِيقِهِ الرَّسُولَ ﷺ فِي حَادِثَةِ الإِسْرَاءِ وَالمِعْرَاجِ دُونَ تَرَدُّدٍ، وَصَاحَبَهُ فِي الهِجْرَةِ إِلَى المَدِينَةِ.",
-                        questions: [
-                            { q: "لِمَاذَا لُقِّبَ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ بِالصِّدِّيقِ؟", options: ["لِتَصْدِيقِهِ الرَّسُولَ ﷺ فِي الإِسْرَاءِ وَالمِعْرَاجِ", "لِكَثْرَةِ مَالِهِ", "لِطُولِ سَفَرِهِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g6_sa_3",
-                        title: "الِابْتِكَارُ وَرُؤْيَةُ المَمْلَكَةِ ٢٠٣٠ (لُغَتِي)",
-                        text: "تُشَجِّعُ رُؤْيَةُ المَمْلَكَةِ العَرَبِيَّةِ السُّعُودِيَّةِ ٢٠٣٠ أَبْنَاءَ الوَطَنِ عَلَى الإِبْدَاعِ وَالِابْتِكَارِ وَالتَّحَوُّلِ الرَّقْمِيِّ، وَالِاسْتِثْمَارِ فِي العُقُولِ الشَّابَّةِ لِبِنَاءِ اقْتِصَادٍ مَعْرِفِيٍّ مُزْدَهِرٍ يُنَافِسُ عَالَمِيًّا.",
-                        questions: [
-                            { q: "عَلَى مَاذَا تُرَكِّزُ رُؤْيَةُ المَمْلَكَةِ ٢٠٣٠؟", options: ["الإِبْدَاعِ وَالِابْتِكَارِ وَالِاقْتِصَادِ المَعْرِفِيِّ", "إِغْلَاقِ المَدَارِسِ", "تَرْكِ التَّقْنِيَةِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g6_sa_4",
-                        title: "الوَعْيُ الصِّحِّيُّ وَالغِذَائِيُّ (لُغَتِي)",
-                        text: "يَرْتَبِطُ صَفَاءُ الذِّهْنِ وَقُوَّةُ التَّرْكِيزِ ارْتِبَاطًا وَثِيقًا بِالنِّظَامِ الغِذَائِيِّ المُتَوَازِنِ وَالنَّوْمِ الكَافِي وَمُمَارَسَةِ الرِّيَاضَةِ البَدَنِيَّةِ بِانْتِظَامٍ، وَالِابْتِعَادِ عَنِ العَادَاتِ الغِذَائِيَّةِ الضَّارَّةِ.",
-                        questions: [
-                            { q: "مَا أَثَرُ الغِذَاءِ المُتَوَازِنِ وَالنَّوْمِ الكَافِي؟", options: ["صَفَاءُ الذِّهْنِ وَقُوَّةُ التَّرْكِيزِ", "ضَعْفُ الذَّاكِرَةِ", "الخُمُولُ وَالكَسَلُ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g6_en_1",
-                        title: "الذَّكَاءُ الِاصْطِنَاعِيُّ وَالمُسْتَقْبَلُ",
-                        text: "أَصْبَحَ الذَّكَاءُ الِاصْطِنَاعِيُّ رَكِيزَةً أَسَاسِيَّةً فِي عَصْرِنَا الحَدِيثِ؛ فَهُوَ يُسَاعِدُ الأَطِبَّاءَ فِي تَشْخِيصِ الأَمْرَاضِ بِدِقَّةٍ، وَيُطَوِّرُ وَسَائِلَ التَّعْلِيمِ الذَّكِيَّةَ، وَيَفْتَحُ آفَاقًا وَاسِعَةً لِلْمُبْدِعِينَ.",
-                        questions: [
-                            { q: "كَيْفَ يُسَاعِدُ الذَّكَاءُ الِاصْطِنَاعِيُّ فِي مَجَالِ الطِّبِّ؟", options: ["يُسَاعِدُ فِي تَشْخِيصِ الأَمْرَاضِ بِدِقَّةٍ", "يُغْلِقُ المُسْتَشْفَيَاتِ", "يُلْغِي دَوْرَ العُلَمَاءِ"], answer: 0 }
-                        ]
-                    },
-                    {
-                        id: "g6_en_2",
-                        title: "إِدَارَةُ الأَهْدَافِ وَالنَّجَاحِ",
-                        text: "تَبْدَأُ رِحْلَةُ التَّمَيُّزِ بِتَحْدِيدِ أَهْدَافٍ وَاضِحَةٍ وَقَابِلَةٍ لِلْقِيَاسِ، ثُمَّ تَقْسِيمِهَا إِلَى خُطُوَاتٍ عَمَلِيَّةٍ صَغِيرَةٍ تُنَفَّذُ بِالْتِزَامٍ وَانْضِبَاطٍ؛ فَالِاسْتِمْرَارِيَّةُ فِي القِرَاءَةِ وَالتَّعَلُّمِ تَصْنَعُ الفَارِقَ الكَبِيرَ.",
-                        questions: [
-                            { q: "كَيْفَ تَبْدَأُ رِحْلَةُ التَّمَيُّزِ وَالنَّجَاحِ؟", options: ["بِتَحْدِيدِ أَهْدَافٍ وَاضِحَةٍ وَتَقْسِيمِهَا إِلَى خُطُوَاتٍ", "بِانْتِظَارِ الفُرَصِ دُونَ عَمَلٍ", "بِتَرْكِ التَّخْطِيطِ"], answer: 0 }
-                        ]
-                    }
-                ]
-            }
-        };
+        async function triggerNativePwaInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+        }
 
         // =====================================================================
-        // 3. حالة التطبيق والتخزين المحلي والسحابي وتبادل التحديثات
+        // 3. التخزين المحلي وفك تشفير حزم المزامنة وبناء المنهج
         // =====================================================================
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v2';
-        const CUSTOM_FB_KEY = 'alawael_wael_firebase_cfg_v1';
-        const GH_SYNC_KEY = 'alawael_wael_github_sync_v1';
-        const TEACHER_SECRET_PIN = '1952';
-        const DEFAULT_GRADE_PINS = {
-            1: '1111',
-            2: '2222',
-            3: '3333',
-            4: '4444',
-            5: '5555',
-            6: '6666'
-        };
-
-        let curriculumData = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM_DATA));
-        let pendingDeleteIndex = null;
-
-        let state = {
-            grade: 1,
-            loginSelectedGrade: 1,
-            storyIndex: 0,
-            words: [],
-            hlWordEls: [],
-            lastHighlightedIdx: -1,
-            currentIndex: 0,
-            isPlaying: false,
-            wpm: 30,
-            readingMode: 'rsvp',
-            chunkSize: 1,
-            fontSizeLevel: 2,
-            soundEnabled: true,
-            stars: 0,
-            lastUpdated: 0,
-            gradePins: { ...DEFAULT_GRADE_PINS },
-            unlockedGrades: {},
-            pendingGradeUnlock: null,
-            deletedDefaultKeys: [],
-            sharedTeacherStories: [],
-            iconConfig: { mode: 'preset', presetId: 'royal', customDataUrl: null },
-            isStudentAuthenticated: false,
-            isTeacherUnlocked: false,
-            pendingTeacherAction: null,
-            isCloudConnected: false,
-            timerId: null,
-            countdownTimer: null
-        };
-        window.appState = state;
-
-        // ترميز وفك ترميز بيانات المزامنة بصيغة UTF-8 آمنة للروابط
         function encodeSyncPayload(obj) {
-            const json = JSON.stringify(obj);
-            const bytes = new TextEncoder().encode(json);
-            let binary = '';
-            for (let i = 0; i < bytes.length; i++) {
-                binary += String.fromCharCode(bytes[i]);
-            }
-            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            const b64 = utf8ToBase64(JSON.stringify(obj));
+            return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
         function decodeSyncPayload(encoded) {
-            let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
-            while (b64.length % 4) b64 += '=';
-            const binary = atob(b64);
-            const bytes = new Uint8Array(binary.length);
-            for (let i = 0; i < binary.length; i++) {
-                bytes[i] = binary.charCodeAt(i);
+            try {
+                let b64 = String(encoded || '').replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                return JSON.parse(base64ToUtf8(b64));
+            } catch (e) {
+                return null;
             }
-            const json = new TextDecoder().decode(bytes);
-            return JSON.parse(json);
         }
 
         function applyIncomingTeacherPayload(payload) {
-            if (!payload || typeof payload !== 'object') return false;
+            if (!payload || typeof payload !== 'object') return;
+            if (payload.updatedAt) {
+                state.lastUpdated = Math.max(state.lastUpdated || 0, Number(payload.updatedAt) || 0);
+            }
             if (payload.gradePins && typeof payload.gradePins === 'object') {
                 for (let g = 1; g <= 6; g++) {
-                    if (/^\d{4,6}$/.test(String(payload.gradePins[g] || ''))) {
-                        state.gradePins[g] = String(payload.gradePins[g]);
+                    const p = String(payload.gradePins[g] || '');
+                    if (/^\d{4,6}$/.test(p)) {
+                        state.gradePins[g] = p;
                     }
                 }
             }
@@ -1557,10 +1400,6 @@
             if (payload.iconConfig && typeof payload.iconConfig === 'object') {
                 state.iconConfig = payload.iconConfig;
             }
-            if (typeof payload.updatedAt === 'number') {
-                state.lastUpdated = payload.updatedAt;
-            }
-            return true;
         }
 
         function loadLocalState() {
@@ -1568,37 +1407,31 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const saved = JSON.parse(raw);
+                    if (typeof saved.stars === 'number') state.stars = saved.stars;
                     applyIncomingTeacherPayload(saved);
-                    if (typeof saved.stars === 'number') {
-                        state.stars = saved.stars;
-                    }
                 }
             } catch (e) {}
 
-            // 1. التحقق من وجود بيانات معلم مدمجة داخل الملف المرفوع على GitHub
-            try {
-                if (window.EMBEDDED_TEACHER_DATA && typeof window.EMBEDDED_TEACHER_DATA === 'object') {
-                    const embTime = window.EMBEDDED_TEACHER_DATA.updatedAt || 1;
-                    if (embTime > (state.lastUpdated || 0)) {
-                        applyIncomingTeacherPayload(window.EMBEDDED_TEACHER_DATA);
-                        saveLocalState();
-                    }
+            // تحميل البيانات المدمجة في ملف index.html إن وجدت
+            if (window.EMBEDDED_TEACHER_DATA && typeof window.EMBEDDED_TEACHER_DATA === 'object') {
+                const embTime = Number(window.EMBEDDED_TEACHER_DATA.updatedAt || 0);
+                if (embTime > (state.lastUpdated || 0)) {
+                    applyIncomingTeacherPayload(window.EMBEDDED_TEACHER_DATA);
+                    saveLocalState();
                 }
-            } catch (e) {}
+            }
 
-            // 2. التحقق من وجود رابط تحديث مرسل من المعلم (#sync=...)
+            // قراءة رابط التحديث المباشر (#sync=...) إن فتح الطالب رابطاً من المعلم
             try {
                 const hash = window.location.hash || '';
-                if (hash.startsWith('#sync=')) {
-                    const encoded = hash.slice(6);
-                    const incoming = decodeSyncPayload(encoded);
-                    if (applyIncomingTeacherPayload(incoming)) {
+                if (hash.includes('sync=')) {
+                    const syncPart = hash.split('sync=')[1].split('&')[0];
+                    const decoded = decodeSyncPayload(syncPart);
+                    if (decoded) {
+                        applyIncomingTeacherPayload(decoded);
                         saveLocalState();
                         const banner = document.getElementById('student-sync-received-banner');
                         if (banner) banner.classList.remove('hidden');
-                        try {
-                            history.replaceState(null, '', window.location.pathname + window.location.search);
-                        } catch (e) {}
                     }
                 }
             } catch (e) {}
@@ -1606,57 +1439,44 @@
 
         function saveLocalState() {
             try {
-                const payload = {
-                    updatedAt: state.lastUpdated || Date.now(),
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    stars: state.stars,
                     gradePins: state.gradePins,
                     deletedDefaultKeys: state.deletedDefaultKeys,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
-                    stars: state.stars
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                    lastUpdated: state.lastUpdated
+                }));
             } catch (e) {}
         }
 
         function rebuildCurriculumFromSync() {
-            const fresh = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM_DATA));
+            const rebuilt = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
             for (let g = 1; g <= 6; g++) {
-                fresh[g].stories = fresh[g].stories.filter(s => {
-                    const key = `${g}:${s.id}`;
-                    return !state.deletedDefaultKeys.includes(key);
-                });
+                rebuilt[g].stories = rebuilt[g].stories.filter(
+                    st => !state.deletedDefaultKeys.includes(`${g}:${st.id}`)
+                );
             }
-
-            state.sharedTeacherStories.forEach(item => {
-                const g = parseInt(item.grade, 10) || 1;
-                if (fresh[g]) {
-                    fresh[g].stories.push({
-                        id: item.id,
-                        docId: item.docId || item.id,
-                        title: item.title,
-                        text: item.text,
-                        questions: item.questions || [
-                            {
-                                q: `مَا الفِكْرَةُ الرَّئِيسَةُ فِي نَصِّ (${item.title})؟`,
-                                options: ["فِكْرَةٌ مُفِيدَةٌ وَهَادِفَةٌ", "لَا تُوجَدُ فِكْرَةٌ", "مَوْضُوعٌ غَيْرُ مَفْهُومٍ"],
-                                answer: 0
-                            }
-                        ],
-                        isCustom: true
-                    });
+            (state.sharedTeacherStories || []).forEach(st => {
+                const g = parseInt(st.grade, 10);
+                if (rebuilt[g]) {
+                    rebuilt[g].stories.push({ ...st, isCustom: true });
                 }
             });
-
-            curriculumData = fresh;
+            curriculumData = rebuilt;
             if (state.storyIndex >= curriculumData[state.grade].stories.length) {
                 state.storyIndex = 0;
             }
         }
-        window.rebuildCurriculumFromSync = rebuildCurriculumFromSync;
 
         // =====================================================================
-        // 4. منظومة المزامنة اليومية التلقائية لجميع أجهزة الطلاب (جوال / لاب توب)
+        // 4. منظومة المزامنة السحابية الفورية المباشرة لجميع أجهزة الطلاب
         // =====================================================================
+        const LIVE_CLOUD_CHANNEL = 'alawael_wael_omarelshafei11_cloud_v2';
+        const LIVE_CLOUD_URL = `https://ntfy.sh/${LIVE_CLOUD_CHANNEL}`;
+        let liveEventSource = null;
+        let isPullingUpdates = false;
+
         function utf8ToBase64(str) {
             const bytes = new TextEncoder().encode(str);
             let binary = '';
@@ -1715,6 +1535,86 @@
             }, 4500);
         }
 
+        // تطبيق أي تحديث سحابي وارد على جهاز الطالب فوراً وتحديث الشاشة
+        function applyRemoteSyncSnapshot(incomingData, isInitialLoad = false) {
+            if (!incomingData || typeof incomingData !== 'object') return false;
+            const remoteTime = Number(incomingData.updatedAt || 0);
+            if (remoteTime <= (state.lastUpdated || 0)) return false;
+
+            applyIncomingTeacherPayload(incomingData);
+            saveLocalState();
+            rebuildCurriculumFromSync();
+            initializeAppIcons();
+            renderLoginGradesGrid();
+            renderStoriesButtons();
+
+            if (typeof window.refreshGradePinSettingsUI === 'function') {
+                window.refreshGradePinSettingsUI();
+            }
+
+            if (!state.isPlaying) {
+                loadCurrentStory();
+            }
+
+            if (!isInitialLoad) {
+                playSuccessFanfare();
+                showLiveSyncToast('✨ تَمَّ تَحْدِيثُ النُّصُوصِ وَالبَيَانَاتِ مُبَاشَرَةً مِنَ المُعَلِّمِ!');
+            } else {
+                const banner = document.getElementById('student-sync-received-banner');
+                if (banner) banner.classList.remove('hidden');
+            }
+            return true;
+        }
+
+        // إرسال التحديثات فوراً عبر قناة البث السحابي الحي (< 1 ثانية لجميع الطلاب)
+        async function pushInstantCloudBroadcast(showConfirmation = false) {
+            const bundle = buildTeacherSyncBundle();
+            try {
+                const res = await fetch(LIVE_CLOUD_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Title': 'AlawaelSync',
+                        'Cache': 'yes'
+                    },
+                    body: JSON.stringify(bundle)
+                });
+                if (res.ok) {
+                    updateCloudStatusUI(true);
+                    if (showConfirmation) {
+                        showLiveSyncToast('☁️ تَمَّ إِرْسَالُ التَّحْدِيثِ سَحَابِيًّا وَظَهَرَ عِنْدَ جَمِيعِ الطُّلَّابِ مُبَاشَرَةً!');
+                    }
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        // الاستماع الفوري المباشر للتحديثات السحابية (Real-Time SSE) على أجهزة الطلاب
+        function startRealtimeCloudListener() {
+            if (typeof EventSource === 'undefined') return;
+            try {
+                if (liveEventSource) {
+                    liveEventSource.close();
+                }
+                liveEventSource = new EventSource(`${LIVE_CLOUD_URL}/sse?since=all`);
+                liveEventSource.onopen = () => {
+                    updateCloudStatusUI(true);
+                };
+                liveEventSource.onmessage = (event) => {
+                    try {
+                        const wrapper = JSON.parse(event.data);
+                        if (wrapper && wrapper.event === 'message' && wrapper.message) {
+                            const payload = JSON.parse(wrapper.message);
+                            applyRemoteSyncSnapshot(payload, false);
+                        }
+                    } catch (e) {}
+                };
+                liveEventSource.onerror = () => {
+                    // يعيد المتصفح الاتصال تلقائياً عند عودة الشبكة
+                };
+            } catch (e) {}
+        }
+
         // إرسال التحديثات تلقائياً إلى مستودع GitHub (من جهاز المعلم فقط)
         async function pushUpdatesToGitHubRepo(silent = false) {
             const cfg = getSavedGitHubSyncConfig();
@@ -1737,10 +1637,9 @@
 
             try {
                 if (!silent) {
-                    showLiveSyncToast('⏳ جَارِي مُزَامَنَةُ التَّحْدِيثَاتِ مَعَ جَمِيعِ أَجْهِزَةِ الطُّلَّابِ...');
+                    showLiveSyncToast('⏳ جَارِي حِفْظُ التَّحْدِيثَاتِ فِي السَّحَابَةِ الدَّائِمَةِ...');
                 }
 
-                // 1. جلب SHA الحالي للملف إن كان موجوداً
                 let existingSha = null;
                 const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
                     headers: {
@@ -1758,9 +1657,8 @@
                     return { ok: false, reason: 'auth_error' };
                 }
 
-                // 2. رفع الملف المحدث sync_data.json
                 const putBody = {
-                    message: `تحديث يومي من المعلم (${new Date().toISOString()})`,
+                    message: `تحديث سحابي من المعلم (${new Date().toISOString()})`,
                     content: utf8ToBase64(JSON.stringify(fullBundle)),
                     branch
                 };
@@ -1780,11 +1678,11 @@
 
                 if (putRes.ok) {
                     updateCloudStatusUI(true);
-                    showLiveSyncToast('✅ تَمَّتِ المَزَامَنَةُ بِنَجَاحٍ! سَتَظْهَرُ التَّحْدِيثَاتُ الآنَ عَلَى جَوَّالَاتِ وَأَجْهِزَةِ جَمِيعِ الطُّلَّابِ.');
+                    showLiveSyncToast('✅ تَمَّ الحِفْظُ وَالمَزَامَنَةُ السَّحَابِيَّةُ! ظَهَرَتِ التَّحْدِيثَاتُ الآنَ عِنْدَ جَمِيعِ الطُّلَّابِ.');
                     return { ok: true };
                 } else {
                     const errText = await putRes.text();
-                    showLiveSyncToast('❌ تَعَذَّرَتِ المَزَامَنَةُ التِّلْقَائِيَّةُ، تَأَكَّدْ مِنِ اسْمِ المُسْتَوْدَعِ وَمِفْتَاحِ الرَّبْطِ.', true);
+                    showLiveSyncToast('❌ تَعَذَّرَ الحِفْظُ الدَّائِمُ، تَأَكَّدْ مِنِ اسْمِ المُسْتَوْدَعِ وَمِفْتَاحِ الرَّبْطِ.', true);
                     return { ok: false, reason: errText };
                 }
             } catch (e) {
@@ -1793,27 +1691,66 @@
             }
         }
 
+        // تشغيل المزامنة السحابية الفورية والدائمة معاً عند أي تعديل يقوم به المعلم
         function triggerAutoSyncIfConfigured() {
+            pushInstantCloudBroadcast(true);
             const cfg = getSavedGitHubSyncConfig();
             if (cfg && cfg.token) {
-                pushUpdatesToGitHubRepo(false);
+                pushUpdatesToGitHubRepo(true);
             }
         }
 
-        // جلب آخر التحديثات تلقائياً على أجهزة الطلاب (جوال / لاب توب)
-        let isPullingUpdates = false;
+        async function broadcastNowToStudents() {
+            if (!state.isTeacherUnlocked) return;
+            state.lastUpdated = Date.now();
+            saveLocalState();
+            const ok = await pushInstantCloudBroadcast(false);
+            const cfg = getSavedGitHubSyncConfig();
+            if (cfg && cfg.token) {
+                await pushUpdatesToGitHubRepo(true);
+            }
+            if (ok) {
+                playSuccessFanfare();
+                showPublishFeedback('☁️ تَمَّ إِرْسَالُ جَمِيعِ النُّصُوصِ وَالأَرْقَامِ السِّرِّيَّةِ وَظَهَرَتْ الآنَ عَلَى جَمِيعِ أَجْهِزَةِ الطُّلَّابِ مُبَاشَرَةً!');
+            } else {
+                playErrorSound();
+                showPublishFeedback('⚠️ تَعَذَّرَ البَثُّ السَّحَابِيُّ، تَأَكَّدْ مِنِ اتِّصَالِ جِهَازِكَ بِالإِنْتَرْنِتِ.');
+            }
+        }
+
+        // جلب آخر التحديثات من السحابة (القناة الفورية + مستودع GitHub) على أجهزة الطلاب
         async function pullLatestUpdatesFromRemote(isInitialLoad = false) {
             if (isPullingUpdates) return;
-            // إذا كان المعلم يعدّل حالياً على جهازه ولديه مفتاح ربط، فجهازه هو المصدر الأساسي
-            const teacherCfg = getSavedGitHubSyncConfig();
-            if (state.isTeacherUnlocked && teacherCfg && teacherCfg.token) return;
-
             isPullingUpdates = true;
             try {
+                // 1. الجلب السريع من القناة السحابية الفورية
+                try {
+                    const liveRes = await fetch(`${LIVE_CLOUD_URL}/json?poll=1&since=all&t=${Date.now()}`, {
+                        cache: 'no-store'
+                    });
+                    if (liveRes.ok) {
+                        const text = await liveRes.text();
+                        const lines = text.trim().split('\n').filter(Boolean);
+                        for (let i = lines.length - 1; i >= 0; i--) {
+                            try {
+                                const msgObj = JSON.parse(lines[i]);
+                                if (msgObj && msgObj.event === 'message' && msgObj.message) {
+                                    const payload = JSON.parse(msgObj.message);
+                                    if (payload && payload.updatedAt) {
+                                        applyRemoteSyncSnapshot(payload, isInitialLoad);
+                                        updateCloudStatusUI(true);
+                                        break;
+                                    }
+                                }
+                            } catch (e) {}
+                        }
+                    }
+                } catch (e) {}
+
+                // 2. الجلب من الملف السحابي الدائم في مستودع GitHub
                 const repoInfo = detectGitHubRepoInfo();
                 let incomingData = null;
 
-                // 1. الجلب الفوري المباشر من GitHub API (بدون أي تأخير CDN)
                 try {
                     const apiRes = await fetch(
                         `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/contents/sync_data.json?ref=${encodeURIComponent(repoInfo.branch)}&t=${Date.now()}`,
@@ -1827,7 +1764,6 @@
                     }
                 } catch (e) {}
 
-                // 2. مسار احتياطي من نفس النطاق ./sync_data.json
                 if (!incomingData && window.location.protocol.startsWith('http')) {
                     try {
                         const localRes = await fetch(`./sync_data.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -1839,24 +1775,7 @@
 
                 if (incomingData && typeof incomingData === 'object') {
                     updateCloudStatusUI(true);
-                    const remoteTime = Number(incomingData.updatedAt || 0);
-                    if (remoteTime > (state.lastUpdated || 0)) {
-                        applyIncomingTeacherPayload(incomingData);
-                        saveLocalState();
-                        rebuildCurriculumFromSync();
-                        initializeAppIcons();
-                        renderLoginGradesGrid();
-                        renderStoriesButtons();
-                        if (!state.isPlaying) {
-                            loadCurrentStory();
-                        }
-                        if (!isInitialLoad) {
-                            showLiveSyncToast('✨ تَمَّ تَحْدِيثُ النُّصُوصِ وَالبَيَانَاتِ تِلْقَائِيًّا مِنَ المُعَلِّمِ!');
-                        } else {
-                            const banner = document.getElementById('student-sync-received-banner');
-                            if (banner) banner.classList.remove('hidden');
-                        }
-                    }
+                    applyRemoteSyncSnapshot(incomingData, isInitialLoad);
                 }
             } catch (e) {
             } finally {
@@ -2085,21 +2004,21 @@
             const hasGhToken = !!(getSavedGitHubSyncConfig() && getSavedGitHubSyncConfig().token);
             if (connected || hasGhToken) {
                 if (dot) {
-                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0';
-                    dot.title = 'المزامنة اليومية التلقائية نشطة';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0 animate-pulse';
+                    dot.title = 'المزامنة السحابية الفورية نشطة ومتصلة';
                 }
                 if (badge) {
-                    badge.textContent = '☁️ مَزَامَنَةٌ تِلْقَائِيَّةٌ نَشِطَةٌ';
+                    badge.textContent = hasGhToken ? '☁️ سَحَابَةٌ فَوْرِيَّةٌ + دَائِمَةٌ' : '☁️ مَزَامَنَةٌ سَحَابِيَّةٌ فَوْرِيَّةٌ';
                     badge.className = 'text-[11px] bg-emerald-100 border border-emerald-300 text-emerald-900 px-2 py-0.5 rounded-full';
                 }
             } else {
                 if (dot) {
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0';
-                    dot.title = 'حفظ محلي — اضغط على المزامنة التلقائية لربطها بأجهزة الطلاب';
+                    dot.title = 'جاري الاتصال بالسحابة';
                 }
                 if (badge) {
-                    badge.textContent = 'حِفْظٌ مَحَلِّيٌّ';
-                    badge.className = 'text-[11px] bg-white border border-amber-300 text-amber-900 px-2 py-0.5 rounded-full';
+                    badge.textContent = '☁️ بَثٌّ سَحَابِيٌّ جَاهِزٌ';
+                    badge.className = 'text-[11px] bg-sky-100 border border-sky-300 text-sky-900 px-2 py-0.5 rounded-full';
                 }
             }
         }
@@ -2407,6 +2326,11 @@
                 const action = state.pendingTeacherAction;
                 closeTeacherPinModal();
                 updateTeacherUI();
+
+                // إعادة بث أحدث بيانات المعلم للسحابة ليراها أي طالب يدخل الآن
+                if (state.lastUpdated > 0) {
+                    pushInstantCloudBroadcast(false);
+                }
 
                 if (action === 'add_text') {
                     openCustomTextModal();
@@ -3099,7 +3023,76 @@
         // =====================================================================
         // 12. اختبار الفهم الاستيعابي وحساب النجوم
         // =====================================================================
-        // 13. تهيئة التطبيق الفورية عند التحميل وتشغيل المزامنة المستمرة
+        let currentQuizAnswered = false;
+
+        function openQuizModal() {
+            const stories = curriculumData[state.grade].stories;
+            const story = stories[state.storyIndex] || stories[0];
+            currentQuizAnswered = false;
+
+            document.getElementById('quiz-summary').textContent = `أَتْمَمْتَ قِرَاءَةَ «${story.title}» بِسُرْعَةِ ${state.wpm} كَلِمَة/دَقِيقَة!`;
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+
+            const questions = story.questions || [];
+            const qBox = document.getElementById('quiz-question-box');
+            const optionsContainer = document.getElementById('quiz-options');
+
+            if (questions.length > 0) {
+                qBox.classList.remove('hidden');
+                const randomQ = questions[Math.floor(Math.random() * questions.length)];
+                document.getElementById('quiz-question-text').textContent = randomQ.q;
+                optionsContainer.innerHTML = '';
+
+                randomQ.options.forEach((optText, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full text-right font-naskh font-bold text-base p-3 rounded-xl bg-white hover:bg-blue-100 border border-blue-200 text-slate-800 transition active:scale-98';
+                    btn.textContent = optText;
+                    btn.onclick = () => handleQuizAnswer(btn, optIdx === randomQ.answer);
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                qBox.classList.add('hidden');
+                awardStarToStudent();
+            }
+
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+
+        function handleQuizAnswer(btnEl, isCorrect) {
+            if (currentQuizAnswered) return;
+            currentQuizAnswered = true;
+            const feedbackEl = document.getElementById('quiz-feedback');
+
+            if (isCorrect) {
+                playSuccessFanfare();
+                btnEl.className = 'w-full text-right font-naskh font-bold text-base p-3 rounded-xl bg-emerald-500 text-white border border-emerald-600 shadow-xs';
+                feedbackEl.textContent = '🌟 إِجَابَةٌ صَحِيحَةٌ وَمُمْتَازَةٌ! حَصَلْتَ عَلَى نَجْمَةٍ جَدِيدَةٍ!';
+                feedbackEl.className = 'mb-4 p-3 rounded-2xl font-bold text-sm bg-emerald-50 text-emerald-800 border border-emerald-200';
+                awardStarToStudent();
+            } else {
+                playErrorSound();
+                btnEl.className = 'w-full text-right font-naskh font-bold text-base p-3 rounded-xl bg-rose-500 text-white border border-rose-600 shadow-xs';
+                feedbackEl.textContent = '💡 إِجَابَةٌ غَيْرُ صَحِيحَةٍ، حَاوِلْ مَرَّةً أُخْرَى فِي القِرَاءَةِ القَادِمَةِ!';
+                feedbackEl.className = 'mb-4 p-3 rounded-2xl font-bold text-sm bg-rose-50 text-rose-800 border border-rose-200';
+            }
+            feedbackEl.classList.remove('hidden');
+        }
+
+        function awardStarToStudent() {
+            state.stars += 1;
+            document.getElementById('stars-count').textContent = state.stars;
+            saveLocalState();
+        }
+
+        function closeQuizModal() {
+            playClickSound();
+            document.getElementById('quiz-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 13. تهيئة التطبيق الفورية عند التحميل وتشغيل المزامنة السحابية المستمرة
         // =====================================================================
         function bootstrapApp() {
             loadLocalState();
@@ -3111,16 +3104,20 @@
             updateTeacherUI();
             selectGrade(1, false);
 
-            // جلب آخر التحديثات فوراً عند فتح التطبيق على أي جهاز
+            // تشغيل الاستماع السحابي الحي المباشر (Real-Time SSE)
+            startRealtimeCloudListener();
+
+            // جلب آخر التحديثات السحابية فوراً عند فتح التطبيق على أي جهاز
             pullLatestUpdatesFromRemote(true);
 
-            // فحص تلقائي للتحديثات الجديدة كل ٢٥ ثانية وعند العودة للتطبيق
+            // فحص احتياطي للتحديثات الجديدة كل ١٢ ثانية وعند العودة للتطبيق
             setInterval(() => {
                 pullLatestUpdatesFromRemote(false);
-            }, 25000);
+            }, 12000);
 
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible') {
+                    startRealtimeCloudListener();
                     pullLatestUpdatesFromRemote(false);
                 }
             });
