@@ -106,7 +106,7 @@
 <body class="text-slate-800 select-none">
 
     <!-- إشعار المزامنة الفورية العائم -->
-    <div id="live-sync-toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[70] hidden transform transition-all duration-300">
+    <div id="live-sync-toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[70] hidden transform transition-all duration-300">
         <div class="bg-slate-900/95 text-white border border-amber-400/60 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
             <span class="text-xl shrink-0">☁️</span>
             <p id="live-sync-toast-text" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
@@ -130,7 +130,7 @@
                     لِتَنْمِيَةِ مَهَارَاتِ القِرَاءَةِ السَّرِيعَةِ وَالفَهْمِ الِاسْتِيعَابِيِّ
                 </p>
 
-                    <!-- مؤشر حالة المزامنة السحابية + زر التحديث + زر تثبيت التطبيق -->
+                <!-- مؤشر حالة المزامنة السحابية + زر التحديث + زر تثبيت التطبيق -->
                 <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/70 px-3 py-1 rounded-full text-xs text-emerald-300 font-bold">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
@@ -289,7 +289,7 @@
                                 <span id="logged-student-name" class="text-amber-300 font-bold text-sm sm:text-base"></span>
                                 <span id="logged-student-grade" class="text-blue-200 text-xs font-semibold"></span>
                             </div>
-                            <div class="flex items-center gap-2.5 mt-1">
+                            <div class="flex items-center gap-2.5 mt-1 flex-wrap">
                                 <label class="cursor-pointer inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-sky-200 hover:text-amber-300 px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition">
                                     <span>📷</span>
                                     <span id="student-photo-action-label">إِضَافَةُ صُورَتِي</span>
@@ -298,6 +298,11 @@
                                 <button type="button" id="remove-student-self-photo-btn" onclick="removeStudentSelfPhoto()"
                                         class="hidden text-[11px] text-rose-300 hover:text-rose-200 underline font-bold">
                                     حَذْفُ الصُّورَةِ
+                                </button>
+                                <button type="button" onclick="manualPullUpdatesForStudent()"
+                                        class="inline-flex items-center gap-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 px-2.5 py-0.5 rounded-lg text-[11px] font-bold transition active:scale-95">
+                                    <span>🔄</span>
+                                    <span>تَحْدِيثُ هَدَايَايَ وَدُرُوسِي</span>
                                 </button>
                             </div>
                         </div>
@@ -477,7 +482,7 @@
 
                 <!-- أزرار التحكم بالتشغيل -->
                 <div class="bg-slate-50 px-4 sm:px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                    <button type="button" id="play-pause-btn" onclick="togglePlayPause()"
+                    <button type="button" id="play-pause-btn" onclick="togglePlayPause(true)"
                             class="bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95">
                         ▶️ ابْدَأِ القِرَاءَةَ
                     </button>
@@ -810,7 +815,7 @@
                 <h3 class="text-lg font-bold text-blue-950">💾 النُّسْخَةُ الِاحْتِيَاطِيَّةُ وَالِاسْتِعَادَةُ</h3>
                 <button type="button" onclick="closeModal('backup-restore-modal')" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p id="backup-modal-context-note" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 احْفَظْ مَلَفًّا احْتِيَاطِيًّا يَحْتَوِي عَلَى جَمِيعِ أَسْمَاءِ الطُّلَّابِ وَهَدَايَاهُمْ وَالنُّصُوصِ المُضَافَةِ وَشِعَارِ التَّطْبِيقِ عَلَى جِهَازِكَ لِاسْتِعَادَتِهَا فِي أَيِّ وَقْتٍ:
             </p>
             <div class="flex flex-col gap-2.5">
@@ -826,6 +831,21 @@
                     ⬆️ اسْتِعَادَةُ البَيَانَاتِ مِنْ مَلَفٍّ احْتِيَاطِيٍّ
                     <input type="file" accept=".json,application/json" onchange="importBackupJsonFile(event)" class="hidden">
                 </label>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-right space-y-2">
+                    <div class="text-xs font-bold text-blue-950">📋 أَوْ نَقْلُ البَيَانَاتِ نَصِّيًّا بَيْنَ المَوْقِعِ وَالمُعَايَنَةِ:</div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="copyBackupTextCode()"
+                                class="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
+                            📋 نَسْخُ كُودِ البَيَانَاتِ
+                        </button>
+                        <button type="button" onclick="pasteBackupTextCode()"
+                                class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
+                            📥 لَصْقُ كُودِ البَيَانَاتِ
+                        </button>
+                    </div>
+                    <textarea id="backup-text-code-box" rows="2" placeholder="الْصَقْ كُودَ النُّسْخَةِ الِاحْتِيَاطِيَّةِ هُنَا ثُمَّ اضْغَطْ «لَصْقُ كُودِ البَيَانَاتِ»..."
+                              class="w-full p-2 rounded-xl border border-slate-300 text-[11px] font-mono bg-white focus:outline-none focus:border-blue-700"></textarea>
+                </div>
                 <button type="button" onclick="closeModal('backup-restore-modal')"
                         class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2 px-4 rounded-xl text-xs transition">
                     إِغْلَاقٌ
@@ -837,9 +857,11 @@
     <!-- ==================== ٥. المنطق البرمجي وبيانات المنهج والمزامنة السحابية الفورية ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v11';
-        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v11';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v12';
+        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v12';
         const LEGACY_KEYS = [
+            'alawael_wael_permanent_backup_v12',
+            'alawael_wael_speed_reading_v12',
             'alawael_wael_permanent_backup_v11',
             'alawael_wael_speed_reading_v11',
             'alawael_wael_permanent_backup_v10',
@@ -855,25 +877,50 @@
             'alawael_wael_speed_reading_v1'
         ];
 
-        // قنوات المزامنة السحابية الثابتة متعددة المسارات (تعمل تلقائياً على جميع الأجهزة بدون إعدادات)
-        const NTFY_STREAM_TOPIC = 'alawael_wael_omarelshafei11_stream_v11';
-        const NTFY_POINTER_TOPIC = 'alawael_wael_omarelshafei11_ptr_v11';
+        // قنوات المزامنة السحابية الثابتة متعددة المسارات (تدعم الحزم الكبيرة والصور بدون أي حد للحجم)
+        const NTFY_FILE_TOPIC = 'alawael_wael_omarelshafei11_file_v12';
+        const NTFY_STREAM_TOPIC = 'alawael_wael_omarelshafei11_stream_v12';
+        const NTFY_POINTER_TOPIC = 'alawael_wael_omarelshafei11_ptr_v12';
         const LEGACY_NTFY_TOPICS = [
+            'alawael_wael_omarelshafei11_file_v12',
+            'alawael_wael_omarelshafei11_stream_v12',
+            'alawael_wael_omarelshafei11_file_v11',
             'alawael_wael_omarelshafei11_stream_v11',
+            'alawael_wael_omarelshafei11_stream_v10',
+            'alawael_wael_omarelshafei11_full_v10',
+            'alawael_wael_omarelshafei11_live_v10',
+            'alawael_wael_omarelshafei11_v10',
             'alawael_wael_omarelshafei11_full_v9',
-            'alawael_wael_omarelshafei11_v8',
+            'alawael_wael_omarelshafei11_live_v9',
+            'alawael_wael_omarelshafei11_v9',
+            'alawael_wael_omarelshafei11_full_v8',
             'alawael_wael_omarelshafei11_live_v8',
+            'alawael_wael_omarelshafei11_v8',
+            'alawael_wael_omarelshafei11_full_v7',
+            'alawael_wael_omarelshafei11_live_v7',
             'alawael_wael_omarelshafei11_v7',
-            'alawael_wael_omarelshafei11_v6'
+            'alawael_wael_omarelshafei11_full_v6',
+            'alawael_wael_omarelshafei11_live_v6',
+            'alawael_wael_omarelshafei11_v6',
+            'alawael_wael_omarelshafei11_v5',
+            'alawael_wael_omarelshafei11_v4',
+            'alawael_wael_omarelshafei11_v3',
+            'alawael_wael_omarelshafei11'
         ];
-        const TEXTDB_FIXED_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v11';
+        const TEXTDB_FIXED_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v12';
+        const TEXTDB_LEGACY_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v11';
         const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
-        const KV_APP_KEY = 'alawaelwaelomarelshafei11v11';
+        const KV_APP_KEY = 'alawaelwaelomarelshafei11v12';
         const LEGACY_KV_APPS = [
+            'alawaelwaelomarelshafei11v12',
             'alawaelwaelomarelshafei11v11',
+            'alawaelwaelomarelshafei11v10',
             'alawaelwaelomarelshafei11v9',
             'alawaelwaelomarelshafei11v8',
-            'alawaelwaelomarelshafei11v7'
+            'alawaelwaelomarelshafei11v7',
+            'alawaelwaelomarelshafei11v6',
+            'alawaelwaelomarelshafei11v5',
+            'alawaelwaelomarelshafei11'
         ];
         const KV_BLOB_ITEM = 'latestbloburl';
         const KV_REV_ITEM = 'latestrev';
@@ -1327,7 +1374,7 @@
         const state = {
             currentGrade: 1,
             currentStoryIndex: 0,
-            wpm: 60,
+            wpm: 10,
             mode: 'rsvp',
             isPlaying: false,
             isPaused: false,
@@ -1487,7 +1534,7 @@
             } catch (e) {}
         }
 
-        function showLiveSyncToast(msg) {
+        function showLiveSyncToast(msg, durationMs = 5200) {
             const toast = document.getElementById('live-sync-toast');
             const textEl = document.getElementById('live-sync-toast-text');
             if (!toast || !textEl) return;
@@ -1496,7 +1543,28 @@
             clearTimeout(toast._hideTimer);
             toast._hideTimer = setTimeout(() => {
                 toast.classList.add('hidden');
-            }, 4500);
+            }, durationMs);
+        }
+
+        // ==================== ضغط الصور المربعة بخفة لتسريع المزامنة السحابية ====================
+        function compressSquareAvatar(file, callback, size = 128) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         // ==================== التخزين المحلي والمزامنة السحابية الجذرية ====================
@@ -1605,8 +1673,8 @@
                 try {
                     for (let i = 0; i < localStorage.length; i++) {
                         const k = localStorage.key(i);
-                        if (k && (k.includes('alawael') || k.includes('wael') || k.includes('speed_reading'))) {
-                            if (!candidateKeys.includes(k)) candidateKeys.push(k);
+                        if (k && !candidateKeys.includes(k)) {
+                            candidateKeys.push(k);
                         }
                     }
                 } catch (e) {}
@@ -1644,8 +1712,11 @@
 
                     const rawStudents = parsed.studentsList || parsed.students;
                     if (Array.isArray(rawStudents) && rawStudents.length > 0) {
+                        const beforeLen = state.studentsList.filter(isRealStudent).length;
                         state.studentsList = mergeStudentsLists(state.studentsList, rawStudents);
-                        foundAny = true;
+                        if (state.studentsList.filter(isRealStudent).length > 0 || state.studentsList.length > beforeLen) {
+                            foundAny = true;
+                        }
                     }
 
                     if (parsed.studentLocalPhotos && typeof parsed.studentLocalPhotos === 'object') {
@@ -1655,7 +1726,9 @@
                     const rawStories = parsed.sharedTeacherStories || parsed.customStories || parsed.teacherStories;
                     if (Array.isArray(rawStories) && rawStories.length > 0) {
                         state.sharedTeacherStories = mergeStoriesLists(state.sharedTeacherStories, rawStories);
-                        foundAny = true;
+                        if (state.sharedTeacherStories.length > 0) {
+                            foundAny = true;
+                        }
                     }
 
                     const rawIcon = parsed.iconConfig || parsed.appIcon;
@@ -1704,7 +1777,13 @@
         function loadLocalState() {
             const hasPrimary = Boolean(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_SNAPSHOT_KEY));
             scanAndMergeAllLocalStorageKeys(hasPrimary);
+            if (!hasRealTeacherData()) {
+                scanAndMergeAllLocalStorageKeys(false);
+            }
             extractPointerFromUrlHash();
+            if (!hasPrimary && hasRealTeacherData()) {
+                saveLocalState();
+            }
         }
 
         function updateSyncCounterBadge() {
@@ -1755,15 +1834,16 @@
             const incomingRev = Number(data.revision || data.syncCount || 0);
             const incomingTs = Number(data.lastUpdated || 0);
             const incomingStudents = Array.isArray(data.studentsList) ? data.studentsList : (Array.isArray(data.students) ? data.students : []);
-            const incomingStories = Array.isArray(data.sharedTeacherStories) ? data.sharedTeacherStories : (Array.isArray(data.customStories) ? data.customStories : []);
-            const incomingHasRealData = incomingStudents.some(isRealStudent) || incomingStories.length > 0 || (data.iconConfig && data.iconConfig.type === 'custom' && data.iconConfig.customDataUrl);
+            const incomingStories = Array.isArray(data.sharedTeacherStories)
+                ? data.sharedTeacherStories
+                : (Array.isArray(data.customStories) ? data.customStories : (Array.isArray(data.teacherStories) ? data.teacherStories : []));
+            const rawIcon = data.iconConfig || data.appIcon;
+            const incomingHasRealData = incomingStudents.some(isRealStudent) || incomingStories.length > 0 || (rawIcon && rawIcon.type === 'custom' && rawIcon.customDataUrl);
 
-            // منع استبدال البيانات الحقيقية بنسخة تجريبية فارغة
             if (!incomingHasRealData && hasRealTeacherData() && !forceMergeHistorical && incomingRev <= state.revision) {
                 return false;
             }
 
-            // الاعتماد على رقم المراجعة التصاعدي (revision) لضمان عدم تعطل المزامنة بسبب اختلاف ساعة الجوال
             if (!forceMergeHistorical) {
                 if (incomingRev > 0 && incomingRev < state.revision) {
                     return false;
@@ -1791,7 +1871,6 @@
             const filteredIncomingStories = incomingStories.filter(s => s && !deletedStorySet.has(s.id));
             const filteredIncomingStudents = incomingStudents.filter(st => st && !deletedStuSet.has(st.id));
 
-            // الحفاظ على صور الطلبة المحملة مسبقاً إذا كانت الحزمة الواردة حزمة سريعة بدون صور
             const existingPhotosById = new Map();
             (state.studentsList || []).forEach(st => {
                 if (st && st.id && st.photo) existingPhotosById.set(st.id, st.photo);
@@ -1814,11 +1893,11 @@
                 state.sharedTeacherStories = mergeStoriesLists([], filteredIncomingStories);
             }
 
-            if (data.iconConfig && typeof data.iconConfig === 'object') {
-                if (data.iconConfig.type === 'custom' && data.iconConfig.customDataUrl) {
-                    state.iconConfig = data.iconConfig;
-                } else if (!forceMergeHistorical && data.iconConfig.type === 'default' && !data._isLightweightCore) {
-                    state.iconConfig = data.iconConfig;
+            if (rawIcon && typeof rawIcon === 'object') {
+                if (rawIcon.type === 'custom' && rawIcon.customDataUrl) {
+                    state.iconConfig = rawIcon;
+                } else if (!forceMergeHistorical && rawIcon.type === 'default' && !data._isLightweightCore) {
+                    state.iconConfig = rawIcon;
                 }
             }
 
@@ -1839,19 +1918,10 @@
             }
 
             refreshOpenViewsAfterSync(notifyUser);
-            return true;
+            return incomingHasRealData || forceMergeHistorical;
         }
 
         // ==================== التجزئة الذكية بالبايت UTF-8 لضمان قبول الرسائل في كل الشبكات ====================
-        function utf8ToBase64(str) {
-            const bytes = new TextEncoder().encode(str);
-            let bin = '';
-            for (let i = 0; i < bytes.length; i++) {
-                bin += String.fromCharCode(bytes[i]);
-            }
-            return btoa(bin);
-        }
-
         function base64ToUtf8(b64) {
             const bin = atob(b64);
             const bytes = new Uint8Array(bin.length);
@@ -1886,7 +1956,7 @@
             try {
                 const jsonStr = JSON.stringify(obj);
                 const byteLen = new TextEncoder().encode(jsonStr).length;
-                if (byteLen > 3850) return false;
+                if (byteLen > 3600) return false;
                 const res = await fetchWithTimeout(`https://ntfy.sh/${topic}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
@@ -1898,20 +1968,18 @@
             }
         }
 
-        async function broadcastChunkedFullPayloadToNtfy(fullPayload) {
+        function sleepMs(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function sendChunkedObjectToNtfy(topic, payloadObj, batchPrefix, chunkSize = 1800) {
             try {
-                // 1) إرسال الحزمة الأساسية الخفيفة أولاً لتصل الأسماء والأرقام السرية والهدايا والنصوص في أجزاء من الثانية
-                const corePayload = buildLightweightCorePayload(fullPayload);
-                const coreSent = await postSafeUtf8MessageToNtfy(NTFY_STREAM_TOPIC, corePayload);
-
-                // 2) تقسيم الحزمة الكاملة (شاملة الصور والشعار) إلى أجزاء آمنة <= 2100 بايت وإرسالها عبر POST القياسي
-                const fullJson = JSON.stringify(fullPayload);
+                const fullJson = JSON.stringify(payloadObj);
                 const fullBytes = new TextEncoder().encode(fullJson);
-                const chunkSize = 2100;
                 const totalParts = Math.max(1, Math.ceil(fullBytes.length / chunkSize));
-                const batchId = `b_${fullPayload.revision}_${Date.now()}`;
+                const batchId = `${batchPrefix}_${payloadObj.revision || 0}_${Date.now()}`;
 
-                let allChunksOk = true;
+                let sentCount = 0;
                 for (let p = 0; p < totalParts; p++) {
                     const slice = fullBytes.slice(p * chunkSize, (p + 1) * chunkSize);
                     let bin = '';
@@ -1920,17 +1988,55 @@
 
                     const chunkEnvelope = {
                         _type: 'chunk',
-                        rev: fullPayload.revision,
+                        rev: payloadObj.revision || 0,
                         batchId,
                         part: p,
                         total: totalParts,
                         b64: b64Part
                     };
-                    const ok = await postSafeUtf8MessageToNtfy(NTFY_STREAM_TOPIC, chunkEnvelope);
-                    if (!ok) allChunksOk = false;
+                    let ok = await postSafeUtf8MessageToNtfy(topic, chunkEnvelope);
+                    if (!ok) {
+                        await sleepMs(250);
+                        ok = await postSafeUtf8MessageToNtfy(topic, chunkEnvelope);
+                    }
+                    if (ok) sentCount++;
+                    if (totalParts > 1 && p < totalParts - 1) {
+                        await sleepMs(110);
+                    }
                 }
+                return sentCount === totalParts;
+            } catch (e) {
+                return false;
+            }
+        }
 
-                return coreSent || allChunksOk;
+        async function uploadFullPayloadAsNtfyAttachment(fullPayload) {
+            try {
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FILE_TOPIC}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Filename': `sync_rev_${fullPayload.revision || 0}.json`,
+                        'Title': `rev_${fullPayload.revision || 0}`
+                    },
+                    body: JSON.stringify(fullPayload)
+                }, 8000);
+                if (!res.ok) return '';
+                const meta = await res.json();
+                if (meta && meta.attachment && meta.attachment.url) {
+                    return meta.attachment.url;
+                }
+                return 'ok';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        async function broadcastChunkedFullPayloadToNtfy(fullPayload) {
+            try {
+                const attachmentResult = await uploadFullPayloadAsNtfyAttachment(fullPayload);
+                const corePayload = buildLightweightCorePayload(fullPayload);
+                const coreChunkedOk = await sendChunkedObjectToNtfy(NTFY_STREAM_TOPIC, corePayload, 'core', 1800);
+                return Boolean(attachmentResult) || coreChunkedOk;
             } catch (e) {
                 return false;
             }
@@ -1940,7 +2046,6 @@
             let activeBlobUrl = state.blobUrl || '';
             const jsonBody = JSON.stringify(fullPayload);
 
-            // 1) تحديث أو إنشاء مخزن JsonBlob السحابي (CORS مفتوح بالكامل ويدعم حتى عدة ميجابايت)
             if (activeBlobUrl && activeBlobUrl.includes('jsonblob.com/api/jsonBlob/')) {
                 try {
                     const putRes = await fetchWithTimeout(activeBlobUrl, {
@@ -1950,7 +2055,7 @@
                             'Accept': 'application/json'
                         },
                         body: jsonBody
-                    }, 5500);
+                    }, 6000);
                     if (!putRes.ok) activeBlobUrl = '';
                 } catch (e) {
                     activeBlobUrl = '';
@@ -1968,7 +2073,7 @@
                             'Accept': 'application/json'
                         },
                         body: jsonBody
-                    }, 5500);
+                    }, 6000);
                     if (postRes.ok) {
                         const locationHeader = postRes.headers.get('Location') || postRes.headers.get('X-jsonblob');
                         if (locationHeader) {
@@ -1986,14 +2091,14 @@
                 saveLocalState();
             }
 
-            // 2) الحفظ المتوازي في المخزن الثابت textdb.dev + مؤشر KeyValue + مؤشر ntfy
+            const coreWithPointer = buildLightweightCorePayload(fullPayload);
             const tasks = [];
 
             tasks.push(
                 fetchWithTimeout(TEXTDB_FIXED_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: JSON.stringify(fullPayload)
+                    body: JSON.stringify(coreWithPointer)
                 }, 5500).then(r => r.ok).catch(() => false)
             );
 
@@ -2026,6 +2131,20 @@
         function processIncomingEnvelopeObject(obj) {
             if (!obj || typeof obj !== 'object') return null;
 
+            // فك تغليف البيانات إذا كانت مغلفة داخل حقل data أو payload أو state في الإصدارات السابقة
+            if (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) {
+                const unwrapped = processIncomingEnvelopeObject(obj.data);
+                if (unwrapped) return unwrapped;
+            }
+            if (obj.payload && typeof obj.payload === 'object' && !Array.isArray(obj.payload)) {
+                const unwrapped = processIncomingEnvelopeObject(obj.payload);
+                if (unwrapped) return unwrapped;
+            }
+            if (obj.state && typeof obj.state === 'object' && !Array.isArray(obj.state)) {
+                const unwrapped = processIncomingEnvelopeObject(obj.state);
+                if (unwrapped) return unwrapped;
+            }
+
             if (obj._type === 'pointer' && obj.blobUrl && obj.blobUrl.startsWith('https://')) {
                 if (!state.blobUrl || Number(obj.rev || 0) >= state.revision) {
                     state.blobUrl = obj.blobUrl;
@@ -2033,25 +2152,31 @@
                 return null;
             }
 
-            if (obj._type === 'chunk' && obj.batchId && typeof obj.part === 'number' && typeof obj.total === 'number') {
-                if (!incomingChunkBatches.has(obj.batchId)) {
-                    incomingChunkBatches.set(obj.batchId, {
+            // دعم جميع صيغ تجميع الحزم المجزأة من الإصدارات السابقة والحالية
+            const batchId = obj.batchId || obj.chunkId || obj.groupId || obj.syncId;
+            const partIdx = typeof obj.part === 'number' ? obj.part : (typeof obj.index === 'number' ? obj.index : obj.partIndex);
+            const totalParts = typeof obj.total === 'number' ? obj.total : (typeof obj.totalParts === 'number' ? obj.totalParts : obj.totalChunks);
+            const chunkData = obj.b64 || obj.chunk || (typeof obj.data === 'string' ? obj.data : '');
+
+            if (batchId && typeof partIdx === 'number' && typeof totalParts === 'number' && chunkData) {
+                if (!incomingChunkBatches.has(batchId)) {
+                    incomingChunkBatches.set(batchId, {
                         rev: Number(obj.rev || 0),
-                        total: obj.total,
+                        total: totalParts,
                         parts: new Map()
                     });
                 }
-                const batch = incomingChunkBatches.get(obj.batchId);
-                batch.parts.set(obj.part, obj.b64);
+                const batch = incomingChunkBatches.get(batchId);
+                batch.parts.set(partIdx, chunkData);
 
                 if (batch.parts.size === batch.total) {
                     try {
-                        let fullB64 = '';
+                        let fullStr = '';
                         for (let i = 0; i < batch.total; i++) {
-                            fullB64 += batch.parts.get(i) || '';
+                            fullStr += batch.parts.get(i) || '';
                         }
-                        incomingChunkBatches.delete(obj.batchId);
-                        const decodedStr = base64ToUtf8(fullB64);
+                        incomingChunkBatches.delete(batchId);
+                        const decodedStr = fullStr.trim().startsWith('{') ? fullStr : base64ToUtf8(fullStr);
                         const fullObj = JSON.parse(decodedStr);
                         fullObj._hasAssetsUpgrade = true;
                         return fullObj;
@@ -2062,7 +2187,7 @@
                 return null;
             }
 
-            if (obj.studentsList || obj.students || obj.sharedTeacherStories || obj.customStories || obj.iconConfig) {
+            if (obj.studentsList || obj.students || obj.sharedTeacherStories || obj.customStories || obj.teacherStories || obj.iconConfig || obj.appIcon) {
                 return obj;
             }
             return null;
@@ -2093,90 +2218,133 @@
         async function fetchFromFixedAndPointerStores(notifyUser = false, forceMergeHistorical = false) {
             let appliedAny = false;
 
-            // 1) الجلب المباشر من المخزن الثابت textdb.dev (نفس الرابط عند المعلم وكل الطلاب)
-            try {
-                const tRes = await fetchWithTimeout(`${TEXTDB_FIXED_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
-                if (tRes.ok) {
-                    const txt = await tRes.text();
-                    if (txt && txt.trim().startsWith('{')) {
-                        const parsed = JSON.parse(txt);
-                        if (applyIncomingCloudData(parsed, notifyUser && !appliedAny, forceMergeHistorical)) {
-                            appliedAny = true;
+            const textDbUrls = forceMergeHistorical
+                ? [
+                    TEXTDB_FIXED_URL,
+                    TEXTDB_LEGACY_URL,
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v10',
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v9',
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v8',
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v7',
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v6',
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v5',
+                    'https://textdb.dev/api/data/alawael_wael_omarelshafei11'
+                ]
+                : [TEXTDB_FIXED_URL];
+
+            await Promise.all(textDbUrls.map(async (dbUrl) => {
+                try {
+                    const tRes = await fetchWithTimeout(`${dbUrl}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
+                    if (tRes.ok) {
+                        const txt = await tRes.text();
+                        if (txt && txt.trim().startsWith('{')) {
+                            const rawParsed = JSON.parse(txt);
+                            const parsed = processIncomingEnvelopeObject(rawParsed) || rawParsed;
+                            if (applyIncomingCloudData(parsed, notifyUser && !appliedAny, forceMergeHistorical)) {
+                                appliedAny = true;
+                            }
                         }
                     }
-                }
-            } catch (e) {}
+                } catch (e) {}
+            }));
 
-            // 2) اكتشاف روابط JsonBlob من المؤشرات السحابية
             const candidateBlobUrls = new Set();
             if (state.blobUrl && state.blobUrl.startsWith('https://')) {
                 candidateBlobUrls.add(state.blobUrl);
             }
 
-            try {
-                const ptrRes = await fetchWithTimeout(`https://ntfy.sh/${NTFY_POINTER_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 4000);
-                if (ptrRes.ok) {
-                    const ptrTxt = await ptrRes.text();
-                    const lines = ptrTxt.trim().split('\n').filter(Boolean).reverse();
-                    for (const line of lines) {
+            const ptrTopics = forceMergeHistorical
+                ? [
+                    NTFY_POINTER_TOPIC,
+                    'alawael_wael_omarelshafei11_ptr_v11',
+                    'alawael_wael_omarelshafei11_ptr_v10',
+                    'alawael_wael_omarelshafei11_ptr_v9',
+                    'alawael_wael_omarelshafei11_ptr_v8',
+                    'alawael_wael_omarelshafei11_ptr_v7',
+                    'alawael_wael_omarelshafei11_ptr_v6'
+                ]
+                : [NTFY_POINTER_TOPIC];
+
+            await Promise.all(ptrTopics.map(async (pTopic) => {
+                try {
+                    const ptrRes = await fetchWithTimeout(`https://ntfy.sh/${pTopic}/json?poll=1&since=all`, { cache: 'no-store' }, 4000);
+                    if (ptrRes.ok) {
+                        const ptrTxt = await ptrRes.text();
+                        const lines = ptrTxt.trim().split('\n').filter(Boolean).reverse();
+                        for (const line of lines) {
+                            try {
+                                const wrap = JSON.parse(line);
+                                if (wrap.message && wrap.message.trim().startsWith('{')) {
+                                    const p = JSON.parse(wrap.message);
+                                    if (p && p.blobUrl && p.blobUrl.startsWith('https://')) {
+                                        candidateBlobUrls.add(p.blobUrl);
+                                        if (!forceMergeHistorical) break;
+                                    }
+                                }
+                            } catch (e) {}
+                        }
+                    }
+                } catch (e) {}
+            }));
+
+            const appsToCheck = forceMergeHistorical
+                ? Array.from(new Set(LEGACY_KV_APPS))
+                : [KV_APP_KEY];
+            const itemKeysToCheck = forceMergeHistorical
+                ? [KV_BLOB_ITEM, 'latestclouduri', 'backupclouduri', 'bloburl', 'latest', 'state']
+                : [KV_BLOB_ITEM, 'latestclouduri'];
+
+            const kvTasks = [];
+            for (const appKey of appsToCheck) {
+                for (const itemKey of itemKeysToCheck) {
+                    kvTasks.push((async () => {
                         try {
-                            const wrap = JSON.parse(line);
-                            if (wrap.message && wrap.message.trim().startsWith('{')) {
-                                const p = JSON.parse(wrap.message);
-                                if (p && p.blobUrl && p.blobUrl.startsWith('https://')) {
-                                    candidateBlobUrls.add(p.blobUrl);
-                                    if (!forceMergeHistorical) break;
+                            const kvRes = await fetchWithTimeout(`${KV_BASE_URL}/GetValue/${appKey}/${itemKey}?t=${Date.now()}`, { cache: 'no-store' }, 3500);
+                            if (kvRes.ok) {
+                                const rawText = await kvRes.text();
+                                const cleanUri = rawText.replace(/^"+|"+$/g, '').trim();
+                                if (cleanUri && cleanUri.startsWith('https://')) {
+                                    candidateBlobUrls.add(cleanUri);
                                 }
                             }
                         } catch (e) {}
-                    }
-                }
-            } catch (e) {}
-
-            const appsToCheck = forceMergeHistorical ? LEGACY_KV_APPS : [KV_APP_KEY];
-            for (const appKey of appsToCheck) {
-                for (const itemKey of [KV_BLOB_ITEM, 'latestclouduri', 'backupclouduri']) {
-                    try {
-                        const kvRes = await fetchWithTimeout(`${KV_BASE_URL}/GetValue/${appKey}/${itemKey}?t=${Date.now()}`, { cache: 'no-store' }, 3500);
-                        if (kvRes.ok) {
-                            const rawText = await kvRes.text();
-                            const cleanUri = rawText.replace(/^"+|"+$/g, '').trim();
-                            if (cleanUri && cleanUri.startsWith('https://')) {
-                                candidateBlobUrls.add(cleanUri);
-                            }
-                        }
-                    } catch (e) {}
+                    })());
                 }
             }
+            await Promise.all(kvTasks);
 
-            for (const url of candidateBlobUrls) {
+            await Promise.all(Array.from(candidateBlobUrls).map(async (url) => {
                 try {
                     const sep = url.includes('?') ? '&' : '?';
-                    const bRes = await fetchWithTimeout(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' }, 4500);
+                    const bRes = await fetchWithTimeout(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' }, 5000);
                     if (bRes.ok) {
-                        const data = await bRes.json();
+                        const rawData = await bRes.json();
+                        const data = processIncomingEnvelopeObject(rawData) || rawData;
                         if (applyIncomingCloudData(data, notifyUser && !appliedAny, forceMergeHistorical)) {
                             appliedAny = true;
                         }
                     }
                 } catch (e) {}
-            }
+            }));
 
             return appliedAny;
         }
 
         async function pollNtfyFullTopic(notifyUser = false, deepHistory = false) {
             let appliedAny = false;
-            const topics = deepHistory ? LEGACY_NTFY_TOPICS : [NTFY_STREAM_TOPIC];
+            const topics = deepHistory
+                ? Array.from(new Set(LEGACY_NTFY_TOPICS))
+                : [NTFY_FILE_TOPIC, NTFY_STREAM_TOPIC];
             const sinceParam = deepHistory ? 'all' : '72h';
 
-            for (const topic of topics) {
+            await Promise.all(topics.map(async (topic) => {
                 try {
-                    const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=${sinceParam}`, { cache: 'no-store' }, 5000);
+                    const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=${sinceParam}`, { cache: 'no-store' }, 5500);
                     if (res.ok) {
                         const txt = await res.text();
                         const lines = txt.trim().split('\n').filter(Boolean);
-                        for (const line of lines) {
+                        const orderedLines = topic.includes('_file_') ? lines.slice(-3).reverse() : lines;
+                        for (const line of orderedLines) {
                             try {
                                 const wrap = JSON.parse(line);
                                 if (deepHistory && wrap.id) {
@@ -2190,12 +2358,12 @@
                         }
                     }
                 } catch (e) {}
-            }
+            }));
             return appliedAny;
         }
 
         async function pullAllCloudUpdates(notifyUser = false, deepHistory = false) {
-            if (isPullingUpdates) return false;
+            if (isPullingUpdates && !deepHistory) return false;
             isPullingUpdates = true;
             try {
                 const [gotStreamUpdate, gotStoreUpdate] = await Promise.all([
@@ -2208,6 +2376,21 @@
             }
         }
 
+        function isRunningInsideIsolatedPreview() {
+            try {
+                const host = window.location.hostname || '';
+                const proto = window.location.protocol || '';
+                return proto === 'about:' ||
+                    proto === 'blob:' ||
+                    host.includes('googleusercontent') ||
+                    host.includes('gstatic') ||
+                    host.includes('webcontainer') ||
+                    (window.self !== window.top && !host.includes('github.io'));
+            } catch (e) {
+                return true;
+            }
+        }
+
         async function recoverAllPreviousData(showFeedback = true) {
             if (showFeedback) {
                 playClickSound();
@@ -2215,8 +2398,9 @@
             }
             const localFound = scanAndMergeAllLocalStorageKeys(false);
             const cloudFound = await pullAllCloudUpdates(false, true);
+            const hasDataNow = localFound || cloudFound || hasRealTeacherData();
 
-            if (localFound || cloudFound) {
+            if (hasDataNow) {
                 refreshOpenViewsAfterSync(false);
                 if (showFeedback) {
                     playSuccessFanfare();
@@ -2228,7 +2412,72 @@
                     await syncTeacherChangesEverywhere(false);
                 }
             } else if (showFeedback) {
-                showLiveSyncToast('ℹ️ تَمَّ فَحْصُ السَّحَابَةِ وَالذَّاكِرَةِ؛ إِذَا كَانَ لَدَيْكَ مَلَفٌّ احْتِيَاطِيٌّ يُمْكِنُكَ اسْتِعَادَتُهُ مِنْ «💾 نُسْخَةٌ احْتِيَاطِيَّةٌ».');
+                if (isRunningInsideIsolatedPreview()) {
+                    showLiveSyncToast('ℹ️ المَعَايَنَةُ هُنَا مَعْزُولَةٌ عَنْ ذَاكِرَةِ رَابِطِكَ فِي GitHub؛ ارْفَعِ التَّحْدِيثَ عَلَى رَابِطِكَ وَافْتَحْهُ بِرَقْمِ المُعَلِّمِ (١٩٥٢) لِتُزَامَنَ جَمِيعُ بَيَانَاتِكَ تِلْقَائِيًّا، أَوِ الصَقْ كُودَ النُّسْخَةِ هُنَا.', 8000);
+                    const noteEl = document.getElementById('backup-modal-context-note');
+                    if (noteEl) {
+                        noteEl.innerHTML = '⚠️ <strong>مُلَاحَظَةٌ هَامَّةٌ حَوْلَ المَعَايَنَةِ:</strong> بَيَانَاتُكَ السَّابِقَةُ (٦٥ تَحْدِيثًا) مَحْفُوظَةٌ دَاخِلَ ذَاكِرَةِ جَوَّالِكَ عَلَى رَابِطِ <code>omarelshafei11.github.io</code>. بِمُجَرَّدِ رَفْعِ هَذَا المَلَفِّ عَلَى GitHub وَفَتْحِهِ بِحِسَابِ المُعَلِّمِ (<strong>١٩٥٢</strong>) سَتَظْهَرُ جَمِيعُ أَسْمَائِكَ وَنُصُوصِكَ وَتُرْفَعُ لِلسَّحَابَةِ تِلْقَائِيًّا!';
+                    }
+                    openBackupRestoreModal();
+                } else {
+                    showLiveSyncToast('ℹ️ لَمْ يُعْثَرْ عَلَى نُسْخَةٍ سَحَابِيَّةٍ سَابِقَةٍ؛ يُمْكِنُكَ اسْتِعَادَةُ مَلَفٍّ احْتِيَاطِيٍّ مِنْ «💾 نُسْخَةٌ احْتِيَاطِيَّةٌ».');
+                }
+            }
+        }
+
+        function buildBackupPayloadObject() {
+            return {
+                app: 'alawael_wael_speed_reading',
+                exportedAt: new Date().toISOString(),
+                revision: state.revision,
+                studentsList: state.studentsList,
+                sharedTeacherStories: state.sharedTeacherStories,
+                deletedDefaultKeys: state.deletedDefaultKeys,
+                deletedStoryIds: state.deletedStoryIds,
+                deletedStudentIds: state.deletedStudentIds,
+                iconConfig: state.iconConfig
+            };
+        }
+
+        function copyBackupTextCode() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            const jsonStr = JSON.stringify(buildBackupPayloadObject());
+            const box = document.getElementById('backup-text-code-box');
+            if (box) {
+                box.value = jsonStr;
+                box.select();
+            }
+            const ta = document.createElement('textarea');
+            ta.value = jsonStr;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showLiveSyncToast('📋 تَمَّ نَسْخُ كُودِ النُّسْخَةِ الِاحْتِيَاطِيَّةِ! يُمْكِنُكَ لَصْقُهُ فِي أَيِّ جِهَازٍ أَوْ مُعَايَنَةٍ.');
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        async function pasteBackupTextCode() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            const box = document.getElementById('backup-text-code-box');
+            const raw = (box && box.value || '').trim();
+            if (!raw || !raw.startsWith('{')) {
+                showLiveSyncToast('⚠️ الصَقْ كُودَ النُّسْخَةِ الِاحْتِيَاطِيَّةِ فِي المُرَبَّعِ أَوَّلًا!');
+                return;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                if (applyIncomingCloudData(parsed, false, true)) {
+                    playSuccessFanfare();
+                    closeModal('backup-restore-modal');
+                    showLiveSyncToast('✅ تَمَّتِ اسْتِعَادَةُ جَمِيعِ الطُّلَّابِ وَالنُّصُوصِ وَالشِّعَارِ بِنَجَاحٍ!');
+                    await syncTeacherChangesEverywhere(true);
+                }
+            } catch (e) {
+                showLiveSyncToast('❌ كُودُ النُّسْخَةِ الِاحْتِيَاطِيَّةِ غَيْرُ صَالِحٍ!');
             }
         }
 
@@ -2241,17 +2490,7 @@
         function exportBackupJsonFile() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
-            const backupObj = {
-                app: 'alawael_wael_speed_reading',
-                exportedAt: new Date().toISOString(),
-                revision: state.revision,
-                studentsList: state.studentsList,
-                sharedTeacherStories: state.sharedTeacherStories,
-                deletedDefaultKeys: state.deletedDefaultKeys,
-                deletedStoryIds: state.deletedStoryIds,
-                deletedStudentIds: state.deletedStudentIds,
-                iconConfig: state.iconConfig
-            };
+            const backupObj = buildBackupPayloadObject();
             const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2302,7 +2541,7 @@
         function startRealtimeCloudListener() {
             try {
                 if (sseFullConnection) sseFullConnection.close();
-                sseFullConnection = new EventSource(`https://ntfy.sh/${NTFY_STREAM_TOPIC}/sse`);
+                sseFullConnection = new EventSource(`https://ntfy.sh/${NTFY_FILE_TOPIC},${NTFY_STREAM_TOPIC}/sse`);
                 sseFullConnection.onmessage = async (event) => {
                     try {
                         const wrap = JSON.parse(event.data);
@@ -2328,18 +2567,16 @@
         }
 
         async function syncTeacherChangesEverywhere(showToast = true) {
-            state.revision = (state.revision || 0) + 1;
-            state.syncCount = state.revision;
-            state.lastUpdated = Date.now();
+            const nextRev = (state.revision || 0) + 1;
+            const nowTs = Date.now();
             saveLocalState();
-            updateSyncCounterBadge();
 
             const headerSyncText = document.getElementById('header-sync-text');
-            if (headerSyncText) headerSyncText.textContent = `جَارِي الإِرْسَالُ (#${state.revision})...`;
+            if (headerSyncText) headerSyncText.textContent = `جَارِي الرَّفْعُ (#${nextRev})...`;
 
             const fullPayload = {
-                revision: state.revision,
-                syncCount: state.revision,
+                revision: nextRev,
+                syncCount: nextRev,
                 studentsList: state.studentsList,
                 sharedTeacherStories: state.sharedTeacherStories,
                 deletedDefaultKeys: state.deletedDefaultKeys,
@@ -2347,7 +2584,7 @@
                 deletedStudentIds: state.deletedStudentIds,
                 iconConfig: state.iconConfig,
                 blobUrl: state.blobUrl || '',
-                lastUpdated: state.lastUpdated
+                lastUpdated: nowTs
             };
 
             const [savedToStores, sentToStream] = await Promise.all([
@@ -2357,19 +2594,28 @@
 
             const success = savedToStores || sentToStream;
 
+            if (success) {
+                state.revision = nextRev;
+                state.syncCount = nextRev;
+                state.lastUpdated = nowTs;
+                saveLocalState();
+                updateSyncCounterBadge();
+            }
+
             if (headerSyncText) {
                 headerSyncText.textContent = success
                     ? `مُتَزَامِنٌ (#${state.revision}) ✓`
-                    : 'مَحْفُوظٌ مَحَلِّيًّا';
+                    : `مَحْفُوظٌ مَحَلِّيًّا (#${state.revision})`;
             }
 
             if (showToast) {
                 if (success) {
-                    showLiveSyncToast(`☁️ تَمَّ إِرْسَالُ التَّحْدِيثِ (#${state.revision}) لِلسَّحَابَةِ وَيَظْهَرُ عِنْدَ جَمِيعِ الطُّلَّابِ مُبَاشَرَةً ✓`);
+                    showLiveSyncToast(`☁️ تَمَّ رَفْعُ التَّحْدِيثِ (#${state.revision}) لِلسَّحَابَةِ بِنَجَاحٍ وَيَصِلُ لِجَمِيعِ الطُّلَّابِ فَوْرًا ✓`);
                 } else {
-                    showLiveSyncToast('⚠️ تَعَذَّرَ الوُصُولُ لِلْإِنْتَرْنِتْ حَالِيًّا، تَأَكَّدْ مِنَ الشَّبَكَةِ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
+                    showLiveSyncToast('⚠️ تَعَذَّرَ الرَّفْعُ لِلسَّحَابَةِ حَالِيًّا! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
                 }
             }
+            return success;
         }
 
         async function manualForceCloudSync() {
@@ -2440,6 +2686,38 @@
         }
 
         // ==================== بوابة الدخول والتحقق من رقم الطالب أو المعلم ====================
+        function openTeacherPinModal() {
+            playClickSound();
+            const input = document.getElementById('teacher-pin-input');
+            const err = document.getElementById('teacher-pin-error');
+            if (input) input.value = '';
+            if (err) err.classList.add('hidden');
+            document.getElementById('teacher-pin-modal').classList.remove('hidden');
+            setTimeout(() => input && input.focus(), 100);
+        }
+
+        function verifyTeacherPin() {
+            const input = document.getElementById('teacher-pin-input');
+            const err = document.getElementById('teacher-pin-error');
+            const val = (input.value || '').trim();
+            if (val === TEACHER_MASTER_PIN) {
+                closeModal('teacher-pin-modal');
+                enterAppAsTeacher();
+            } else {
+                playClickSound();
+                err.classList.remove('hidden');
+            }
+        }
+
+        function handleTeacherHeaderBtnClick() {
+            playClickSound();
+            if (state.isTeacherUnlocked) {
+                showLiveSyncToast('🔓 أَنْتَ فِي وَضْعِ المُعَلِّمِ الآنَ؛ جَمِيعُ أَدَوَاتِ التَّحَكُّمِ مَفْتُوحَةٌ أَعْلَى الشَّاشَةِ.');
+            } else {
+                openTeacherPinModal();
+            }
+        }
+
         async function verifyStudentPinAndEnter() {
             playClickSound();
             const pinInput = document.getElementById('student-pin-input');
@@ -2459,13 +2737,11 @@
                 return;
             }
 
-            let matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
-            if (!matchedStudent) {
-                errEl.textContent = '⏳ جَارِي التَّحَقُّقُ مِنَ السَّحَابَةِ...';
-                errEl.classList.remove('hidden');
-                await pullAllCloudUpdates(false);
-                matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
-            }
+            errEl.textContent = '⏳ جَارِي جَلْبُ أَحْدَثِ التَّحْدِيثَاتِ مِنَ المُعَلِّمِ...';
+            errEl.classList.remove('hidden');
+            await pullAllCloudUpdates(false);
+
+            const matchedStudent = (state.studentsList || []).find(s => String(s.pin).trim() === entered);
 
             if (!matchedStudent) {
                 errEl.textContent = '❌ الرَّقْمُ السِّرِّيُّ غَيْرُ صَحِيحٍ! تَأَكَّدْ مِنَ الرَّقْمِ الَّذِي أَعْطَاكَ إِيَّاهُ أُسْتَاذُ وَائِلٍ.';
@@ -2486,21 +2762,16 @@
             enterMainAppView();
         }
 
-        function openTeacherPinModal() {
+        async function manualPullUpdatesForStudent() {
             playClickSound();
-            document.getElementById('teacher-pin-input').value = '';
-            document.getElementById('teacher-pin-error').classList.add('hidden');
-            document.getElementById('teacher-pin-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('teacher-pin-input').focus(), 80);
-        }
-
-        function verifyTeacherPin() {
-            const val = (document.getElementById('teacher-pin-input').value || '').trim();
-            if (val === TEACHER_MASTER_PIN) {
-                closeModal('teacher-pin-modal');
-                enterAppAsTeacher();
+            showLiveSyncToast('🔄 جَارِي جَلْبُ أَحْدَثِ الهَدَايَا وَالدُّرُوسِ مِنَ المُعَلِّمِ...');
+            const gotNew = await pullAllCloudUpdates(false);
+            const rev = state.revision || 0;
+            if (gotNew) {
+                playSuccessFanfare();
+                showLiveSyncToast(`✅ تَمَّ التَّحْدِيثُ إِلَى النُّسْخَةِ (#${rev}) بِنَجَاحٍ!`);
             } else {
-                document.getElementById('teacher-pin-error').classList.remove('hidden');
+                showLiveSyncToast(`✓ بَيَانَاتُكَ مُحَدَّثَةٌ بِالكَامِلِ (التَّحْدِيثُ #${rev}).`);
             }
         }
 
@@ -2510,283 +2781,180 @@
             state.isStudentAuthenticated = false;
             state.currentStudentId = null;
             enterMainAppView();
-            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ!');
+            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ! جَارِي فَحْصُ وَمُزَامَنَةُ أَحْدَثِ بَيَانَاتِكَ...');
             await pullAllCloudUpdates(false, false);
+            if (hasRealTeacherData()) {
+                await syncTeacherChangesEverywhere(true);
+            }
         }
 
         function enterMainAppView() {
+            stopReadingTimer();
             document.getElementById('entry-gate').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
-            updateRoleUI();
+
+            const teacherToolbar = document.getElementById('teacher-toolbar');
+            const teacherBtn = document.getElementById('teacher-mode-btn');
+            if (state.isTeacherUnlocked) {
+                teacherToolbar.classList.remove('hidden');
+                teacherBtn.textContent = '🔓 المُعَلِّمُ مَفْتُوحٌ';
+                teacherBtn.className = 'bg-amber-500 text-slate-950 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-xs';
+            } else {
+                teacherToolbar.classList.add('hidden');
+                teacherBtn.textContent = '🔐 المُعَلِّمُ';
+                teacherBtn.className = 'bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-300 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95';
+            }
+
+            updateLoggedStudentBanner();
             renderGradeTabs();
             renderStoryPills();
             setSpeed(state.wpm, false);
-            setReadingMode(state.mode, false);
+            setReadingMode(state.mode || 'rsvp', false);
             loadCurrentStory();
+            updateSyncCounterBadge();
         }
 
         function logoutToEntryGate() {
-            exitFullscreenReading(false);
-            stopReading();
             playClickSound();
+            stopReadingTimer();
+            exitFullscreenReading(false);
             state.isTeacherUnlocked = false;
             state.isStudentAuthenticated = false;
             state.currentStudentId = null;
             document.getElementById('main-app').classList.add('hidden');
             document.getElementById('entry-gate').classList.remove('hidden');
+            updateSyncCounterBadge();
         }
 
-        function handleTeacherHeaderBtnClick() {
-            playClickSound();
-            if (!state.isTeacherUnlocked) {
-                openTeacherPinModal();
-                return;
-            }
-            const teacherBar = document.getElementById('teacher-toolbar');
-            if (teacherBar) {
-                teacherBar.classList.toggle('hidden');
-            }
-        }
-
-        function updateRoleUI() {
-            const teacherBar = document.getElementById('teacher-toolbar');
-            const teacherBtn = document.getElementById('teacher-mode-btn');
-
-            if (state.isTeacherUnlocked) {
-                teacherBar.classList.remove('hidden');
-                teacherBtn.textContent = '🔓 المُعَلِّمُ مَفْتُوحٌ';
-                teacherBtn.className = 'bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition';
-            } else {
-                teacherBar.classList.add('hidden');
-                teacherBtn.textContent = '🔐 المُعَلِّمُ';
-                teacherBtn.className = 'bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-300 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition';
-            }
-
-            updateLoggedStudentBanner();
-        }
-
-        // ==================== صورة الطالب الشخصية (تظهر عنده فقط) وملفه ====================
-        function getStudentActivePhoto(student) {
-            if (!student) return '';
-            if (state.studentLocalPhotos && state.studentLocalPhotos[student.id]) {
-                return state.studentLocalPhotos[student.id];
-            }
-            if (student.photo) {
-                return student.photo;
-            }
-            return '';
-        }
-
-        function compressSquareAvatar(file, callback, size = 64) {
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = size;
-                    canvas.height = size;
-                    const ctx = canvas.getContext('2d');
-                    const minSide = Math.min(img.width, img.height);
-                    const sx = Math.floor((img.width - minSide) / 2);
-                    const sy = Math.floor((img.height - minSide) / 2);
-                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-                    callback(canvas.toDataURL('image/jpeg', 0.5));
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleStudentSelfPhotoUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file || !state.currentStudentId) return;
-            compressSquareAvatar(file, (compressedUrl) => {
-                if (!state.studentLocalPhotos) state.studentLocalPhotos = {};
-                state.studentLocalPhotos[state.currentStudentId] = compressedUrl;
-                saveLocalState();
-                updateLoggedStudentBanner();
-                playSuccessFanfare();
-                showLiveSyncToast('📸 تَمَّ حِفْظُ صُورَتِكَ الشَّخْصِيَّةِ وَتَظْهَرُ عِنْدَكَ فَقَطْ!');
-                event.target.value = '';
-            });
-        }
-
-        function removeStudentSelfPhoto() {
-            if (!state.currentStudentId) return;
-            playClickSound();
-            if (state.studentLocalPhotos && state.studentLocalPhotos[state.currentStudentId]) {
-                delete state.studentLocalPhotos[state.currentStudentId];
-            }
-            saveLocalState();
-            updateLoggedStudentBanner();
-            showLiveSyncToast('🗑️ تَمَّ حَذْفُ صُورَتِكَ الشَّخْصِيَّةِ.');
-        }
-
+        // ==================== شريط الطالب الشخصي وصورته وهداياه ====================
         function updateLoggedStudentBanner() {
             const banner = document.getElementById('student-profile-banner');
-            if (!banner) return;
-
-            if (!state.isStudentAuthenticated || !state.currentStudentId || state.isTeacherUnlocked) {
+            if (!state.isStudentAuthenticated || !state.currentStudentId) {
                 banner.classList.add('hidden');
                 return;
             }
-
-            const student = (state.studentsList || []).find(s => s.id === state.currentStudentId);
-            if (!student) {
+            const stu = (state.studentsList || []).find(s => s.id === state.currentStudentId);
+            if (!stu) {
                 banner.classList.add('hidden');
                 return;
             }
 
             banner.classList.remove('hidden');
-            document.getElementById('logged-student-name').textContent = student.name;
-            const gName = curriculumData[student.grade]?.name || '';
-            document.getElementById('logged-student-grade').textContent = `(${gName})`;
+            document.getElementById('logged-student-name').textContent = stu.name;
+            const gradeObj = curriculumData[stu.grade] || curriculumData[1];
+            document.getElementById('logged-student-grade').textContent = `(${gradeObj.name})`;
 
-            const photoUrl = getStudentActivePhoto(student);
-            const photoEl = document.getElementById('logged-student-photo');
-            const defaultAvatarEl = document.getElementById('logged-student-default-avatar');
-            const actionLabelEl = document.getElementById('student-photo-action-label');
-            const removeBtnEl = document.getElementById('remove-student-self-photo-btn');
+            // صورة الطالب الشخصية (تظهر لهذا الطالب وحده)
+            const photoUrl = stu.photo || state.studentLocalPhotos[stu.id] || '';
+            const photoImg = document.getElementById('logged-student-photo');
+            const defaultAvatar = document.getElementById('logged-student-default-avatar');
+            const actionLabel = document.getElementById('student-photo-action-label');
+            const removeBtn = document.getElementById('remove-student-self-photo-btn');
 
             if (photoUrl) {
-                photoEl.src = photoUrl;
-                photoEl.classList.remove('hidden');
-                defaultAvatarEl.classList.add('hidden');
-                if (actionLabelEl) actionLabelEl.textContent = 'تَغْيِيرُ صُورَتِي';
-                if (removeBtnEl && state.studentLocalPhotos && state.studentLocalPhotos[student.id]) {
-                    removeBtnEl.classList.remove('hidden');
-                } else if (removeBtnEl) {
-                    removeBtnEl.classList.add('hidden');
-                }
+                photoImg.src = photoUrl;
+                photoImg.classList.remove('hidden');
+                defaultAvatar.classList.add('hidden');
+                actionLabel.textContent = 'تَغْيِيرُ صُورَتِي';
+                removeBtn.classList.remove('hidden');
             } else {
-                photoEl.src = '';
-                photoEl.classList.add('hidden');
-                defaultAvatarEl.classList.remove('hidden');
-                if (actionLabelEl) actionLabelEl.textContent = 'إِضَافَةُ صُورَتِي';
-                if (removeBtnEl) removeBtnEl.classList.add('hidden');
+                photoImg.src = '';
+                photoImg.classList.add('hidden');
+                defaultAvatar.classList.remove('hidden');
+                actionLabel.textContent = 'إِضَافَةُ صُورَتِي';
+                removeBtn.classList.add('hidden');
             }
 
+            // عرض الهدايا الممنوحة من المعلم
             const giftsContainer = document.getElementById('logged-student-gifts');
-            const gifts = Array.isArray(student.gifts) ? student.gifts : [];
-            if (gifts.length === 0) {
-                giftsContainer.innerHTML = `<span class="text-xs text-blue-200">اجْتَهِدْ فِي القِرَاءَةِ لِتَحْصُلَ عَلَى كَأْسٍ وَتَاجٍ مِنَ المُعَلِّمِ! ✨</span>`;
+            const stuGifts = Array.isArray(stu.gifts) ? stu.gifts : [];
+            if (stuGifts.length === 0) {
+                giftsContainer.innerHTML = `<span class="text-[11px] text-blue-200/80 bg-white/5 px-2.5 py-1 rounded-xl">🌟 اجْتَهِدْ لِتَنَالَ الكُؤُوسَ وَالتِّيجَانَ مِنْ أُسْتَاذِ وَائِلٍ!</span>`;
             } else {
-                giftsContainer.innerHTML = gifts.map(gId => {
-                    const item = GIFT_CATALOG.find(g => g.id === gId);
-                    if (!item) return '';
-                    return `<span class="inline-flex items-center gap-1 bg-amber-400/20 border border-amber-300/60 text-amber-200 px-2.5 py-1 rounded-full text-xs font-bold shadow-2xs">
-                        <span>${item.icon}</span>
-                        <span>${item.label}</span>
-                    </span>`;
+                giftsContainer.innerHTML = stuGifts.map(gId => {
+                    const gift = GIFT_CATALOG.find(g => g.id === gId);
+                    if (!gift) return '';
+                    return `<span class="inline-flex items-center gap-1 bg-amber-400/20 border border-amber-300/70 text-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold shadow-2xs">${gift.icon} ${gift.label}</span>`;
                 }).join('');
             }
         }
 
-        // ==================== إدارة الطلبة والهدايا (للمعلم فقط) ====================
-        function generateUniqueStudentPin() {
-            const used = new Set((state.studentsList || []).map(s => String(s.pin)));
-            used.add(TEACHER_MASTER_PIN);
-            for (let i = 0; i < 200; i++) {
-                const candidate = String(Math.floor(100 + Math.random() * 899));
-                if (!used.has(candidate)) return candidate;
-            }
-            return String(Math.floor(1000 + Math.random() * 8999));
+        function handleStudentSelfPhotoUpload(event) {
+            if (!state.isStudentAuthenticated || !state.currentStudentId) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            compressSquareAvatar(file, async (dataUrl) => {
+                state.studentLocalPhotos[state.currentStudentId] = dataUrl;
+                const stu = state.studentsList.find(s => s.id === state.currentStudentId);
+                if (stu) stu.photo = dataUrl;
+                saveLocalState();
+                updateLoggedStudentBanner();
+                playSuccessFanfare();
+                showLiveSyncToast('📷 تَمَّ حِفْظُ صُورَتِكَ الشَّخْصِيَّةِ! تَظْهَرُ فِي حِسَابِكَ فَقَطْ.');
+                await syncTeacherChangesEverywhere(false);
+            }, 128);
+            event.target.value = '';
         }
 
-        function generateNewStudentPinField() {
+        async function removeStudentSelfPhoto() {
+            if (!state.isStudentAuthenticated || !state.currentStudentId) return;
             playClickSound();
-            document.getElementById('new-student-pin-input').value = generateUniqueStudentPin();
+            delete state.studentLocalPhotos[state.currentStudentId];
+            const stu = state.studentsList.find(s => s.id === state.currentStudentId);
+            if (stu) stu.photo = '';
+            saveLocalState();
+            updateLoggedStudentBanner();
+            await syncTeacherChangesEverywhere(false);
         }
 
+        // ==================== إدارة الطلبة والهدايا (للمعلم فقط) ====================
         function openStudentsManagerModal() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
-            document.getElementById('new-student-name-input').value = '';
-            document.getElementById('new-student-pin-input').value = generateUniqueStudentPin();
-            clearNewStudentPhotoDraft();
-            document.getElementById('add-student-error-msg').classList.add('hidden');
-            document.getElementById('students-manager-feedback').classList.add('hidden');
+            generateNewStudentPinField();
             renderStudentsFilterTabs();
             renderTeacherStudentsList();
             document.getElementById('students-manager-modal').classList.remove('hidden');
         }
 
+        function generateNewStudentPinField() {
+            const usedPins = new Set((state.studentsList || []).map(s => String(s.pin)));
+            usedPins.add(TEACHER_MASTER_PIN);
+            let candidate = '';
+            for (let i = 0; i < 100; i++) {
+                candidate = String(Math.floor(1000 + Math.random() * 9000));
+                if (!usedPins.has(candidate)) break;
+            }
+            const input = document.getElementById('new-student-pin-input');
+            if (input) input.value = candidate;
+        }
+
         function handleNewStudentPhotoSelect(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            compressSquareAvatar(file, (compressedUrl) => {
-                draftNewStudentPhoto = compressedUrl;
-                const previewImg = document.getElementById('new-student-photo-preview');
-                const previewBox = document.getElementById('new-student-photo-preview-box');
-                if (previewImg) previewImg.src = compressedUrl;
-                if (previewBox) {
-                    previewBox.classList.remove('hidden');
-                    previewBox.classList.add('flex');
-                }
-                playClickSound();
-            });
+            compressSquareAvatar(file, (dataUrl) => {
+                draftNewStudentPhoto = dataUrl;
+                document.getElementById('new-student-photo-preview').src = dataUrl;
+                const box = document.getElementById('new-student-photo-preview-box');
+                box.classList.remove('hidden');
+                box.classList.add('flex');
+            }, 128);
         }
 
         function clearNewStudentPhotoDraft() {
             draftNewStudentPhoto = null;
             const input = document.getElementById('new-student-photo-input');
-            const previewBox = document.getElementById('new-student-photo-preview-box');
             if (input) input.value = '';
-            if (previewBox) {
-                previewBox.classList.add('hidden');
-                previewBox.classList.remove('flex');
+            const box = document.getElementById('new-student-photo-preview-box');
+            if (box) {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
             }
-        }
-
-        function triggerEditStudentPhoto(studentId) {
-            if (!state.isTeacherUnlocked) return;
-            playClickSound();
-            editingStudentPhotoTargetId = studentId;
-            const fileInput = document.getElementById('edit-student-photo-input');
-            if (fileInput) {
-                fileInput.value = '';
-                fileInput.click();
-            }
-        }
-
-        function handleEditStudentPhotoUpload(event) {
-            if (!state.isTeacherUnlocked || !editingStudentPhotoTargetId) return;
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const targetId = editingStudentPhotoTargetId;
-            compressSquareAvatar(file, async (compressedUrl) => {
-                const st = (state.studentsList || []).find(s => s.id === targetId);
-                if (!st) return;
-                st.photo = compressedUrl;
-                playSuccessFanfare();
-                renderTeacherStudentsList();
-                const fb = document.getElementById('students-manager-feedback');
-                if (fb) {
-                    fb.textContent = `📸 تَمَّ تَحْدِيثُ صُورَةِ الطَّالِبِ «${st.name}» (تَظْهَرُ عِنْدَهُ فَقَطْ)!`;
-                    fb.classList.remove('hidden');
-                }
-                await syncTeacherChangesEverywhere(true);
-            });
-        }
-
-        async function removeStudentPhotoByTeacher(studentId) {
-            if (!state.isTeacherUnlocked) return;
-            const st = (state.studentsList || []).find(s => s.id === studentId);
-            if (!st) return;
-            playClickSound();
-            delete st.photo;
-            renderTeacherStudentsList();
-            const fb = document.getElementById('students-manager-feedback');
-            if (fb) {
-                fb.textContent = `🗑️ تَمَّتْ إِزَالَةُ صُورَةِ الطَّالِبِ «${st.name}».`;
-                fb.classList.remove('hidden');
-            }
-            await syncTeacherChangesEverywhere(true);
         }
 
         async function addNewStudentByTeacher() {
             if (!state.isTeacherUnlocked) return;
+            playClickSound();
             const nameInput = document.getElementById('new-student-name-input');
             const gradeSelect = document.getElementById('new-student-grade-select');
             const pinInput = document.getElementById('new-student-pin-input');
@@ -2797,24 +2965,24 @@
             const pin = (pinInput.value || '').trim();
 
             if (!name) {
-                errEl.textContent = 'يُرْجَى كِتَابَةُ اسْمِ الطَّالِبِ!';
+                errEl.textContent = 'يُرْجَى كِتَابَةُ اسْمِ الطَّالِبِ أَوَّلًا!';
                 errEl.classList.remove('hidden');
                 return;
             }
-            if (!pin || pin === TEACHER_MASTER_PIN) {
-                errEl.textContent = 'يُرْجَى إِدْخَالُ رَقْمٍ سِرِّيٍّ صَالِحٍ لِلطَّالِبِ!';
+            if (!pin || pin.length < 3 || pin === TEACHER_MASTER_PIN) {
+                errEl.textContent = 'يُرْجَى إِدْخَالُ رَقْمٍ سِرِّيٍّ صَالِحٍ لِلطَّالِبِ (مِنْ ٣ إِلَى ٦ أَرْقَامٍ)!';
                 errEl.classList.remove('hidden');
                 return;
             }
-            if ((state.studentsList || []).some(s => String(s.pin) === pin)) {
-                errEl.textContent = 'هَذَا الرَّقْمُ السِّرِّيُّ مُسْتَخْدَمٌ لِطَالِبٍ آخَرَ!';
+            if ((state.studentsList || []).some(s => String(s.pin).trim() === pin)) {
+                errEl.textContent = 'هَذَا الرَّقْمُ السِّرِّيُّ مُسْتَخْدَمٌ لِطَالِبٍ آخَرَ! اضْغَطْ 🎲 لِتَوْلِيدِ رَقْمٍ جَدِيدٍ.';
                 errEl.classList.remove('hidden');
                 return;
             }
 
             errEl.classList.add('hidden');
             const newStudent = {
-                id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+                id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                 name,
                 grade,
                 pin,
@@ -2822,37 +2990,59 @@
                 gifts: []
             };
 
-            state.studentsList.unshift(newStudent);
+            state.studentsList = [newStudent, ...(state.studentsList || []).filter(isRealStudent)];
             nameInput.value = '';
-            pinInput.value = generateUniqueStudentPin();
             clearNewStudentPhotoDraft();
+            generateNewStudentPinField();
 
-            playSuccessFanfare();
             renderStudentsFilterTabs();
             renderTeacherStudentsList();
+            playSuccessFanfare();
 
             const fb = document.getElementById('students-manager-feedback');
-            fb.textContent = `✅ تَمَّتْ إِضَافَةُ الطَّالِبِ «${name}» بِرَقْمٍ سِرِّيٍّ (${pin}) وَمُزَامَنَتُهُ سَحَابِيًّا!`;
+            fb.textContent = `✅ تَمَّتْ إِضَافَةُ الطَّالِبِ «${name}» بِالرَّقْمِ السِّرِّيِّ (${pin}) وَجَارِي مُزَامَنَتُهُ...`;
             fb.classList.remove('hidden');
 
             await syncTeacherChangesEverywhere(true);
         }
 
+        function triggerEditStudentPhoto(studentId) {
+            if (!state.isTeacherUnlocked) return;
+            editingStudentPhotoTargetId = studentId;
+            const input = document.getElementById('edit-student-photo-input');
+            if (input) input.click();
+        }
+
+        function handleEditStudentPhotoUpload(event) {
+            if (!state.isTeacherUnlocked || !editingStudentPhotoTargetId) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            compressSquareAvatar(file, async (dataUrl) => {
+                const stu = (state.studentsList || []).find(s => s.id === editingStudentPhotoTargetId);
+                if (stu) {
+                    stu.photo = dataUrl;
+                    renderTeacherStudentsList();
+                    playSuccessFanfare();
+                    await syncTeacherChangesEverywhere(true);
+                }
+                editingStudentPhotoTargetId = null;
+            }, 128);
+            event.target.value = '';
+        }
+
         async function toggleStudentGift(studentId, giftId) {
             if (!state.isTeacherUnlocked) return;
-            const st = (state.studentsList || []).find(s => s.id === studentId);
-            if (!st) return;
-            if (!Array.isArray(st.gifts)) st.gifts = [];
-
-            const idx = st.gifts.indexOf(giftId);
+            const stu = (state.studentsList || []).find(s => s.id === studentId);
+            if (!stu) return;
+            if (!Array.isArray(stu.gifts)) stu.gifts = [];
+            const idx = stu.gifts.indexOf(giftId);
             if (idx >= 0) {
-                st.gifts.splice(idx, 1);
+                stu.gifts.splice(idx, 1);
                 playClickSound();
             } else {
-                st.gifts.push(giftId);
+                stu.gifts.push(giftId);
                 playSuccessFanfare();
             }
-
             renderTeacherStudentsList();
             await syncTeacherChangesEverywhere(true);
         }
@@ -2860,53 +3050,29 @@
         async function deleteStudentByTeacher(studentId) {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
-            if (!Array.isArray(state.deletedStudentIds)) state.deletedStudentIds = [];
-            if (studentId && !state.deletedStudentIds.includes(studentId)) {
-                state.deletedStudentIds.push(studentId);
-            }
+            state.deletedStudentIds = Array.from(new Set([...(state.deletedStudentIds || []), studentId]));
             state.studentsList = (state.studentsList || []).filter(s => s.id !== studentId);
             renderStudentsFilterTabs();
             renderTeacherStudentsList();
             await syncTeacherChangesEverywhere(true);
         }
 
-        async function copySingleStudentInfo(studentId) {
-            const st = (state.studentsList || []).find(s => s.id === studentId);
-            if (!st) return;
+        function copyStudentCredentials(studentId) {
+            const stu = (state.studentsList || []).find(s => s.id === studentId);
+            if (!stu) return;
             playClickSound();
-            if (!state.blobUrl) {
-                await syncTeacherChangesEverywhere(false);
-            }
-            const gName = curriculumData[st.grade]?.name || '';
+            const gradeName = (curriculumData[stu.grade] || curriculumData[1]).name;
             const link = buildShareableStudentUrl();
-
-            const msg = `🎓 بَيَانَاتُ الدُّخُولِ لِمِنَصَّةِ الأَوَائِلِ مَعَ أُسْتَاذِ وَائِلٍ:\n• البَطَلُ: ${st.name}\n• الصَّفُّ: ${gName}\n• الرَّقْمُ السِّرِّيُّ الخَاصُّ: ${st.pin}\n• الرَّابِطُ المُبَاشِرُ: ${link}`;
+            const msg = `🎓 مَرْحَبًا يَا بَطَلُ (${stu.name})\n📚 ${gradeName}\n🔑 رَقْمُكَ السِّرِّيُّ لِلدُّخُولِ: ${stu.pin}\n🔗 رَابِطُ المِنَصَّةِ: ${link}`;
             const ta = document.createElement('textarea');
             ta.value = msg;
             document.body.appendChild(ta);
             ta.select();
             try {
                 document.execCommand('copy');
-                showLiveSyncToast(`📋 تَمَّ نَسْخُ بَيَانَاتِ الطَّالِبِ «${st.name}» وَرَابِطِهِ المُبَاشِرِ!`);
+                showLiveSyncToast(`📋 تَمَّ نَسْخُ بَيَانَاتِ الطَّالِبِ «${stu.name}» وَرَقْمِهِ السِّرِّيِّ (${stu.pin}) لِإِرْسَالِهَا لَهُ!`);
             } catch (e) {}
             document.body.removeChild(ta);
-        }
-
-        function renderStudentsFilterTabs() {
-            const container = document.getElementById('students-filter-tabs');
-            if (!container) return;
-            const grades = [{ g: 0, label: `الكُلُّ (${state.studentsList.length})` }];
-            for (let g = 1; g <= 6; g++) {
-                const count = state.studentsList.filter(s => Number(s.grade) === g).length;
-                grades.push({ g, label: `${curriculumData[g].shortName} (${count})` });
-            }
-            container.innerHTML = grades.map(item => {
-                const active = state.studentsFilterGrade === item.g;
-                return `<button type="button" onclick="setStudentsFilterGrade(${item.g})"
-                    class="px-2.5 py-1 rounded-xl text-xs font-bold border transition ${active ? 'bg-purple-700 text-white border-purple-700' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-purple-50'}">
-                    ${item.label}
-                </button>`;
-            }).join('');
         }
 
         function setStudentsFilterGrade(g) {
@@ -2916,631 +3082,200 @@
             renderTeacherStudentsList();
         }
 
+        function renderStudentsFilterTabs() {
+            const container = document.getElementById('students-filter-tabs');
+            if (!container) return;
+            const realStudents = (state.studentsList || []).filter(isRealStudent);
+            const items = [{ g: 0, label: `الكُلُّ (${realStudents.length})` }];
+            for (let g = 1; g <= 6; g++) {
+                const cnt = realStudents.filter(s => Number(s.grade) === g).length;
+                items.push({ g, label: `${curriculumData[g].shortName} (${cnt})` });
+            }
+            container.innerHTML = items.map(it => {
+                const active = state.studentsFilterGrade === it.g;
+                return `<button type="button" onclick="setStudentsFilterGrade(${it.g})"
+                    class="px-2.5 py-1 rounded-xl text-xs font-bold border transition ${active ? 'bg-purple-700 text-white border-purple-700' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-purple-50'}">
+                    ${it.label}
+                </button>`;
+            }).join('');
+        }
+
         function renderTeacherStudentsList() {
             const container = document.getElementById('teacher-students-list');
             if (!container) return;
-            const filtered = state.studentsFilterGrade === 0
-                ? state.studentsList
-                : state.studentsList.filter(s => Number(s.grade) === state.studentsFilterGrade);
+            let list = (state.studentsList || []).filter(isRealStudent);
+            if (state.studentsFilterGrade > 0) {
+                list = list.filter(s => Number(s.grade) === state.studentsFilterGrade);
+            }
 
-            if (filtered.length === 0) {
-                container.innerHTML = `<div class="text-center py-6 text-xs sm:text-sm text-slate-500 font-bold">لَا يُوجَدُ طُلَّابٌ فِي هَذَا القِسْمِ حَالِيًّا. أَضِفْ طَالِبًا مِنَ النَّمُوذَجِ أَعْلَاهُ!</div>`;
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm font-bold bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                    لَا يُوجَدُ طُلَّابٌ مُسَجَّلُونَ فِي هَذَا القِسْمِ بَعْدُ؛ أَضِفْ أَسْمَاءَ طُلَّابِكَ مِنَ النَّمُوذَجِ أَعْلَاهُ 👆
+                </div>`;
                 return;
             }
 
-            container.innerHTML = filtered.map(st => {
-                const gName = curriculumData[st.grade]?.name || '';
-                const gifts = Array.isArray(st.gifts) ? st.gifts : [];
-                const avatarHtml = st.photo
-                    ? `<img src="${st.photo}" alt="${st.name}" class="w-10 h-10 rounded-full object-cover border-2 border-purple-300 shrink-0">`
-                    : `<span class="w-10 h-10 rounded-full bg-purple-100 text-purple-900 font-bold flex items-center justify-center text-base shrink-0">🎓</span>`;
-                const removePhotoBtn = st.photo
-                    ? `<button type="button" onclick="removeStudentPhotoByTeacher('${st.id}')" title="إزالة صورة الطالب"
-                            class="px-2 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
-                        ✕ صُورَة
-                    </button>`
-                    : '';
-                const giftBtnsHtml = GIFT_CATALOG.map(g => {
-                    const owned = gifts.includes(g.id);
-                    return `<button type="button" onclick="toggleStudentGift('${st.id}', '${g.id}')" title="${g.label}"
-                        class="px-2 py-1 rounded-xl text-xs font-bold border transition active:scale-95 flex items-center gap-1 ${owned ? 'bg-amber-100 border-amber-400 text-amber-950 shadow-2xs' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-100 opacity-75'}">
-                        <span>${g.icon}</span>
-                        <span class="hidden sm:inline">${g.label.split(' ')[0]}</span>
+            container.innerHTML = list.map(stu => {
+                const gradeObj = curriculumData[stu.grade] || curriculumData[1];
+                const giftsArr = Array.isArray(stu.gifts) ? stu.gifts : [];
+                const avatarHtml = stu.photo
+                    ? `<img src="${stu.photo}" alt="${stu.name}" class="w-11 h-11 rounded-full object-cover border-2 border-purple-400 shrink-0">`
+                    : `<div class="w-11 h-11 rounded-full bg-purple-100 border-2 border-purple-300 flex items-center justify-center text-lg shrink-0">🎓</div>`;
+
+                const giftsButtonsHtml = GIFT_CATALOG.map(g => {
+                    const hasGift = giftsArr.includes(g.id);
+                    return `<button type="button" onclick="toggleStudentGift('${stu.id}', '${g.id}')"
+                        class="px-2 py-1 rounded-xl text-[11px] font-bold border transition ${hasGift ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-2xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'}">
+                        ${g.icon} ${g.label}
                     </button>`;
                 }).join('');
 
                 return `
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col gap-2">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
                                 ${avatarHtml}
                                 <div>
-                                    <div class="font-bold text-slate-900 text-sm sm:text-base">${st.name}</div>
-                                    <div class="text-xs text-slate-500 font-semibold">${gName} • الرَّقْمُ السِّرِّيُّ: <span class="font-mono font-bold text-blue-900 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">${st.pin}</span></div>
+                                    <div class="font-bold text-slate-900 text-sm sm:text-base">${stu.name}</div>
+                                    <div class="flex items-center gap-2 text-xs mt-0.5 flex-wrap">
+                                        <span class="bg-blue-100 text-blue-900 font-bold px-2 py-0.5 rounded-lg">${gradeObj.name}</span>
+                                        <span class="bg-amber-100 text-amber-950 font-bold px-2 py-0.5 rounded-lg">🔑 الرَّقْمُ السِّرِّيُّ: ${stu.pin}</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <button type="button" onclick="triggerEditStudentPhoto('${st.id}')" title="إضافة أو تغيير صورة الطالب (تظهر عنده فقط)"
-                                        class="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 text-xs font-bold transition">
-                                    📷 صُورَةٌ
-                                </button>
-                                ${removePhotoBtn}
-                                <button type="button" onclick="copySingleStudentInfo('${st.id}')" title="نسخ بيانات الطالب"
-                                        class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition">
+
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="copyStudentCredentials('${stu.id}')"
+                                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl transition">
                                     📋 نَسْخٌ
                                 </button>
-                                <button type="button" onclick="deleteStudentByTeacher('${st.id}')" title="مسح الطالب"
-                                        class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
-                                    🗑️ مَسْحٌ
+                                <button type="button" onclick="triggerEditStudentPhoto('${stu.id}')"
+                                        class="bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl transition">
+                                    📷 صُورَةٌ
+                                </button>
+                                <button type="button" onclick="deleteStudentByTeacher('${stu.id}')"
+                                        class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-xl transition">
+                                    🗑️ حَذْفٌ
                                 </button>
                             </div>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-slate-200/70">
-                            <span class="text-[11px] font-bold text-slate-500 ml-1">إِهْدَاءُ أَوْسِمَةٍ:</span>
-                            ${giftBtnsHtml}
+
+                        <div class="pt-1.5 border-t border-slate-200">
+                            <div class="text-[11px] font-bold text-purple-900 mb-1.5">🎁 إِهْدَاءُ الأَوْسِمَةِ وَالكُؤُوسِ لِلطَّالِبِ (تَظْهَرُ عِنْدَهُ مُبَاشَرَةً):</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${giftsButtonsHtml}
+                            </div>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        // ==================== إدارة النصوص والمناهج ====================
+        // ==================== إدارة النصوص والصفوف الدراسية ====================
         function getStoriesForGrade(grade) {
-            const deletedIds = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
-            const base = (curriculumData[grade]?.stories || []).filter(s => !deletedIds.has(s.id));
-            const custom = (state.sharedTeacherStories || []).filter(s => Number(s.grade) === Number(grade) && !deletedIds.has(s.id));
-            return [...base, ...custom];
-        }
-
-        async function removeAllDuplicatesNow() {
-            if (!state.isTeacherUnlocked) return;
-            playClickSound();
-            if (!Array.isArray(state.deletedStoryIds)) state.deletedStoryIds = [];
-            if (!Array.isArray(state.deletedStudentIds)) state.deletedStudentIds = [];
-
-            let removedStoriesCount = 0;
-            const seenStorySigs = new Set();
-            // إضافة توقيعات النصوص الأساسية أولاً لمنع تكرارها
-            Object.entries(curriculumData).forEach(([g, gObj]) => {
-                (gObj.stories || []).forEach(st => {
-                    seenStorySigs.add(getStoryContentSignature({ ...st, grade: Number(g) }));
-                });
-            });
-
-            const uniqueCustomStories = [];
-            for (const st of (state.sharedTeacherStories || [])) {
-                const sig = getStoryContentSignature(st);
-                if (seenStorySigs.has(sig)) {
-                    removedStoriesCount++;
-                    if (st.id && !state.deletedStoryIds.includes(st.id)) {
-                        state.deletedStoryIds.push(st.id);
-                    }
-                } else {
-                    seenStorySigs.add(sig);
-                    uniqueCustomStories.push(st);
-                }
-            }
-            state.sharedTeacherStories = uniqueCustomStories;
-
-            let removedStudentsCount = 0;
-            const seenStudentSigs = new Set();
-            const uniqueStudents = [];
-            for (const stu of (state.studentsList || [])) {
-                const sig = getStudentContentSignature(stu);
-                if (seenStudentSigs.has(sig)) {
-                    removedStudentsCount++;
-                    if (stu.id && !state.deletedStudentIds.includes(stu.id)) {
-                        state.deletedStudentIds.push(stu.id);
-                    }
-                } else {
-                    seenStudentSigs.add(sig);
-                    uniqueStudents.push(stu);
-                }
-            }
-            state.studentsList = uniqueStudents;
-
-            state.currentStoryIndex = 0;
-            renderStoryPills();
-            loadCurrentStory();
-            renderStudentsFilterTabs();
-            renderTeacherStudentsList();
-
-            const totalRemoved = removedStoriesCount + removedStudentsCount;
-            if (totalRemoved > 0) {
-                playSuccessFanfare();
-                showLiveSyncToast(`🧹 تَمَّ حَذْفُ (${totalRemoved}) عُنْصُرٍ مُكَرَّرٍ بِنَجَاحٍ وَمُزَامَنَتُهُ لِلْجَمِيعِ!`);
-                await syncTeacherChangesEverywhere(false);
-            } else {
-                showLiveSyncToast('✅ لَا تُوجَدُ أَيُّ عَنَاصِرَ مُكَرَّرَةٍ حَالِيًّا!');
-            }
+            const g = Number(grade) || 1;
+            const deletedSet = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
+            const defaults = (curriculumData[g]?.stories || []).filter(s => !deletedSet.has(s.id));
+            const custom = (state.sharedTeacherStories || []).filter(s => Number(s.grade) === g && !deletedSet.has(s.id));
+            return [...defaults, ...custom];
         }
 
         function renderGradeTabs() {
             const container = document.getElementById('grade-tabs');
             if (!container) return;
 
-            const student = state.isStudentAuthenticated
-                ? (state.studentsList || []).find(s => s.id === state.currentStudentId)
-                : null;
-            const lockedGrade = (student && !state.isTeacherUnlocked) ? Number(student.grade) : null;
+            let lockedStudentGrade = null;
+            if (state.isStudentAuthenticated && state.currentStudentId) {
+                const stu = (state.studentsList || []).find(s => s.id === state.currentStudentId);
+                if (stu) lockedStudentGrade = Number(stu.grade);
+            }
 
+            const icons = ['🌱', '🌿', '🌳', '⭐', '🏆', '🚀'];
             let html = '';
             for (let g = 1; g <= 6; g++) {
-                const gInfo = curriculumData[g];
-                const isActive = Number(state.currentGrade) === g;
-                const isLocked = lockedGrade !== null && lockedGrade !== g;
-
-                if (isLocked) {
-                    html += `
-                        <button type="button" onclick="selectGrade(${g})"
-                            class="py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 cursor-not-allowed opacity-75">
-                            <span>🔒</span>
-                            <span>${gInfo.shortName}</span>
-                        </button>
-                    `;
-                } else {
-                    html += `
-                        <button type="button" onclick="selectGrade(${g})"
-                            class="py-2.5 px-2 rounded-xl border font-bold text-xs sm:text-sm transition active:scale-95 ${
-                                isActive
-                                    ? 'bg-blue-900 text-amber-300 border-blue-900 shadow-sm'
-                                    : 'bg-white hover:bg-blue-50 text-slate-800 border-blue-200'
-                            }">
-                            ${gInfo.shortName}
-                        </button>
-                    `;
-                }
+                const isSelected = Number(state.currentGrade) === g;
+                const isLocked = lockedStudentGrade !== null && lockedStudentGrade !== g;
+                html += `
+                    <button type="button" onclick="selectGrade(${g})"
+                        class="py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1 ${
+                            isSelected
+                                ? 'bg-blue-900 text-amber-300 border-blue-950 shadow-md scale-[1.02]'
+                                : isLocked
+                                    ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                                    : 'bg-blue-50/70 hover:bg-blue-100 text-blue-950 border-blue-200'
+                        }">
+                        <span>${isLocked ? '🔒' : icons[g - 1]}</span>
+                        <span>${curriculumData[g].shortName}</span>
+                    </button>
+                `;
             }
             container.innerHTML = html;
         }
 
-        function selectGrade(grade) {
-            const targetGrade = Number(grade) || 1;
-            const student = state.isStudentAuthenticated
-                ? (state.studentsList || []).find(s => s.id === state.currentStudentId)
-                : null;
-
-            if (student && !state.isTeacherUnlocked && Number(student.grade) !== targetGrade) {
-                playClickSound();
-                const assignedName = curriculumData[student.grade]?.name || '';
-                showLiveSyncToast(`🔒 هَذَا الحِسَابُ مُخَصَّصٌ لِـ (${assignedName}) فَقَطْ حَسَبَ تَحْدِيدِ المُعَلِّمِ.`);
-                return;
+        function selectGrade(g) {
+            if (state.isStudentAuthenticated && state.currentStudentId) {
+                const stu = (state.studentsList || []).find(s => s.id === state.currentStudentId);
+                if (stu && Number(stu.grade) !== g) {
+                    playClickSound();
+                    showLiveSyncToast(`🔒 حِسَابُكَ مُخَصَّصٌ لِـ ${curriculumData[stu.grade].name} فَقَطْ.`);
+                    return;
+                }
             }
-
             playClickSound();
-            stopReading();
-            state.currentGrade = targetGrade;
+            stopReadingTimer();
+            state.currentGrade = g;
             state.currentStoryIndex = 0;
-            state.wpm = curriculumData[targetGrade]?.defaultWpm ?? 60;
-
+            const defaultWpm = curriculumData[g]?.defaultWpm ?? 60;
+            setSpeed(defaultWpm, false);
             renderGradeTabs();
             renderStoryPills();
-            setSpeed(state.wpm, false);
             loadCurrentStory();
         }
 
         function renderStoryPills() {
             const container = document.getElementById('story-pills');
-            const countBadge = document.getElementById('grade-stories-count');
+            const countEl = document.getElementById('grade-stories-count');
             if (!container) return;
 
             const stories = getStoriesForGrade(state.currentGrade);
-            if (countBadge) {
-                countBadge.textContent = `${stories.length} دُرُوسٍ`;
-            }
-
-            if (stories.length === 0) {
-                container.innerHTML = `<div class="text-xs text-slate-500 font-bold py-2">لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا.</div>`;
-                return;
-            }
+            if (countEl) countEl.textContent = `${stories.length} نُصُوصٍ`;
 
             if (state.currentStoryIndex >= stories.length) {
                 state.currentStoryIndex = 0;
             }
 
-            container.innerHTML = stories.map((story, idx) => {
-                const isActive = idx === state.currentStoryIndex;
+            if (stories.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-500 font-bold">لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا.</span>`;
+                return;
+            }
+
+            container.innerHTML = stories.map((st, idx) => {
+                const active = idx === state.currentStoryIndex;
                 return `
                     <button type="button" onclick="selectStory(${idx})"
-                        class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition active:scale-95 ${
-                            isActive
-                                ? 'bg-blue-900 text-amber-300 border-blue-900 shadow-xs'
+                        class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                            active
+                                ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-xs'
                                 : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200'
                         }">
-                        ${idx + 1}. ${story.title}
+                        ${idx + 1}. ${st.title}
                     </button>
                 `;
             }).join('');
         }
 
-        function selectStory(index) {
+        function selectStory(idx) {
             playClickSound();
-            stopReading();
-            state.currentStoryIndex = Number(index) || 0;
+            stopReadingTimer();
+            state.currentStoryIndex = idx;
             renderStoryPills();
             loadCurrentStory();
         }
 
-        function loadCurrentStory() {
-            const stories = getStoriesForGrade(state.currentGrade);
-            const story = stories[state.currentStoryIndex] || stories[0];
-
-            const titleEl = document.getElementById('current-story-title');
-            const fsTitleEl = document.getElementById('fs-story-title');
-            const tagEl = document.getElementById('current-story-tag');
-            const wordCountEl = document.getElementById('word-count-label');
-            const hlDisplay = document.getElementById('highlight-display');
-            const fsHlDisplay = document.getElementById('fs-highlight-display');
-            const rsvpBox = document.getElementById('rsvp-word-box');
-            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
-
-            if (!story) {
-                state.words = [];
-                state.currentWordIndex = 0;
-                if (titleEl) titleEl.textContent = 'لَا يُوجَدُ نَصٌّ مُحَدَّدٌ';
-                if (fsTitleEl) fsTitleEl.textContent = 'لَا يُوجَدُ نَصٌّ مُحَدَّدٌ';
-                if (tagEl) tagEl.textContent = '';
-                if (wordCountEl) wordCountEl.textContent = '0';
-                if (hlDisplay) hlDisplay.innerHTML = '';
-                if (fsHlDisplay) fsHlDisplay.innerHTML = '';
-                if (rsvpBox) rsvpBox.textContent = 'اسْتَعِدَّ';
-                if (fsRsvpBox) fsRsvpBox.textContent = 'اسْتَعِدَّ';
-                updateEstimatedTime();
-                updateProgressBar(0);
-                return;
-            }
-
-            state.words = String(story.text || '')
-                .trim()
-                .split(/\s+/)
-                .filter(Boolean);
-            state.currentWordIndex = 0;
-
-            if (titleEl) titleEl.textContent = story.title;
-            if (fsTitleEl) fsTitleEl.textContent = story.title;
-            if (tagEl) tagEl.textContent = story.tag || '';
-            if (wordCountEl) wordCountEl.textContent = String(state.words.length);
-
-            if (hlDisplay) {
-                hlDisplay.innerHTML = state.words
-                    .map((w, i) => `<span id="word-span-${i}" class="arabic-word">${w}</span>`)
-                    .join(' ');
-            }
-
-            if (fsHlDisplay) {
-                fsHlDisplay.innerHTML = state.words
-                    .map((w, i) => `<span id="fs-word-span-${i}" class="arabic-word">${w}</span>`)
-                    .join(' ');
-            }
-
-            const firstWord = state.words[0] || 'اسْتَعِدَّ';
-            if (rsvpBox) rsvpBox.textContent = firstWord;
-            if (fsRsvpBox) fsRsvpBox.textContent = firstWord;
-
-            updateEstimatedTime();
-            updateProgressBar(0);
-            updatePlayButtonUI();
-        }
-
-        function getSpeedTitle(wpm) {
-            if (wpm <= 15) return 'مُبْتَدِئٌ 🌱';
-            if (wpm <= 40) return 'سُلَحْفَاةٌ 🐢';
-            if (wpm <= 75) return 'أَرْنَبٌ 🐇';
-            if (wpm <= 105) return 'حِصَانٌ 🐎';
-            if (wpm <= 135) return 'فَهْدٌ 🐆';
-            if (wpm <= 160) return 'صَقْرٌ 🦅';
-            return 'صَارُوخٌ 🚀';
-        }
-
-        function setSpeed(wpm, playSound = true) {
-            if (playSound) playClickSound();
-            const clamped = Math.max(10, Math.min(175, Number(wpm) || 10));
-            state.wpm = clamped;
-
-            const slider = document.getElementById('wpm-slider');
-            if (slider) slider.value = String(clamped);
-
-            const badge = document.getElementById('wpm-badge');
-            if (badge) badge.textContent = `${clamped} كَلِمَةً / دَقِيقَةً (${getSpeedTitle(clamped)})`;
-
-            const fsBadge = document.getElementById('fs-wpm-badge');
-            if (fsBadge) fsBadge.textContent = `${clamped} ك/د`;
-
-            document.querySelectorAll('.speed-preset-btn').forEach(btn => {
-                const presetVal = Number(btn.getAttribute('data-wpm'));
-                if (presetVal === clamped) {
-                    btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-blue-900 text-amber-300 border-blue-900 shadow-xs';
-                } else {
-                    btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200';
-                }
-            });
-
-            updateEstimatedTime();
-
-            if (state.isPlaying && !state.isPaused) {
-                startTimerLoop();
-            }
-        }
-
-        function adjustSpeedBy(delta) {
-            setSpeed((state.wpm || 10) + Number(delta || 0), true);
-        }
-
-        function updateEstimatedTime() {
-            const totalWords = state.words.length || 0;
-            const el = document.getElementById('est-time-label');
-            if (!el) return;
-            const safeWpm = Math.max(10, state.wpm || 10);
-            const seconds = totalWords > 0 ? Math.max(1, Math.round((totalWords / safeWpm) * 60)) : 0;
-            el.textContent = seconds;
-        }
-
-        function setReadingMode(mode, playSound = true) {
-            if (playSound) playClickSound();
-            state.mode = mode;
-
-            const hlBtn = document.getElementById('mode-highlight-btn');
-            const rsvpBtn = document.getElementById('mode-rsvp-btn');
-            const hlBox = document.getElementById('highlight-display');
-            const rsvpBox = document.getElementById('rsvp-display');
-
-            const fsHlBtn = document.getElementById('fs-mode-highlight-btn');
-            const fsRsvpBtn = document.getElementById('fs-mode-rsvp-btn');
-            const fsHlBox = document.getElementById('fs-highlight-display');
-            const fsRsvpBox = document.getElementById('fs-rsvp-display');
-
-            if (mode === 'highlight') {
-                hlBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs';
-                rsvpBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-                hlBox.classList.remove('hidden');
-                rsvpBox.classList.add('hidden');
-
-                fsHlBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300';
-                fsRsvpBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300';
-                fsHlBox.classList.remove('hidden');
-                fsRsvpBox.classList.add('hidden');
-            } else {
-                rsvpBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs';
-                hlBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-                rsvpBox.classList.remove('hidden');
-                hlBox.classList.add('hidden');
-
-                fsRsvpBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300';
-                fsHlBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300';
-                fsRsvpBox.classList.remove('hidden');
-                fsHlBox.classList.add('hidden');
-            }
-        }
-
-        // ==================== وضع ملء الشاشة التلقائي عند بدء القراءة ====================
-        function openFullscreenReading() {
-            state.isFullscreenReading = true;
-            const overlay = document.getElementById('fullscreen-reading-overlay');
-            if (overlay) overlay.classList.remove('hidden');
-
-            try {
-                const docEl = document.documentElement;
-                if (docEl.requestFullscreen && !document.fullscreenElement) {
-                    docEl.requestFullscreen().catch(() => {});
-                } else if (docEl.webkitRequestFullscreen && !document.webkitFullscreenElement) {
-                    docEl.webkitRequestFullscreen();
-                }
-            } catch (e) {}
-        }
-
-        function exitFullscreenReading(pausePlayback = false) {
-            state.isFullscreenReading = false;
-            const overlay = document.getElementById('fullscreen-reading-overlay');
-            if (overlay) overlay.classList.add('hidden');
-
-            if (pausePlayback && state.isPlaying && !state.isPaused) {
-                state.isPaused = true;
-                clearInterval(state.timerId);
-                updatePlayButtonUI();
-            }
-
-            try {
-                if (document.fullscreenElement && document.exitFullscreen) {
-                    document.exitFullscreen().catch(() => {});
-                } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                }
-            } catch (e) {}
-        }
-
-        function togglePlayPause(autoEnterFullscreen = true) {
-            playClickSound();
-            if (!state.words.length) return;
-
-            if (!state.isPlaying) {
-                if (state.currentWordIndex >= state.words.length) {
-                    resetWordStyles();
-                    state.currentWordIndex = 0;
-                }
-                state.isPlaying = true;
-                state.isPaused = false;
-                if (autoEnterFullscreen) {
-                    openFullscreenReading();
-                }
-                updatePlayButtonUI();
-                highlightCurrentWord();
-                startTimerLoop();
-            } else if (!state.isPaused) {
-                state.isPaused = true;
-                clearInterval(state.timerId);
-                updatePlayButtonUI();
-            } else {
-                state.isPaused = false;
-                if (autoEnterFullscreen && !state.isFullscreenReading) {
-                    openFullscreenReading();
-                }
-                updatePlayButtonUI();
-                startTimerLoop();
-            }
-        }
-
-        function startTimerLoop() {
-            clearInterval(state.timerId);
-            const safeWpm = Math.max(10, state.wpm || 10);
-            const intervalMs = Math.round(60000 / safeWpm);
-            state.timerId = setInterval(() => {
-                state.currentWordIndex++;
-                if (state.currentWordIndex >= state.words.length) {
-                    finishReadingSession();
-                    return;
-                }
-                highlightCurrentWord();
-            }, intervalMs);
-        }
-
-        function highlightCurrentWord() {
-            const idx = state.currentWordIndex;
-
-            // تحديث البطاقة العادية
-            const prevEl = document.getElementById(`word-span-${idx - 1}`);
-            if (prevEl) {
-                prevEl.classList.remove('active-word');
-                prevEl.classList.add('read-word');
-            }
-            const currEl = document.getElementById(`word-span-${idx}`);
-            if (currEl) {
-                currEl.classList.add('active-word');
-            }
-
-            // تحديث شاشة ملء الشاشة
-            const fsPrevEl = document.getElementById(`fs-word-span-${idx - 1}`);
-            if (fsPrevEl) {
-                fsPrevEl.classList.remove('active-word');
-                fsPrevEl.classList.add('read-word');
-            }
-            const fsCurrEl = document.getElementById(`fs-word-span-${idx}`);
-            if (fsCurrEl) {
-                fsCurrEl.classList.add('active-word');
-                if (state.isFullscreenReading && state.mode === 'highlight') {
-                    fsCurrEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            }
-
-            const currentWord = state.words[idx];
-            if (currentWord) {
-                const rsvpBox = document.getElementById('rsvp-word-box');
-                if (rsvpBox) rsvpBox.textContent = currentWord;
-
-                const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
-                if (fsRsvpBox) fsRsvpBox.textContent = currentWord;
-            }
-
-            updateProgressBar();
-        }
-
-        function finishReadingSession() {
-            clearInterval(state.timerId);
-            state.isPlaying = false;
-            state.isPaused = false;
-
-            const lastIdx = state.words.length - 1;
-            const lastEl = document.getElementById(`word-span-${lastIdx}`);
-            if (lastEl) {
-                lastEl.classList.remove('active-word');
-                lastEl.classList.add('read-word');
-            }
-            const fsLastEl = document.getElementById(`fs-word-span-${lastIdx}`);
-            if (fsLastEl) {
-                fsLastEl.classList.remove('active-word');
-                fsLastEl.classList.add('read-word');
-            }
-
-            updateProgressBar(100);
-            updatePlayButtonUI();
-            playSuccessFanfare();
-            setTimeout(() => {
-                exitFullscreenReading(false);
-                openQuizModal();
-            }, 450);
-        }
-
-        function stopReading() {
-            clearInterval(state.timerId);
-            state.isPlaying = false;
-            state.isPaused = false;
-            updatePlayButtonUI();
-        }
-
-        function resetReading() {
-            playClickSound();
-            stopReading();
-            state.currentWordIndex = 0;
-            resetWordStyles();
-            const firstWord = state.words[0] || 'اسْتَعِدَّ';
-            const rsvpBox = document.getElementById('rsvp-word-box');
-            if (rsvpBox) rsvpBox.textContent = firstWord;
-            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
-            if (fsRsvpBox) fsRsvpBox.textContent = firstWord;
-            updateProgressBar(0);
-        }
-
-        function resetWordStyles() {
-            for (let i = 0; i < state.words.length; i++) {
-                const el = document.getElementById(`word-span-${i}`);
-                if (el) el.classList.remove('active-word', 'read-word');
-                const fsEl = document.getElementById(`fs-word-span-${i}`);
-                if (fsEl) fsEl.classList.remove('active-word', 'read-word');
-            }
-        }
-
-        function updateProgressBar(forcedPct = null) {
-            const pct = forcedPct !== null
-                ? forcedPct
-                : state.words.length > 0
-                    ? Math.min(100, Math.round(((state.currentWordIndex + 1) / state.words.length) * 100))
-                    : 0;
-
-            const bar = document.getElementById('reading-progress-bar');
-            if (bar) bar.style.width = `${pct}%`;
-
-            const fsBar = document.getElementById('fs-reading-progress-bar');
-            if (fsBar) fsBar.style.width = `${pct}%`;
-        }
-
-        function updatePlayButtonUI() {
-            const btn = document.getElementById('play-pause-btn');
-            const fsBtn = document.getElementById('fs-play-pause-btn');
-
-            if (state.isPlaying && !state.isPaused) {
-                if (btn) {
-                    btn.innerHTML = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
-                    btn.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
-                }
-                if (fsBtn) {
-                    fsBtn.innerHTML = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
-                    fsBtn.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
-                }
-            } else if (state.isPlaying && state.isPaused) {
-                if (btn) {
-                    btn.innerHTML = '▶️ مُتَابَعَةُ القِرَاءَةِ';
-                    btn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
-                }
-                if (fsBtn) {
-                    fsBtn.innerHTML = '▶️ مُتَابَعَةُ القِرَاءَةِ';
-                    fsBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
-                }
-            } else {
-                if (btn) {
-                    btn.innerHTML = '▶️ ابْدَأِ القِرَاءَةَ';
-                    btn.className = 'bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
-                }
-                if (fsBtn) {
-                    fsBtn.innerHTML = '▶️ ابْدَأِ القِرَاءَةَ';
-                    fsBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
-                }
-            }
-        }
-
-        // ==================== إضافة وحذف واستعادة النصوص (للمعلم فقط) ====================
         function openAddStoryModal() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
-            document.getElementById('add-story-grade').value = String(state.currentGrade);
+            document.getElementById('add-story-grade').value = String(state.currentGrade || 1);
             document.getElementById('add-story-title').value = '';
             document.getElementById('add-story-text').value = '';
             document.getElementById('add-story-question').value = '';
@@ -3553,6 +3288,7 @@
 
         async function saveNewTeacherStory() {
             if (!state.isTeacherUnlocked) return;
+            playClickSound();
             const grade = Number(document.getElementById('add-story-grade').value) || 1;
             const title = (document.getElementById('add-story-title').value || '').trim();
             const text = (document.getElementById('add-story-text').value || '').trim();
@@ -3563,94 +3299,421 @@
             const errEl = document.getElementById('add-story-error');
 
             if (!title || !text) {
-                errEl.textContent = 'يُرْجَى كِتَابَةُ عُنْوَانِ النَّصِّ وَمُحْتَوَاهُ!';
+                errEl.textContent = 'يُرْجَى كِتَابَةُ عُنْوَانِ النَّصِّ وَمُحْتَوَاهُ أَوَّلًا!';
                 errEl.classList.remove('hidden');
                 return;
             }
 
+            errEl.classList.add('hidden');
+            const quizObj = (question && opt0 && opt1)
+                ? {
+                    question,
+                    options: opt2 ? [opt0, opt1, opt2] : [opt0, opt1],
+                    correctIndex: 0
+                }
+                : {
+                    question: `مَا عُنْوَانُ النَّصِّ الَّذِي قَرَأْتَهُ؟`,
+                    options: [title, 'نُزْهَةٌ فِي الحَدِيقَةِ', 'رِحْلَةٌ إِلَى البَحْرِ'],
+                    correctIndex: 0
+                };
+
             const newStory = {
-                id: 'custom_' + Date.now(),
+                id: 'custom_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
                 grade,
                 title,
-                tag: 'مِنْ أُسْتَاذِ وَائِلٍ',
+                tag: 'مِنَ المُعَلِّمِ',
                 text,
-                quiz: question && opt0
-                    ? {
-                        question,
-                        options: [opt0, opt1 || 'إِجَابَةٌ أُخْرَى', opt2 || 'غَيْرُ ذَلِكَ'],
-                        correctIndex: 0
-                    }
-                    : {
-                        question: `هَلْ أَتْمَمْتَ قِرَاءَةَ نَصِّ «${title}» بِتَرْكِيزٍ وَفَهْمٍ؟`,
-                        options: ['نَعَمْ، قَرَأْتُهُ بِتَرْكِيزٍ وَفَهْمٍ', 'سَأُعِيدُ قِرَاءَتَهُ مَرَّةً أُخْرَى', 'لَمْ أَنْتَهِ بَعْدُ'],
-                        correctIndex: 0
-                    }
+                quiz: quizObj
             };
 
-            state.sharedTeacherStories.push(newStory);
-            closeModal('add-story-modal');
-            playSuccessFanfare();
-
+            state.sharedTeacherStories = [...(state.sharedTeacherStories || []), newStory];
             state.currentGrade = grade;
             const gradeStories = getStoriesForGrade(grade);
             state.currentStoryIndex = Math.max(0, gradeStories.length - 1);
+
+            closeModal('add-story-modal');
             renderGradeTabs();
             renderStoryPills();
             loadCurrentStory();
-
+            playSuccessFanfare();
             await syncTeacherChangesEverywhere(true);
         }
 
         function requestDeleteCurrentStory() {
             if (!state.isTeacherUnlocked) return;
             const stories = getStoriesForGrade(state.currentGrade);
-            const current = stories[state.currentStoryIndex];
-            if (!current) return;
-
+            const story = stories[state.currentStoryIndex];
+            if (!story) return;
             playClickSound();
-            pendingConfirmAction = { type: 'deleteStory', story: current };
-            document.getElementById('confirm-modal-title').textContent = 'حَذْفُ النَّصِّ الحَالِي';
-            document.getElementById('confirm-modal-desc').textContent = `هَلْ تُرِيدُ حَذْفَ نَصِّ «${current.title}» لَدَيْكَ وَلَدَى جَمِيعِ الطُّلَّابِ؟`;
+            document.getElementById('confirm-modal-title').textContent = `حَذْفُ نَصِّ «${story.title}»؟`;
+            document.getElementById('confirm-modal-desc').textContent = 'سَيُحْذَفُ هَذَا النَّصُّ نِهَائِيًّا مِنْ حِسَابِكَ وَمِنْ جَمِيعِ أَجْهِزَةِ الطُّلَّابِ.';
+            pendingConfirmAction = async () => {
+                state.deletedStoryIds = Array.from(new Set([...(state.deletedStoryIds || []), story.id]));
+                state.deletedDefaultKeys = Array.from(new Set([...(state.deletedDefaultKeys || []), story.id]));
+                state.sharedTeacherStories = (state.sharedTeacherStories || []).filter(s => s.id !== story.id);
+                state.currentStoryIndex = 0;
+                renderStoryPills();
+                loadCurrentStory();
+                await syncTeacherChangesEverywhere(true);
+            };
             document.getElementById('confirm-modal').classList.remove('hidden');
         }
 
         function requestRestoreDefaults() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
-            pendingConfirmAction = { type: 'restoreDefaults' };
-            document.getElementById('confirm-modal-title').textContent = 'اسْتِعَادَةُ النُّصُوصِ الِافْتِرَاضِيَّةِ';
-            document.getElementById('confirm-modal-desc').textContent = 'سَيَتِمُّ اسْتِرْجَاعُ جَمِيعِ نُصُوصِ المَنْهَجِ المَحْذُوفَةِ وَمُزَامَنَتُهَا لِلطُّلَّابِ.';
+            document.getElementById('confirm-modal-title').textContent = 'اسْتِعَادَةُ جَمِيعِ النُّصُوصِ الأَسَاسِيَّةِ؟';
+            document.getElementById('confirm-modal-desc').textContent = 'سَتَعُودُ جَمِيعُ نُصُوصِ المَنْهَجِ الِافْتِرَاضِيَّةِ مَعَ الإِبْقَاءِ عَلَى نُصُوصِكَ المُضَافَةِ.';
+            pendingConfirmAction = async () => {
+                state.deletedDefaultKeys = [];
+                state.deletedStoryIds = (state.deletedStoryIds || []).filter(id => String(id).startsWith('custom_'));
+                renderStoryPills();
+                loadCurrentStory();
+                await syncTeacherChangesEverywhere(true);
+            };
             document.getElementById('confirm-modal').classList.remove('hidden');
         }
 
         async function executeConfirmedAction() {
-            if (!state.isTeacherUnlocked || !pendingConfirmAction) return;
-            const action = pendingConfirmAction;
-            pendingConfirmAction = null;
             closeModal('confirm-modal');
+            if (typeof pendingConfirmAction === 'function') {
+                const fn = pendingConfirmAction;
+                pendingConfirmAction = null;
+                await fn();
+            }
+        }
 
-            if (action.type === 'deleteStory' && action.story) {
-                const stId = action.story.id;
-                if (!Array.isArray(state.deletedStoryIds)) state.deletedStoryIds = [];
-                if (stId && !state.deletedStoryIds.includes(stId)) {
-                    state.deletedStoryIds.push(stId);
+        async function removeAllDuplicatesNow() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+
+            let removedCount = 0;
+
+            // 1) إزالة النصوص المكررة بنفس العنوان أو المحتوى داخل كل صف
+            const seenStorySigs = new Set();
+            for (let g = 1; g <= 6; g++) {
+                const deletedSet = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
+                (curriculumData[g]?.stories || []).forEach(s => {
+                    if (!deletedSet.has(s.id)) {
+                        seenStorySigs.add(getStoryContentSignature(s));
+                    }
+                });
+            }
+
+            const uniqueCustomStories = [];
+            for (const st of (state.sharedTeacherStories || [])) {
+                const sig = getStoryContentSignature(st);
+                if (seenStorySigs.has(sig)) {
+                    removedCount++;
+                    state.deletedStoryIds = Array.from(new Set([...(state.deletedStoryIds || []), st.id]));
+                } else {
+                    seenStorySigs.add(sig);
+                    uniqueCustomStories.push(st);
                 }
-                state.sharedTeacherStories = (state.sharedTeacherStories || []).filter(s => s.id !== stId);
-                if (!String(stId).startsWith('custom_') && !state.deletedDefaultKeys.includes(stId)) {
-                    state.deletedDefaultKeys.push(stId);
+            }
+            state.sharedTeacherStories = uniqueCustomStories;
+
+            // 2) إزالة الطلبة المكررين بنفس الاسم والصف
+            const seenStuSigs = new Set();
+            const uniqueStudents = [];
+            for (const stu of (state.studentsList || [])) {
+                if (!isRealStudent(stu)) continue;
+                const sig = getStudentContentSignature(stu);
+                if (seenStuSigs.has(sig)) {
+                    removedCount++;
+                    state.deletedStudentIds = Array.from(new Set([...(state.deletedStudentIds || []), stu.id]));
+                } else {
+                    seenStuSigs.add(sig);
+                    uniqueStudents.push(stu);
                 }
-                state.currentStoryIndex = 0;
-                renderStoryPills();
-                loadCurrentStory();
+            }
+            state.studentsList = uniqueStudents;
+
+            state.currentStoryIndex = 0;
+            renderStoryPills();
+            loadCurrentStory();
+
+            if (removedCount > 0) {
+                playSuccessFanfare();
+                showLiveSyncToast(`🧹 تَمَّ حَذْفُ (${removedCount}) عُنْصُرٍ مُكَرَّرٍ نِهَائِيًّا وَجَارِي مُزَامَنَةُ التَّنْظِيفِ لِلْجَمِيعِ...`);
                 await syncTeacherChangesEverywhere(true);
-            } else if (action.type === 'restoreDefaults') {
-                const defaultIds = new Set(Object.values(curriculumData).flatMap(g => (g.stories || []).map(s => s.id)));
-                state.deletedDefaultKeys = [];
-                state.deletedStoryIds = (state.deletedStoryIds || []).filter(id => !defaultIds.has(id));
-                state.currentStoryIndex = 0;
-                renderStoryPills();
-                loadCurrentStory();
-                await syncTeacherChangesEverywhere(true);
+            } else {
+                showLiveSyncToast('✨ لَا تُوجَدُ أَيُّ عَنَاصِرَ مُكَرَّرَةٍ حَالِيًّا!');
+            }
+        }
+
+        // ==================== محرك القراءة السريعة (الوميض أولاً + التتبع المضيء + ملء الشاشة) ====================
+        function loadCurrentStory() {
+            stopReadingTimer();
+            const stories = getStoriesForGrade(state.currentGrade);
+            const story = stories[state.currentStoryIndex] || stories[0];
+
+            const titleEl = document.getElementById('current-story-title');
+            const fsTitleEl = document.getElementById('fs-story-title');
+            const tagEl = document.getElementById('current-story-tag');
+            const wordCountEl = document.getElementById('word-count-label');
+            const estTimeEl = document.getElementById('est-time-label');
+            const highlightBox = document.getElementById('highlight-display');
+            const fsHighlightBox = document.getElementById('fs-highlight-display');
+            const rsvpBox = document.getElementById('rsvp-word-box');
+            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+
+            if (!story) {
+                state.words = [];
+                if (titleEl) titleEl.textContent = 'لَا يُوجَدُ نَصٌّ';
+                return;
+            }
+
+            state.words = story.text.trim().split(/\s+/).filter(Boolean);
+            state.currentWordIndex = 0;
+
+            if (titleEl) titleEl.textContent = story.title;
+            if (fsTitleEl) fsTitleEl.textContent = story.title;
+            if (tagEl) tagEl.textContent = story.tag || 'لُغَتِي';
+            if (wordCountEl) wordCountEl.textContent = state.words.length;
+            if (estTimeEl) {
+                const secs = Math.max(1, Math.round((state.words.length / Math.max(10, state.wpm)) * 60));
+                estTimeEl.textContent = secs;
+            }
+
+            const wordsHtml = state.words
+                .map((w, idx) => `<span class="arabic-word" data-idx="${idx}">${w}</span>`)
+                .join(' ');
+            if (highlightBox) highlightBox.innerHTML = wordsHtml;
+            if (fsHighlightBox) fsHighlightBox.innerHTML = wordsHtml;
+
+            if (rsvpBox) rsvpBox.textContent = state.words[0] || 'اسْتَعِدَّ';
+            if (fsRsvpBox) fsRsvpBox.textContent = state.words[0] || 'اسْتَعِدَّ';
+
+            updateProgressBars(0);
+            updatePlayPauseButtonsUI();
+        }
+
+        function setSpeed(newWpm, withSound = true) {
+            const clamped = Math.max(10, Math.min(175, Number(newWpm) || 10));
+            state.wpm = clamped;
+            if (withSound) playClickSound();
+
+            const slider = document.getElementById('wpm-slider');
+            if (slider) slider.value = String(clamped);
+
+            const labelText = clamped <= 15
+                ? `${clamped} كَلِمَةً / دَقِيقَةً (مُبْتَدِئٌ 🌱)`
+                : `${clamped} كَلِمَةً / دَقِيقَةً`;
+            const badge = document.getElementById('wpm-badge');
+            if (badge) badge.textContent = labelText;
+
+            const fsBadge = document.getElementById('fs-wpm-badge');
+            if (fsBadge) fsBadge.textContent = `${clamped} ك/د`;
+
+            const estTimeEl = document.getElementById('est-time-label');
+            if (estTimeEl && state.words.length > 0) {
+                estTimeEl.textContent = Math.max(1, Math.round((state.words.length / clamped) * 60));
+            }
+
+            document.querySelectorAll('.speed-preset-btn').forEach(btn => {
+                const btnWpm = Number(btn.getAttribute('data-wpm'));
+                if (btnWpm === clamped) {
+                    btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-blue-900 text-amber-300 border-blue-950 shadow-xs';
+                } else {
+                    btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-slate-50 hover:bg-blue-50 text-slate-700 border-slate-200';
+                }
+            });
+
+            if (state.isPlaying) {
+                restartReadingInterval();
+            }
+        }
+
+        function adjustSpeedBy(delta) {
+            setSpeed(state.wpm + delta, true);
+        }
+
+        function setReadingMode(mode, withSound = true) {
+            state.mode = mode === 'highlight' ? 'highlight' : 'rsvp';
+            if (withSound) playClickSound();
+
+            const rsvpDisp = document.getElementById('rsvp-display');
+            const highDisp = document.getElementById('highlight-display');
+            const rsvpBtn = document.getElementById('mode-rsvp-btn');
+            const highBtn = document.getElementById('mode-highlight-btn');
+
+            const fsRsvpDisp = document.getElementById('fs-rsvp-display');
+            const fsHighDisp = document.getElementById('fs-highlight-display');
+            const fsRsvpBtn = document.getElementById('fs-mode-rsvp-btn');
+            const fsHighBtn = document.getElementById('fs-mode-highlight-btn');
+
+            if (state.mode === 'rsvp') {
+                rsvpDisp.classList.remove('hidden');
+                highDisp.classList.add('hidden');
+                rsvpBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs';
+                highBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+
+                fsRsvpDisp.classList.remove('hidden');
+                fsHighDisp.classList.add('hidden');
+                fsRsvpBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300';
+                fsHighBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300';
+            } else {
+                rsvpDisp.classList.add('hidden');
+                highDisp.classList.remove('hidden');
+                highBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs';
+                rsvpBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+
+                fsRsvpDisp.classList.add('hidden');
+                fsHighDisp.classList.remove('hidden');
+                fsHighBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300';
+                fsRsvpBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300';
+            }
+            highlightWordAtIndex(state.currentWordIndex);
+        }
+
+        function highlightWordAtIndex(idx) {
+            if (!state.words.length) return;
+            const safeIdx = Math.max(0, Math.min(state.words.length - 1, idx));
+            const word = state.words[safeIdx];
+
+            const rsvpBox = document.getElementById('rsvp-word-box');
+            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+            if (rsvpBox) rsvpBox.textContent = word;
+            if (fsRsvpBox) fsRsvpBox.textContent = word;
+
+            document.querySelectorAll('#highlight-display .arabic-word, #fs-highlight-display .arabic-word').forEach(el => {
+                const wIdx = Number(el.getAttribute('data-idx'));
+                el.classList.remove('active-word', 'read-word');
+                if (wIdx === safeIdx) {
+                    el.classList.add('active-word');
+                } else if (wIdx < safeIdx) {
+                    el.classList.add('read-word');
+                }
+            });
+
+            const pct = Math.round(((safeIdx + 1) / state.words.length) * 100);
+            updateProgressBars(pct);
+        }
+
+        function updateProgressBars(pct) {
+            const p1 = document.getElementById('reading-progress-bar');
+            const p2 = document.getElementById('fs-reading-progress-bar');
+            if (p1) p1.style.width = `${pct}%`;
+            if (p2) p2.style.width = `${pct}%`;
+        }
+
+        function updatePlayPauseButtonsUI() {
+            const btn1 = document.getElementById('play-pause-btn');
+            const btn2 = document.getElementById('fs-play-pause-btn');
+            if (state.isPlaying) {
+                if (btn1) {
+                    btn1.textContent = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
+                    btn1.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                }
+                if (btn2) {
+                    btn2.textContent = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
+                    btn2.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
+                }
+            } else {
+                const label = state.currentWordIndex > 0 && state.currentWordIndex < state.words.length
+                    ? '▶️ مُتَابَعَةُ القِرَاءَةِ'
+                    : '▶️ ابْدَأِ القِرَاءَةَ';
+                if (btn1) {
+                    btn1.textContent = label;
+                    btn1.className = 'bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                }
+                if (btn2) {
+                    btn2.textContent = label;
+                    btn2.className = 'bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
+                }
+            }
+        }
+
+        function stopReadingTimer() {
+            if (state.timerId) {
+                clearInterval(state.timerId);
+                state.timerId = null;
+            }
+            state.isPlaying = false;
+            updatePlayPauseButtonsUI();
+        }
+
+        function restartReadingInterval() {
+            if (state.timerId) clearInterval(state.timerId);
+            const intervalMs = Math.max(150, Math.round(60000 / Math.max(10, state.wpm)));
+            state.timerId = setInterval(() => {
+                state.currentWordIndex++;
+                if (state.currentWordIndex >= state.words.length) {
+                    stopReadingTimer();
+                    playSuccessFanfare();
+                    const rsvpBox = document.getElementById('rsvp-word-box');
+                    const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+                    if (rsvpBox) rsvpBox.textContent = 'أَحْسَنْتَ! 🌟';
+                    if (fsRsvpBox) fsRsvpBox.textContent = 'أَحْسَنْتَ! 🌟';
+                    return;
+                }
+                highlightWordAtIndex(state.currentWordIndex);
+            }, intervalMs);
+        }
+
+        function togglePlayPause(autoEnterFullscreen = false) {
+            playClickSound();
+            if (!state.words.length) return;
+
+            if (state.isPlaying) {
+                stopReadingTimer();
+                return;
+            }
+
+            if (state.currentWordIndex >= state.words.length) {
+                state.currentWordIndex = 0;
+            }
+
+            if (autoEnterFullscreen && !state.isFullscreenReading) {
+                openFullscreenReading();
+            }
+
+            state.isPlaying = true;
+            updatePlayPauseButtonsUI();
+            highlightWordAtIndex(state.currentWordIndex);
+            restartReadingInterval();
+        }
+
+        function resetReading() {
+            playClickSound();
+            stopReadingTimer();
+            state.currentWordIndex = 0;
+            const rsvpBox = document.getElementById('rsvp-word-box');
+            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+            if (rsvpBox) rsvpBox.textContent = state.words[0] || 'اسْتَعِدَّ';
+            if (fsRsvpBox) fsRsvpBox.textContent = state.words[0] || 'اسْتَعِدَّ';
+            document.querySelectorAll('#highlight-display .arabic-word, #fs-highlight-display .arabic-word').forEach(el => {
+                el.classList.remove('active-word', 'read-word');
+            });
+            updateProgressBars(0);
+            updatePlayPauseButtonsUI();
+        }
+
+        function openFullscreenReading() {
+            playClickSound();
+            state.isFullscreenReading = true;
+            const overlay = document.getElementById('fullscreen-reading-overlay');
+            if (overlay) overlay.classList.remove('hidden');
+            try {
+                if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            } catch (e) {}
+            updatePlayPauseButtonsUI();
+        }
+
+        function exitFullscreenReading(stopPlayback = true) {
+            state.isFullscreenReading = false;
+            const overlay = document.getElementById('fullscreen-reading-overlay');
+            if (overlay) overlay.classList.add('hidden');
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            } catch (e) {}
+            if (stopPlayback) {
+                stopReadingTimer();
             }
         }
 
@@ -3707,10 +3770,8 @@
                 updateSyncCounterBadge();
                 document.getElementById('star-count').textContent = state.stars;
 
-                setTimeout(() => {
-                    pullAllCloudUpdates(false);
-                    startRealtimeCloudListener();
-                }, 400);
+                pullAllCloudUpdates(false);
+                startRealtimeCloudListener();
             } catch (e) {}
         }
 
