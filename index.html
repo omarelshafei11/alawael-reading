@@ -88,7 +88,6 @@
             box-shadow: 0 2px 6px rgba(30, 58, 138, 0.35);
         }
 
-        /* إخفاء شريط التمرير الأفقي مع السماح بالتمرير */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -105,6 +104,11 @@
     <!-- ===================================================================== -->
     <div id="student-login-gate" class="fixed inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div id="student-login-card" class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl border border-blue-200/40 text-center animate-pop my-auto">
+            <!-- إشعار وصول تحديثات جديدة من المعلم (يظهر تلقائياً عند فتح رابط التحديث) -->
+            <div id="student-sync-received-banner" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold px-3 py-2 rounded-xl mb-3 animate-pop">
+                ✅ تَمَّ اسْتِلَامُ تَحْدِيثَاتِ النُّصُوصِ وَالأَرْقَامِ السِّرِّيَّةِ مِنَ المُعَلِّمِ بِنَجَاحٍ!
+            </div>
+
             <!-- أيقونة التطبيق القابلة للتخصيص -->
             <div class="relative w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3">
                 <img id="login-app-icon" src="" alt="شعار الأوائل" class="w-full h-full rounded-2xl object-cover shadow-lg border-2 border-amber-300 bg-blue-900">
@@ -130,9 +134,7 @@
             <!-- اختيار الصف الدراسي في شاشة الدخول -->
             <div class="mb-3">
                 <div class="text-xs font-bold text-slate-500 mb-1.5">اخْتَرْ صَفَّكَ الدِّرَاسِيَّ:</div>
-                <div id="login-grades-grid" class="grid grid-cols-3 gap-1.5">
-                    <!-- يتم توليد أزرار الصفوف الستة تلقائياً -->
-                </div>
+                <div id="login-grades-grid" class="grid grid-cols-3 gap-1.5"></div>
             </div>
 
             <!-- حقل إدخال الرقم السري للطالب -->
@@ -192,7 +194,7 @@
                         <h1 class="font-bold text-sm sm:text-lg md:text-xl text-slate-900 leading-tight">
                             الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ لِلْقِرَاءَةِ السَّرِيعَةِ
                         </h1>
-                        <span id="sync-status-dot" title="حالة الحفظ والمزامنة" class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+                        <span id="sync-status-dot" title="حالة المزامنة" class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0"></span>
                     </div>
                     <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">
                         المَرْحَلَةُ الِابْتِدَائِيَّةُ (مِنَ الأَوَّلِ إِلَى السَّادِسِ) • بِخَطِّ النَّسْخِ
@@ -238,20 +240,25 @@
 
         <!-- شريط وضع المعلم النشط (يظهر فقط عند فتح وضع المعلم برمز ١٩٥٢) -->
         <div id="teacher-active-banner" class="hidden bg-amber-50 border-t border-amber-200">
-            <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-amber-950 font-bold text-xs sm:text-sm">
                     <span class="text-base">👨‍🏫</span>
-                    <span>وَضْعُ المُعَلِّمِ مُفَعَّلٌ — تَحَكَّمْ بِالنُّصُوصِ وَالأَرْقَامِ السِّرِّيَّةِ لِلصُّفُوفِ</span>
+                    <span>وَضْعُ المُعَلِّمِ مُفَعَّلٌ</span>
+                    <span id="cloud-badge-label" class="text-[11px] bg-white border border-amber-300 text-amber-900 px-2 py-0.5 rounded-full">حِفْظٌ مَحَلِّيٌّ</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button onclick="openCustomTextModal()" class="text-xs sm:text-sm font-bold bg-blue-900 hover:bg-blue-800 text-white px-3 py-1.5 rounded-xl transition active:scale-95">
                         ➕ إِضَافَةُ نَصٍّ
                     </button>
-                    <button onclick="openInstallAppModal()" class="text-xs sm:text-sm font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl transition active:scale-95">
-                        🖼️ صُورَةُ التَّطْبِيقِ
-                    </button>
                     <button onclick="openStudentPinSettingsModal()" class="text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 px-3 py-1.5 rounded-xl transition active:scale-95">
                         🔑 أَرْقَامُ الصُّفُوفِ السِّرِّيَّةُ
+                    </button>
+                    <button onclick="openPublishUpdatesModal()" class="text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1">
+                        <span>☁️</span>
+                        <span>المَزَامَنَةُ التِّلْقَائِيَّةُ لِلطُّلَّابِ</span>
+                    </button>
+                    <button onclick="openInstallAppModal()" class="text-xs sm:text-sm font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl transition active:scale-95">
+                        🖼️ صُورَةُ التَّطْبِيقِ
                     </button>
                     <button onclick="restoreDefaultStories()" class="text-xs sm:text-sm font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl transition active:scale-95">
                         🔄 اسْتِعَادَةُ الِافْتِرَاضِيِّ
@@ -261,6 +268,10 @@
                     </button>
                 </div>
             </div>
+        </div>
+
+        <!-- شريط تنبيه المزامنة الحية (يظهر تلقائياً عند وصول تحديث من المعلم أو إرسال تحديث) -->
+        <div id="live-sync-toast" class="hidden bg-emerald-600 text-white text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm transition-all">
         </div>
     </header>
 
@@ -281,9 +292,7 @@
                 </span>
             </div>
 
-            <div id="grades-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
-                <!-- يتم توليد أزرار الصفوف تلقائياً عبر الجافاسكربت -->
-            </div>
+            <div id="grades-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
         </section>
 
         <!-- 2. شريط اختيار النص أو القصة -->
@@ -301,16 +310,12 @@
                 </button>
             </div>
 
-            <div id="stories-list" class="flex flex-wrap gap-2.5">
-                <!-- يتم توليد أزرار النصوص لكل صف تلقائياً -->
-            </div>
+            <div id="stories-list" class="flex flex-wrap gap-2.5"></div>
         </section>
 
-        <!-- 3. منصة القراءة السريعة التفاعلية (العنصر المحوري) -->
+        <!-- 3. منصة القراءة السريعة التفاعلية -->
         <section class="bg-white rounded-3xl shadow-md border-2 border-slate-200/90 overflow-hidden">
-            <!-- شريط أدوات العرض العلوي -->
             <div class="bg-slate-50/90 border-b border-slate-200/80 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-                <!-- وضع القراءة -->
                 <div class="flex items-center bg-slate-200/80 p-1 rounded-2xl">
                     <button id="mode-rsvp" onclick="setReadingMode('rsvp')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-blue-900 shadow-xs transition">
                         ⚡ الوَمِيضُ السَّرِيعُ
@@ -320,7 +325,6 @@
                     </button>
                 </div>
 
-                <!-- عدد الكلمات في كل ومضة وحجم الخط -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <div id="chunk-control" class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl px-2.5 py-1">
                         <span class="text-xs font-bold text-slate-500">الكَلِمَاتُ:</span>
@@ -338,7 +342,6 @@
 
             <!-- شاشة العرض بخط النسخ -->
             <div id="reader-stage" class="relative min-h-[260px] sm:min-h-[310px] flex flex-col items-center justify-center p-6 sm:p-10 bg-gradient-to-b from-white to-slate-50/70 select-none">
-                <!-- مؤشرات التركيز البصري لوضع الوميض -->
                 <div id="rsvp-guides" class="w-full max-w-xl flex flex-col items-center">
                     <div class="w-full flex justify-center mb-3">
                         <div class="w-0.5 h-3.5 bg-blue-400 rounded-full"></div>
@@ -353,23 +356,19 @@
                     </div>
                 </div>
 
-                <!-- شاشة وضع التتبع المضيء للفقرة كاملة -->
                 <div id="highlight-display" class="hidden w-full max-w-3xl font-naskh text-2xl sm:text-3xl md:text-4xl text-right text-slate-800 max-h-[340px] overflow-y-auto p-3 sm:p-4 rounded-2xl bg-amber-50/40 border border-amber-200/60">
                 </div>
 
-                <!-- طبقة العد التنازلي 3 - 2 - 1 -->
                 <div id="countdown-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-xs flex flex-col items-center justify-center z-10">
                     <span class="text-sm sm:text-base font-bold text-blue-800 mb-2">اسْتَعِدَّ...</span>
                     <div id="countdown-number" class="font-bold text-7xl sm:text-8xl text-blue-900 animate-bounce">3</div>
                 </div>
             </div>
 
-            <!-- شريط التقدم -->
             <div class="bg-slate-100 h-2.5 w-full overflow-hidden">
                 <div id="progress-bar" class="bg-gradient-to-l from-blue-900 via-blue-700 to-amber-500 h-full w-0 transition-all duration-150"></div>
             </div>
 
-            <!-- أزرار التحكم بالتشغيل -->
             <div class="px-4 sm:px-6 py-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs sm:text-sm font-bold text-slate-500">
                     الكَلِمَةُ: <span id="word-counter" class="text-blue-900">0 / 0</span>
@@ -409,7 +408,6 @@
                 </div>
             </div>
 
-            <!-- أزرار السرعات الجاهزة (٣٠، ٦٠، ٩٠، ١٢٠، ١٥٠، ١٧٥) -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-5">
                 <button onclick="setSpeed(30)" id="preset-30" class="speed-preset-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-slate-50/70 transition flex flex-col items-center gap-1 active:scale-95">
                     <span class="text-2xl sm:text-3xl">🐢</span>
@@ -448,7 +446,6 @@
                 </button>
             </div>
 
-            <!-- شريط التمرير للتحكم الدقيق بالسرعة -->
             <div class="flex items-center gap-4 px-2">
                 <span class="text-xs font-bold text-slate-500">أَبْطَأُ (٢٠)</span>
                 <input type="range" id="speed-slider" min="20" max="180" step="5" value="30" oninput="setSpeed(this.value)" class="flex-1">
@@ -462,6 +459,121 @@
     <footer class="text-center py-4 text-xs sm:text-sm text-slate-500 border-t border-slate-200/70 bg-white mt-auto">
         الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ لِلْقِرَاءَةِ السَّرِيعَةِ • تَطْوِيرُ مَهَارَاتِ الفَهْمِ وَالِاسْتِيعَابِ بِخَطِّ النَّسْخِ
     </footer>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة إرسال ومزامنة التحديثات لجوالات الطلاب (للمعلم فقط)             -->
+    <!-- ===================================================================== -->
+    <div id="publish-updates-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 animate-pop my-auto">
+            <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl">
+                        ☁️
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg sm:text-xl text-slate-900">المَزَامَنَةُ اليَوْمِيَّةُ التِّلْقَائِيَّةُ لِلطُّلَّابِ</h3>
+                        <p class="text-xs text-slate-500">تَظْهَرُ تَعْدِيلَاتُكَ فَوْرًا عَلَى جَمِيعِ أَجْهِزَةِ الطُّلَّابِ (جَوَّال / لَاب تُوب)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePublishUpdatesModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <!-- ملخص التعديلات الحالية -->
+            <div id="publish-summary-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 mb-3.5 text-xs text-slate-700 space-y-1">
+                <!-- يُملأ تلقائياً -->
+            </div>
+
+            <!-- الطريقة ١ (الأساسية): الربط التلقائي اليومي المباشر مع مستودع GitHub -->
+            <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-4 mb-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-bold text-sm sm:text-base text-emerald-950">١. المَزَامَنَةُ التِّلْقَائِيَّةُ المُبَاشِرَةُ (تُعَدُّ مَرَّةً وَاحِدَةً)</span>
+                    <span id="gh-sync-badge" class="text-[11px] font-bold bg-amber-500 text-white px-2.5 py-0.5 rounded-full">غَيْرُ مَرْبُوطٍ</span>
+                </div>
+                <p class="text-xs text-emerald-900 leading-relaxed mb-2.5">
+                    بَعْدَ وَضْعِ مِفْتَاحِ الرَّبْطِ مَرَّةً وَاحِدَةً فِي جِهَازِكَ؛ أَيُّ نَصٍّ تُضِيفُهُ أَوْ تَحْذِفُهُ أَوْ رَقْمٍ سِرِّيٍّ تُغَيِّرُهُ سَيَصِلُ <strong>تِلْقَائِيًّا</strong> إِلَى جَوَّالَاتِ وَأَجْهِزَةِ جَمِيعِ الطُّلَّابِ دُونَ أَنْ تَرْفَعَ أَيَّ مَلَفٍّ يَدَوِيًّا!
+                </p>
+
+                <div class="space-y-2 mb-2.5">
+                    <div class="grid grid-cols-2 gap-2" dir="ltr">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-0.5 text-left">GitHub Username</label>
+                            <input type="text" id="gh-owner-input" value="omarelshafei11" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-0.5 text-left">Repository Name</label>
+                            <input type="text" id="gh-repo-input" value="alawael-reading" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-emerald-950 mb-0.5">مِفْتَاحُ الرَّبْطِ السِّرِّيُّ لِلْمُعَلِّمِ (GitHub Token — يُحْفَظُ فِي جِهَازِكَ فَقَطْ):</label>
+                        <input type="password" id="gh-token-input" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-emerald-300 focus:border-emerald-700 focus:outline-none text-xs font-mono bg-white">
+                    </div>
+                </div>
+
+                <details class="text-[11px] text-slate-700 bg-white/80 rounded-xl p-2.5 border border-emerald-200 mb-3">
+                    <summary class="font-bold text-emerald-900 cursor-pointer">❓ كَيْفَ أَحْصُلُ عَلَى مِفْتَاحِ الرَّبْطِ فِي ٣٠ ثَانِيَةً؟</summary>
+                    <ol class="list-decimal list-inside space-y-1 mt-1.5 leading-relaxed">
+                        <li>افْتَحْ الرَّابِطَ: <a href="https://github.com/settings/tokens/new?description=AlawaelSync&scopes=repo" target="_blank" rel="noopener" class="text-blue-700 underline font-bold" dir="ltr">github.com/settings/tokens/new</a></li>
+                        <li>فِي خَانَةِ <strong>Expiration</strong> اخْتَرْ <strong>No expiration</strong> (لِيَعْمَلَ دَائِمًا).</li>
+                        <li>تَأَكَّدْ مِنْ وُجُودِ عَلَامَةِ الصَّحِّ عَلَى <strong>repo</strong> ثُمَّ اضْغَطْ <strong>Generate token</strong>.</li>
+                        <li>انْسَخِ الرَّمْزَ الأَخْضَرَ الَّذِي يَظْهَرُ لَكَ وَالْصِقْهُ فِي الخَانَةِ أَعْلَاهُ.</li>
+                    </ol>
+                </details>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="saveAndActivateGitHubSync()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-xs transition active:scale-95">
+                        ✅ حِفْظٌ وَمُزَامَنَةٌ فَوْرِيَّةٌ الآنَ
+                    </button>
+                    <button type="button" onclick="manualPushNow()" class="bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition active:scale-95">
+                        🔄 مُزَامَنَةٌ الآنَ
+                    </button>
+                </div>
+            </div>
+
+            <!-- الطريقة ٢: رابط التحديث السريع عبر واتساب (بديل فوري) -->
+            <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 mb-3">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-bold text-xs sm:text-sm text-blue-950">٢. مُشَارَكَةُ رَابِطِ التَّحْدِيثِ السَّرِيعِ (وَاتْسَاب / تِيلِيجْرَام)</span>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-2">
+                    <button type="button" onclick="copyInstantStudentSyncLink()" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold text-xs py-2 px-3 rounded-xl transition active:scale-95">
+                        📋 نَسْخُ رَابِطِ التَّحْدِيثِ
+                    </button>
+                    <button type="button" onclick="shareInstantStudentSyncLink()" class="bg-white hover:bg-blue-100 text-blue-900 border border-blue-300 font-bold text-xs py-2 px-3 rounded-xl transition active:scale-95">
+                        📲 مُشَارَكَةٌ
+                    </button>
+                    <button type="button" onclick="downloadEmbeddedIndexHtml()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded-xl transition active:scale-95">
+                        💾 تَنْزِيلُ index.html
+                    </button>
+                </div>
+            </div>
+
+            <!-- الطريقة ٣: ربط المزامنة السحابية التلقائية (Firebase) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 mb-3">
+                <button type="button" onclick="toggleCloudConfigPanel()" class="w-full flex items-center justify-between text-right font-bold text-xs text-slate-700">
+                    <span>🔥 ٣. خِيَارٌ إِضَافِيٌّ: رَبْطُ Firebase</span>
+                    <span id="cloud-panel-arrow" class="text-slate-500">▼</span>
+                </button>
+                <div id="cloud-config-panel" class="hidden mt-2.5 pt-2.5 border-t border-slate-200 space-y-2">
+                    <textarea id="firebase-config-textarea" rows="2" dir="ltr" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full p-2 rounded-xl border border-slate-300 text-xs font-mono bg-white"></textarea>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="saveCustomFirebaseConfig()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-1.5 rounded-xl transition">
+                            حِفْظُ Firebase ✓
+                        </button>
+                        <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-1.5 rounded-xl transition">
+                            إِلْغَاءٌ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="publish-feedback-msg" class="hidden text-center text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 py-2.5 px-3 rounded-xl mb-3"></p>
+
+            <button type="button" onclick="closePublishUpdatesModal()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 rounded-2xl transition">
+                إِغْلَاقٌ
+            </button>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- نافذة تثبيت التطبيق وتغيير الصورة (تغيير الصورة للمعلم فقط)          -->
@@ -519,7 +631,7 @@
                 </div>
             </div>
 
-            <!-- زر التثبيت المباشر (يظهر تلقائياً في متصفحات Chrome / Edge / Android) -->
+            <!-- زر التثبيت المباشر -->
             <div id="direct-pwa-install-box" class="hidden mb-3">
                 <button type="button" onclick="triggerNativePwaInstall()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-3 rounded-2xl shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
                     <span>⬇️</span>
@@ -560,7 +672,6 @@
                 </p>
             </div>
 
-            <!-- لوحة أرقام لمسية للمعلم -->
             <div class="grid grid-cols-3 gap-2 mb-4" dir="ltr">
                 <button type="button" onclick="appendPinDigit('1')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">١</button>
                 <button type="button" onclick="appendPinDigit('2')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٢</button>
@@ -605,7 +716,6 @@
                 <button type="button" onclick="closeStudentPinSettingsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
             </div>
 
-            <!-- أزرار مساعدة سريعة للمعلم -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <button type="button" onclick="generateAllRandomGradePins()" class="text-xs font-bold text-indigo-800 hover:bg-indigo-100 bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-200 transition active:scale-95">
                     🎲 تَوْلِيدُ أَرْقَامٍ عَشْوَائِيَّةٍ لِجَمِيعِ الصُّفُوفِ
@@ -615,10 +725,7 @@
                 </button>
             </div>
 
-            <!-- قائمة الصفوف الستة مع حقل الرقم السري لكل صف -->
-            <div id="grade-pins-editor-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
-                <!-- يتم توليد حقول الصفوف الستة تلقائياً -->
-            </div>
+            <div id="grade-pins-editor-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3"></div>
 
             <p id="new-student-pin-error" class="hidden text-rose-600 text-xs font-bold mb-2 text-center">
                 ⚠️ يَجِبُ أَنْ يَكُونَ الرَّقْمُ السِّرِّيُّ لِكُلِّ صَفٍّ مَكَوَّنًا مِنْ ٤ إِلَى ٦ أَرْقَامٍ فَقَطْ.
@@ -656,7 +763,6 @@
                 </p>
             </div>
 
-            <!-- لوحة أرقام لمسية -->
             <div class="grid grid-cols-3 gap-2 mb-4" dir="ltr">
                 <button type="button" onclick="appendGradeUnlockDigit('1')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">١</button>
                 <button type="button" onclick="appendGradeUnlockDigit('2')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg text-slate-800 transition">٢</button>
@@ -734,7 +840,7 @@
 
                 <div class="flex gap-3 pt-1">
                     <button onclick="saveCustomText()" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-3 rounded-2xl shadow-md transition active:scale-95">
-                        حِفْظُ النَّصِّ وَتَعْمِيمُهُ ✓
+                        حِفْظُ النَّصِّ ✓
                     </button>
                     <button onclick="closeCustomTextModal()" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition">
                         إِلْغَاءٌ
@@ -791,7 +897,14 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- المنطق البرمجي الرئيسي للتطبيق (سريع ومستقل ويعمل فوراً)               -->
+    <!-- بيانات المعلم المدمجة (تتحدث تلقائياً عند تصدير نسخة لرفعها على GitHub) -->
+    <!-- ===================================================================== -->
+    <script>
+        window.EMBEDDED_TEACHER_DATA = /*__EMBEDDED_DATA_START__*/null/*__EMBEDDED_DATA_END__*/;
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- المنطق البرمجي الرئيسي للتطبيق                                         -->
     <!-- ===================================================================== -->
     <script>
         // =====================================================================
@@ -925,11 +1038,13 @@
             if (!state.isTeacherUnlocked) return;
             playClickSound();
             state.iconConfig = { mode: 'preset', presetId: presetKey, customDataUrl: null };
+            state.lastUpdated = Date.now();
             applyAppIcon(createPresetIconDataUrl(presetKey));
             saveLocalState();
             if (window.cloudActions) {
-                window.cloudActions.saveGlobalConfig({ iconConfig: state.iconConfig });
+                window.cloudActions.saveGlobalConfig({ iconConfig: state.iconConfig, updatedAt: state.lastUpdated });
             }
+            triggerAutoSyncIfConfigured();
         }
 
         function handleCustomIconUpload(event) {
@@ -941,21 +1056,23 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    canvas.width = 192;
-                    canvas.height = 192;
+                    canvas.width = 128;
+                    canvas.height = 128;
                     const ctx = canvas.getContext('2d');
                     const minDim = Math.min(img.width, img.height);
                     const sx = (img.width - minDim) / 2;
                     const sy = (img.height - minDim) / 2;
-                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 192, 192);
-                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, 128, 128);
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.78);
 
                     state.iconConfig = { mode: 'custom', presetId: 'royal', customDataUrl: compressedUrl };
+                    state.lastUpdated = Date.now();
                     applyAppIcon(compressedUrl);
                     saveLocalState();
                     if (window.cloudActions) {
-                        window.cloudActions.saveGlobalConfig({ iconConfig: state.iconConfig });
+                        window.cloudActions.saveGlobalConfig({ iconConfig: state.iconConfig, updatedAt: state.lastUpdated });
                     }
+                    triggerAutoSyncIfConfigured();
                 };
                 img.src = e.target.result;
             };
@@ -1350,9 +1467,11 @@
         };
 
         // =====================================================================
-        // 3. حالة التطبيق والتخزين المحلي والسحابي
+        // 3. حالة التطبيق والتخزين المحلي والسحابي وتبادل التحديثات
         // =====================================================================
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v1';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v2';
+        const CUSTOM_FB_KEY = 'alawael_wael_firebase_cfg_v1';
+        const GH_SYNC_KEY = 'alawael_wael_github_sync_v1';
         const TEACHER_SECRET_PIN = '1952';
         const DEFAULT_GRADE_PINS = {
             1: '1111',
@@ -1376,11 +1495,12 @@
             currentIndex: 0,
             isPlaying: false,
             wpm: 30,
-            readingMode: 'rsvp', // 'rsvp' أو 'highlight'
-            chunkSize: 1,        // 1 أو 2 أو 3 كلمات
-            fontSizeLevel: 2,    // 1 (صغير)، 2 (متوسط)، 3 (كبير)
+            readingMode: 'rsvp',
+            chunkSize: 1,
+            fontSizeLevel: 2,
             soundEnabled: true,
             stars: 0,
+            lastUpdated: 0,
             gradePins: { ...DEFAULT_GRADE_PINS },
             unlockedGrades: {},
             pendingGradeUnlock: null,
@@ -1390,34 +1510,96 @@
             isStudentAuthenticated: false,
             isTeacherUnlocked: false,
             pendingTeacherAction: null,
+            isCloudConnected: false,
             timerId: null,
             countdownTimer: null
         };
         window.appState = state;
 
+        // ترميز وفك ترميز بيانات المزامنة بصيغة UTF-8 آمنة للروابط
+        function encodeSyncPayload(obj) {
+            const json = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(json);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeSyncPayload(encoded) {
+            let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const json = new TextDecoder().decode(bytes);
+            return JSON.parse(json);
+        }
+
+        function applyIncomingTeacherPayload(payload) {
+            if (!payload || typeof payload !== 'object') return false;
+            if (payload.gradePins && typeof payload.gradePins === 'object') {
+                for (let g = 1; g <= 6; g++) {
+                    if (/^\d{4,6}$/.test(String(payload.gradePins[g] || ''))) {
+                        state.gradePins[g] = String(payload.gradePins[g]);
+                    }
+                }
+            }
+            if (Array.isArray(payload.deletedDefaultKeys)) {
+                state.deletedDefaultKeys = payload.deletedDefaultKeys;
+            }
+            if (Array.isArray(payload.sharedTeacherStories)) {
+                state.sharedTeacherStories = payload.sharedTeacherStories;
+            }
+            if (payload.iconConfig && typeof payload.iconConfig === 'object') {
+                state.iconConfig = payload.iconConfig;
+            }
+            if (typeof payload.updatedAt === 'number') {
+                state.lastUpdated = payload.updatedAt;
+            }
+            return true;
+        }
+
         function loadLocalState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const saved = JSON.parse(raw);
-                if (saved.gradePins && typeof saved.gradePins === 'object') {
-                    for (let g = 1; g <= 6; g++) {
-                        if (/^\d{4,6}$/.test(String(saved.gradePins[g] || ''))) {
-                            state.gradePins[g] = String(saved.gradePins[g]);
-                        }
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    applyIncomingTeacherPayload(saved);
+                    if (typeof saved.stars === 'number') {
+                        state.stars = saved.stars;
                     }
                 }
-                if (Array.isArray(saved.deletedDefaultKeys)) {
-                    state.deletedDefaultKeys = saved.deletedDefaultKeys;
+            } catch (e) {}
+
+            // 1. التحقق من وجود بيانات معلم مدمجة داخل الملف المرفوع على GitHub
+            try {
+                if (window.EMBEDDED_TEACHER_DATA && typeof window.EMBEDDED_TEACHER_DATA === 'object') {
+                    const embTime = window.EMBEDDED_TEACHER_DATA.updatedAt || 1;
+                    if (embTime > (state.lastUpdated || 0)) {
+                        applyIncomingTeacherPayload(window.EMBEDDED_TEACHER_DATA);
+                        saveLocalState();
+                    }
                 }
-                if (Array.isArray(saved.sharedTeacherStories)) {
-                    state.sharedTeacherStories = saved.sharedTeacherStories;
-                }
-                if (saved.iconConfig && typeof saved.iconConfig === 'object') {
-                    state.iconConfig = saved.iconConfig;
-                }
-                if (typeof saved.stars === 'number') {
-                    state.stars = saved.stars;
+            } catch (e) {}
+
+            // 2. التحقق من وجود رابط تحديث مرسل من المعلم (#sync=...)
+            try {
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#sync=')) {
+                    const encoded = hash.slice(6);
+                    const incoming = decodeSyncPayload(encoded);
+                    if (applyIncomingTeacherPayload(incoming)) {
+                        saveLocalState();
+                        const banner = document.getElementById('student-sync-received-banner');
+                        if (banner) banner.classList.remove('hidden');
+                        try {
+                            history.replaceState(null, '', window.location.pathname + window.location.search);
+                        } catch (e) {}
+                    }
                 }
             } catch (e) {}
         }
@@ -1425,6 +1607,7 @@
         function saveLocalState() {
             try {
                 const payload = {
+                    updatedAt: state.lastUpdated || Date.now(),
                     gradePins: state.gradePins,
                     deletedDefaultKeys: state.deletedDefaultKeys,
                     sharedTeacherStories: state.sharedTeacherStories,
@@ -1472,7 +1655,458 @@
         window.rebuildCurriculumFromSync = rebuildCurriculumFromSync;
 
         // =====================================================================
-        // 4. نظام الصوت التفاعلي (Web Audio API بدون ملفات خارجية)
+        // 4. منظومة المزامنة اليومية التلقائية لجميع أجهزة الطلاب (جوال / لاب توب)
+        // =====================================================================
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        function base64ToUtf8(b64) {
+            const cleanB64 = String(b64 || '').replace(/\s+/g, '');
+            const binary = atob(cleanB64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+
+        function getSavedGitHubSyncConfig() {
+            try {
+                const raw = localStorage.getItem(GH_SYNC_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function detectGitHubRepoInfo() {
+            const saved = getSavedGitHubSyncConfig();
+            if (saved && saved.owner && saved.repo) {
+                return { owner: saved.owner.trim(), repo: saved.repo.trim(), branch: saved.branch || 'main', token: saved.token || '' };
+            }
+            const host = window.location.hostname || '';
+            const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+            if (host.endsWith('.github.io')) {
+                const owner = host.replace('.github.io', '');
+                const repo = pathParts[0] || 'alawael-reading';
+                return { owner, repo, branch: 'main', token: '' };
+            }
+            return { owner: 'omarelshafei11', repo: 'alawael-reading', branch: 'main', token: '' };
+        }
+
+        let liveToastTimer = null;
+        function showLiveSyncToast(msg, isError = false) {
+            const toast = document.getElementById('live-sync-toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.className = isError
+                ? 'bg-rose-600 text-white text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm transition-all'
+                : 'bg-emerald-600 text-white text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm transition-all';
+            toast.classList.remove('hidden');
+            clearTimeout(liveToastTimer);
+            liveToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+
+        // إرسال التحديثات تلقائياً إلى مستودع GitHub (من جهاز المعلم فقط)
+        async function pushUpdatesToGitHubRepo(silent = false) {
+            const cfg = getSavedGitHubSyncConfig();
+            if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
+                return { ok: false, reason: 'not_configured' };
+            }
+
+            const owner = cfg.owner.trim();
+            const repo = cfg.repo.trim();
+            const branch = cfg.branch || 'main';
+            const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/sync_data.json`;
+
+            const fullBundle = {
+                updatedAt: state.lastUpdated || Date.now(),
+                gradePins: state.gradePins,
+                deletedDefaultKeys: state.deletedDefaultKeys,
+                sharedTeacherStories: state.sharedTeacherStories,
+                iconConfig: state.iconConfig
+            };
+
+            try {
+                if (!silent) {
+                    showLiveSyncToast('⏳ جَارِي مُزَامَنَةُ التَّحْدِيثَاتِ مَعَ جَمِيعِ أَجْهِزَةِ الطُّلَّابِ...');
+                }
+
+                // 1. جلب SHA الحالي للملف إن كان موجوداً
+                let existingSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${cfg.token}`,
+                        'Accept': 'application/vnd.github+json'
+                    },
+                    cache: 'no-store'
+                });
+
+                if (getRes.status === 200) {
+                    const getData = await getRes.json();
+                    existingSha = getData.sha || null;
+                } else if (getRes.status === 401 || getRes.status === 403) {
+                    showLiveSyncToast('❌ مِفْتَاحُ الرَّبْطِ (Token) غَيْرُ صَحِيحٍ أَوْ لَا يَمْلِكُ صَلَاحِيَّةَ repo.', true);
+                    return { ok: false, reason: 'auth_error' };
+                }
+
+                // 2. رفع الملف المحدث sync_data.json
+                const putBody = {
+                    message: `تحديث يومي من المعلم (${new Date().toISOString()})`,
+                    content: utf8ToBase64(JSON.stringify(fullBundle)),
+                    branch
+                };
+                if (existingSha) {
+                    putBody.sha = existingSha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${cfg.token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(putBody)
+                });
+
+                if (putRes.ok) {
+                    updateCloudStatusUI(true);
+                    showLiveSyncToast('✅ تَمَّتِ المَزَامَنَةُ بِنَجَاحٍ! سَتَظْهَرُ التَّحْدِيثَاتُ الآنَ عَلَى جَوَّالَاتِ وَأَجْهِزَةِ جَمِيعِ الطُّلَّابِ.');
+                    return { ok: true };
+                } else {
+                    const errText = await putRes.text();
+                    showLiveSyncToast('❌ تَعَذَّرَتِ المَزَامَنَةُ التِّلْقَائِيَّةُ، تَأَكَّدْ مِنِ اسْمِ المُسْتَوْدَعِ وَمِفْتَاحِ الرَّبْطِ.', true);
+                    return { ok: false, reason: errText };
+                }
+            } catch (e) {
+                showLiveSyncToast('⚠️ تَعَذَّرَ الِاتِّصَالُ بِالإِنْتَرْنِتِ لِإِتْمَامِ المَزَامَنَةِ.', true);
+                return { ok: false, reason: 'network' };
+            }
+        }
+
+        function triggerAutoSyncIfConfigured() {
+            const cfg = getSavedGitHubSyncConfig();
+            if (cfg && cfg.token) {
+                pushUpdatesToGitHubRepo(false);
+            }
+        }
+
+        // جلب آخر التحديثات تلقائياً على أجهزة الطلاب (جوال / لاب توب)
+        let isPullingUpdates = false;
+        async function pullLatestUpdatesFromRemote(isInitialLoad = false) {
+            if (isPullingUpdates) return;
+            // إذا كان المعلم يعدّل حالياً على جهازه ولديه مفتاح ربط، فجهازه هو المصدر الأساسي
+            const teacherCfg = getSavedGitHubSyncConfig();
+            if (state.isTeacherUnlocked && teacherCfg && teacherCfg.token) return;
+
+            isPullingUpdates = true;
+            try {
+                const repoInfo = detectGitHubRepoInfo();
+                let incomingData = null;
+
+                // 1. الجلب الفوري المباشر من GitHub API (بدون أي تأخير CDN)
+                try {
+                    const apiRes = await fetch(
+                        `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/contents/sync_data.json?ref=${encodeURIComponent(repoInfo.branch)}&t=${Date.now()}`,
+                        {
+                            headers: { 'Accept': 'application/vnd.github.raw+json' },
+                            cache: 'no-store'
+                        }
+                    );
+                    if (apiRes.ok) {
+                        incomingData = await apiRes.json();
+                    }
+                } catch (e) {}
+
+                // 2. مسار احتياطي من نفس النطاق ./sync_data.json
+                if (!incomingData && window.location.protocol.startsWith('http')) {
+                    try {
+                        const localRes = await fetch(`./sync_data.json?t=${Date.now()}`, { cache: 'no-store' });
+                        if (localRes.ok) {
+                            incomingData = await localRes.json();
+                        }
+                    } catch (e) {}
+                }
+
+                if (incomingData && typeof incomingData === 'object') {
+                    updateCloudStatusUI(true);
+                    const remoteTime = Number(incomingData.updatedAt || 0);
+                    if (remoteTime > (state.lastUpdated || 0)) {
+                        applyIncomingTeacherPayload(incomingData);
+                        saveLocalState();
+                        rebuildCurriculumFromSync();
+                        initializeAppIcons();
+                        renderLoginGradesGrid();
+                        renderStoriesButtons();
+                        if (!state.isPlaying) {
+                            loadCurrentStory();
+                        }
+                        if (!isInitialLoad) {
+                            showLiveSyncToast('✨ تَمَّ تَحْدِيثُ النُّصُوصِ وَالبَيَانَاتِ تِلْقَائِيًّا مِنَ المُعَلِّمِ!');
+                        } else {
+                            const banner = document.getElementById('student-sync-received-banner');
+                            if (banner) banner.classList.remove('hidden');
+                        }
+                    }
+                }
+            } catch (e) {
+            } finally {
+                isPullingUpdates = false;
+            }
+        }
+
+        function buildTeacherSyncBundle() {
+            let safeIcon = state.iconConfig;
+            if (safeIcon && safeIcon.mode === 'custom' && safeIcon.customDataUrl && safeIcon.customDataUrl.length > 22000) {
+                safeIcon = { mode: 'preset', presetId: 'royal', customDataUrl: null };
+            }
+            return {
+                updatedAt: state.lastUpdated || Date.now(),
+                gradePins: state.gradePins,
+                deletedDefaultKeys: state.deletedDefaultKeys,
+                sharedTeacherStories: state.sharedTeacherStories,
+                iconConfig: safeIcon
+            };
+        }
+
+        function openPublishUpdatesModal() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+
+            const customCount = state.sharedTeacherStories.length;
+            const summaryBox = document.getElementById('publish-summary-box');
+            const pinsSummary = [1, 2, 3, 4, 5, 6].map(g => `${curriculumData[g].shortName}: <strong>${state.gradePins[g]}</strong>`).join(' • ');
+            summaryBox.innerHTML = `
+                <div>📚 <strong>النُّصُوصُ المُضَافَةُ مِنْ قِبَلِكَ:</strong> ${customCount} نَصّ</div>
+                <div>🔑 <strong>الأَرْقَامُ السِّرِّيَّةُ الحَالِيَّةُ:</strong> ${pinsSummary}</div>
+            `;
+
+            const repoInfo = detectGitHubRepoInfo();
+            document.getElementById('gh-owner-input').value = repoInfo.owner || 'omarelshafei11';
+            document.getElementById('gh-repo-input').value = repoInfo.repo || 'alawael-reading';
+            const savedGh = getSavedGitHubSyncConfig();
+            const badge = document.getElementById('gh-sync-badge');
+            if (savedGh && savedGh.token) {
+                document.getElementById('gh-token-input').value = savedGh.token;
+                badge.textContent = 'مُفَعَّلٌ التِّلْقَائِيُّ ✓';
+                badge.className = 'text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full';
+            } else {
+                document.getElementById('gh-token-input').value = '';
+                badge.textContent = 'غَيْرُ مَرْبُوطٍ';
+                badge.className = 'text-[11px] font-bold bg-amber-500 text-white px-2.5 py-0.5 rounded-full';
+            }
+
+            try {
+                const savedFb = localStorage.getItem(CUSTOM_FB_KEY) || '';
+                document.getElementById('firebase-config-textarea').value = savedFb;
+            } catch (e) {}
+
+            document.getElementById('publish-feedback-msg').classList.add('hidden');
+            document.getElementById('publish-updates-modal').classList.remove('hidden');
+        }
+
+        async function saveAndActivateGitHubSync() {
+            if (!state.isTeacherUnlocked) return;
+            const owner = document.getElementById('gh-owner-input').value.trim();
+            const repo = document.getElementById('gh-repo-input').value.trim();
+            const token = document.getElementById('gh-token-input').value.trim();
+
+            if (!owner || !repo || !token) {
+                playErrorSound();
+                showPublishFeedback('⚠️ يُرْجَى إِدْخَالُ اسْمِ المُسْتَخْدِمِ وَاسْمِ المُسْتَوْدَعِ وَمِفْتَاحِ الرَّبْطِ (Token).');
+                return;
+            }
+
+            localStorage.setItem(GH_SYNC_KEY, JSON.stringify({ owner, repo, branch: 'main', token }));
+            state.lastUpdated = Date.now();
+            saveLocalState();
+
+            const result = await pushUpdatesToGitHubRepo(true);
+            if (result.ok) {
+                playSuccessFanfare();
+                const badge = document.getElementById('gh-sync-badge');
+                badge.textContent = 'مُفَعَّلٌ التِّلْقَائِيُّ ✓';
+                badge.className = 'text-[11px] font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full';
+                showPublishFeedback('✅ تَمَّ تَفْعِيلُ المَزَامَنَةِ اليَوْمِيَّةِ التِّلْقَائِيَّةِ! أَيُّ تَعْدِيلٍ تَقُومُ بِهِ مُسْتَقْبَلًا سَيَظْهَرُ مُبَاشَرَةً عَلَى جَوَّالَاتِ وَأَجْهِزَةِ جَمِيعِ الطُّلَّابِ.');
+            } else {
+                playErrorSound();
+                showPublishFeedback('❌ تَعَذَّرَ الرَّبْطُ: تَأَكَّدْ أَنَّ مِفْتَاحَ الرَّبْطِ صَحِيحٌ وَيَحْتَوِي عَلَى صَلَاحِيَّةِ (repo).');
+            }
+        }
+
+        async function manualPushNow() {
+            if (!state.isTeacherUnlocked) return;
+            const cfg = getSavedGitHubSyncConfig();
+            if (!cfg || !cfg.token) {
+                playErrorSound();
+                showPublishFeedback('⚠️ أَدْخِلْ مِفْتَاحَ الرَّبْطِ (Token) أَوَّلًا ثُمَّ اضْغَطْ «حِفْظٌ وَمُزَامَنَةٌ فَوْرِيَّةٌ».');
+                return;
+            }
+            state.lastUpdated = Date.now();
+            saveLocalState();
+            const res = await pushUpdatesToGitHubRepo(true);
+            if (res.ok) {
+                playSuccessFanfare();
+                showPublishFeedback('✅ تَمَّتْ مُزَامَنَةُ جَمِيعِ النُّصُوصِ وَالأَرْقَامِ السِّرِّيَّةِ مَعَ جَمِيعِ أَجْهِزَةِ الطُّلَّابِ الآنَ!');
+            } else {
+                playErrorSound();
+                showPublishFeedback('❌ فَعِّلْ مِفْتَاحَ الرَّبْطِ الصَّحِيحَ أَوْ تَأَكَّدْ مِنَ الِاتِّصَالِ بِالإِنْتَرْنِتِ.');
+            }
+        }
+
+        function closePublishUpdatesModal() {
+            playClickSound();
+            document.getElementById('publish-updates-modal').classList.add('hidden');
+        }
+
+        function showPublishFeedback(msg) {
+            const el = document.getElementById('publish-feedback-msg');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function buildStudentSyncUrl() {
+            const bundle = buildTeacherSyncBundle();
+            const encoded = encodeSyncPayload(bundle);
+            const baseUrl = window.location.origin + window.location.pathname;
+            return `${baseUrl}#sync=${encoded}`;
+        }
+
+        function copyInstantStudentSyncLink() {
+            playSuccessFanfare();
+            const syncUrl = buildStudentSyncUrl();
+            copyTextToClipboardSafe(
+                syncUrl,
+                '✅ تَمَّ نَسْخُ رَابِطِ التَّحْدِيثِ! الصِقْهُ الآنَ فِي مَجْمُوعَةِ الطُّلَّابِ (وَاتْسَاب) لِتَظْهَرَ لَهُمْ كُلُّ التَّعْدِيلَاتِ فَوْرًا.',
+                'publish-feedback-msg'
+            );
+        }
+
+        async function shareInstantStudentSyncLink() {
+            playClickSound();
+            const syncUrl = buildStudentSyncUrl();
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'الأوائل مع أستاذ وائل للقراءة السريعة',
+                        text: 'تحديث جديد للنصوص والأرقام السرية في تطبيق الأوائل للقراءة السريعة:',
+                        url: syncUrl
+                    });
+                    return;
+                } catch (e) {}
+            }
+            copyInstantStudentSyncLink();
+        }
+
+        async function downloadEmbeddedIndexHtml() {
+            playSuccessFanfare();
+            const fullBundle = {
+                updatedAt: Date.now(),
+                gradePins: state.gradePins,
+                deletedDefaultKeys: state.deletedDefaultKeys,
+                sharedTeacherStories: state.sharedTeacherStories,
+                iconConfig: state.iconConfig
+            };
+
+            let rawHtml = '';
+            try {
+                const res = await fetch(window.location.href, { cache: 'no-store' });
+                if (res.ok) {
+                    rawHtml = await res.text();
+                }
+            } catch (e) {}
+
+            if (!rawHtml || !rawHtml.includes('__EMBEDDED_DATA_START__')) {
+                rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            }
+
+            const markerRegex = /\/\*__EMBEDDED_DATA_START__\*\/[\s\S]*?\/\*__EMBEDDED_DATA_END__\*\//;
+            const replacement = `/*__EMBEDDED_DATA_START__*/${JSON.stringify(fullBundle)}/*__EMBEDDED_DATA_END__*/`;
+            const updatedHtml = rawHtml.replace(markerRegex, replacement);
+
+            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showPublishFeedback('✅ تَمَّ تَنْزِيلُ مَلَفِّ index.html المُحَدَّثِ! ارْفَعْهُ عَلَى GitHub لِيَظْهَرَ عِنْدَ جَمِيعِ الطُّلَّابِ عَلَى نَفْسِ الرَّابِطِ.');
+        }
+
+        function toggleCloudConfigPanel() {
+            playClickSound();
+            const panel = document.getElementById('cloud-config-panel');
+            const arrow = document.getElementById('cloud-panel-arrow');
+            panel.classList.toggle('hidden');
+            arrow.textContent = panel.classList.contains('hidden') ? '▼' : '▲';
+        }
+
+        function saveCustomFirebaseConfig() {
+            const raw = document.getElementById('firebase-config-textarea').value.trim();
+            try {
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.apiKey || !parsed.projectId) {
+                    throw new Error('invalid');
+                }
+                localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+                playSuccessFanfare();
+                showPublishFeedback('✅ تَمَّ حِفْظُ إِعْدَادَاتِ السَّحَابَةِ! سَيَتِمُّ إِعَادَةُ تَحْمِيلِ الصَّفْحَةِ لِتَفْعِيلِ المَزَامَنَةِ الفَوْرِيَّةِ...');
+                setTimeout(() => window.location.reload(), 1200);
+            } catch (e) {
+                playErrorSound();
+                showPublishFeedback('❌ صِيغَةُ إِعْدَادَاتِ Firebase غَيْرُ صَحِيحَةٍ، تَأَكَّدْ مِنْ نَسْخِ كَائِنِ JSON بِالكَامِلِ.');
+            }
+        }
+
+        function clearCustomFirebaseConfig() {
+            playClickSound();
+            localStorage.removeItem(CUSTOM_FB_KEY);
+            document.getElementById('firebase-config-textarea').value = '';
+            showPublishFeedback('تَمَّ إِلْغَاءُ رَبْطِ السَّحَابَةِ المُخَصَّصِ.');
+        }
+
+        function updateCloudStatusUI(connected) {
+            state.isCloudConnected = connected;
+            const dot = document.getElementById('sync-status-dot');
+            const badge = document.getElementById('cloud-badge-label');
+            const hasGhToken = !!(getSavedGitHubSyncConfig() && getSavedGitHubSyncConfig().token);
+            if (connected || hasGhToken) {
+                if (dot) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0';
+                    dot.title = 'المزامنة اليومية التلقائية نشطة';
+                }
+                if (badge) {
+                    badge.textContent = '☁️ مَزَامَنَةٌ تِلْقَائِيَّةٌ نَشِطَةٌ';
+                    badge.className = 'text-[11px] bg-emerald-100 border border-emerald-300 text-emerald-900 px-2 py-0.5 rounded-full';
+                }
+            } else {
+                if (dot) {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0';
+                    dot.title = 'حفظ محلي — اضغط على المزامنة التلقائية لربطها بأجهزة الطلاب';
+                }
+                if (badge) {
+                    badge.textContent = 'حِفْظٌ مَحَلِّيٌّ';
+                    badge.className = 'text-[11px] bg-white border border-amber-300 text-amber-900 px-2 py-0.5 rounded-full';
+                }
+            }
+        }
+        window.updateCloudStatusUI = updateCloudStatusUI;
+
+        // =====================================================================
+        // 5. نظام الصوت التفاعلي (Web Audio API)
         // =====================================================================
         let audioCtx = null;
 
@@ -1538,7 +2172,7 @@
         }
 
         // =====================================================================
-        // 5. بوابة دخول الطلبة بالرقم السري الخاص بكل صف
+        // 6. بوابة دخول الطلبة بالرقم السري الخاص بكل صف
         // =====================================================================
         function renderLoginGradesGrid() {
             const container = document.getElementById('login-grades-grid');
@@ -1714,7 +2348,7 @@
         }
 
         // =====================================================================
-        // 6. بوابة المعلم (1952) وإعداد الأرقام السرية لكل صف
+        // 7. بوابة المعلم (1952) وإعداد الأرقام السرية لكل صف
         // =====================================================================
         function handleTeacherGateClick() {
             if (state.isTeacherUnlocked) {
@@ -1852,17 +2486,32 @@
             document.getElementById('new-student-pin-error').classList.add('hidden');
         }
 
-        function copyTextToClipboardSafe(text, successMsg) {
+        function copyTextToClipboardSafe(text, successMsg, targetFeedbackId = 'pin-copied-feedback') {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const feedback = document.getElementById(targetFeedbackId);
+                    if (feedback) {
+                        feedback.textContent = successMsg;
+                        feedback.classList.remove('hidden');
+                    }
+                }).catch(() => fallbackCopyText(text, successMsg, targetFeedbackId));
+            } else {
+                fallbackCopyText(text, successMsg, targetFeedbackId);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg, targetFeedbackId) {
             const tempArea = document.createElement('textarea');
             tempArea.value = text;
             document.body.appendChild(tempArea);
             tempArea.select();
             try {
                 document.execCommand('copy');
-                const feedback = document.getElementById('pin-copied-feedback');
-                feedback.textContent = successMsg;
-                feedback.classList.remove('hidden');
-                setTimeout(() => feedback.classList.add('hidden'), 3500);
+                const feedback = document.getElementById(targetFeedbackId);
+                if (feedback) {
+                    feedback.textContent = successMsg;
+                    feedback.classList.remove('hidden');
+                }
             } catch (e) {}
             document.body.removeChild(tempArea);
         }
@@ -1900,14 +2549,16 @@
 
             playSuccessFanfare();
             state.gradePins = updatedPins;
+            state.lastUpdated = Date.now();
             saveLocalState();
             if (window.cloudActions) {
-                window.cloudActions.saveGlobalConfig({ gradePins: updatedPins });
+                window.cloudActions.saveGlobalConfig({ gradePins: updatedPins, updatedAt: state.lastUpdated });
             }
+            triggerAutoSyncIfConfigured();
 
             document.getElementById('new-student-pin-error').classList.add('hidden');
             const feedback = document.getElementById('pin-copied-feedback');
-            feedback.textContent = '✅ تَمَّ حِفْظُ وَاعْتِمَادُ الأَرْقَامِ السِّرِّيَّةِ لِجَمِيعِ الصُّفُوفِ!';
+            feedback.textContent = '✅ تَمَّ حِفْظُ الأَرْقَامِ السِّرِّيَّةِ لِلصُّفُوفِ وَمُزَامَنَتُهَا تِلْقَائِيًّا!';
             feedback.classList.remove('hidden');
         }
 
@@ -1940,7 +2591,7 @@
         }
 
         // =====================================================================
-        // 7. بناء الصفوف والنصوص
+        // 8. بناء الصفوف والنصوص
         // =====================================================================
         function renderGradesGrid() {
             const grid = document.getElementById('grades-grid');
@@ -2062,7 +2713,7 @@
         }
 
         // =====================================================================
-        // 8. التحكم بالسرعة وأوضاع القراءة
+        // 9. التحكم بالسرعة وأوضاع القراءة
         // =====================================================================
         function setSpeed(newWpm, withSound = true) {
             if (withSound) playClickSound();
@@ -2150,7 +2801,7 @@
         }
 
         // =====================================================================
-        // 9. محرك القراءة والعرض
+        // 10. محرك القراءة والعرض
         // =====================================================================
         function renderHighlightParagraph() {
             const container = document.getElementById('highlight-display');
@@ -2298,7 +2949,7 @@
         }
 
         // =====================================================================
-        // 10. إدارة إضافة وحذف النصوص (للمعلم فقط)
+        // 11. إدارة إضافة وحذف النصوص (للمعلم فقط)
         // =====================================================================
         function openCustomTextModal() {
             if (!state.isTeacherUnlocked) {
@@ -2362,12 +3013,14 @@
             };
 
             state.sharedTeacherStories.push(newStoryObj);
+            state.lastUpdated = Date.now();
             saveLocalState();
             rebuildCurriculumFromSync();
 
             if (window.cloudActions) {
                 window.cloudActions.addSharedStory(newStoryObj);
             }
+            triggerAutoSyncIfConfigured();
 
             playSuccessFanfare();
             closeCustomTextModal();
@@ -2399,6 +3052,8 @@
             const target = stories[pendingDeleteIndex];
             if (!target) return;
 
+            state.lastUpdated = Date.now();
+
             if (target.isCustom) {
                 state.sharedTeacherStories = state.sharedTeacherStories.filter(s => s.id !== target.id);
                 if (window.cloudActions) {
@@ -2410,12 +3065,13 @@
                     state.deletedDefaultKeys.push(delKey);
                 }
                 if (window.cloudActions) {
-                    window.cloudActions.saveGlobalConfig({ deletedDefaultKeys: state.deletedDefaultKeys });
+                    window.cloudActions.saveGlobalConfig({ deletedDefaultKeys: state.deletedDefaultKeys, updatedAt: state.lastUpdated });
                 }
             }
 
             saveLocalState();
             rebuildCurriculumFromSync();
+            triggerAutoSyncIfConfigured();
             playClickSound();
             closeDeleteModal();
             renderStoriesButtons();
@@ -2426,12 +3082,14 @@
             if (!state.isTeacherUnlocked) return;
             playSuccessFanfare();
             state.deletedDefaultKeys = state.deletedDefaultKeys.filter(k => !k.startsWith(`${state.grade}:`));
+            state.lastUpdated = Date.now();
             saveLocalState();
             rebuildCurriculumFromSync();
 
             if (window.cloudActions) {
-                window.cloudActions.saveGlobalConfig({ deletedDefaultKeys: state.deletedDefaultKeys });
+                window.cloudActions.saveGlobalConfig({ deletedDefaultKeys: state.deletedDefaultKeys, updatedAt: state.lastUpdated });
             }
+            triggerAutoSyncIfConfigured();
 
             state.storyIndex = 0;
             renderStoriesButtons();
@@ -2439,88 +3097,33 @@
         }
 
         // =====================================================================
-        // 11. اختبار الفهم الاستيعابي وحساب النجوم
+        // 12. اختبار الفهم الاستيعابي وحساب النجوم
         // =====================================================================
-        let quizAnswered = false;
-
-        function openQuizModal() {
-            const stories = curriculumData[state.grade].stories;
-            const story = stories[state.storyIndex] || stories[0];
-            if (!story || !story.questions || story.questions.length === 0) return;
-
-            quizAnswered = false;
-            const qObj = story.questions[Math.floor(Math.random() * story.questions.length)];
-            document.getElementById('quiz-summary').textContent = `لَقَدْ أَتْمَمْتَ قِرَاءَةَ (${story.title}) بِسُرْعَةِ ${state.wpm} كَلِمَة/دَقِيقَة!`;
-            document.getElementById('quiz-question-text').textContent = qObj.q;
-
-            const feedback = document.getElementById('quiz-feedback');
-            feedback.classList.add('hidden');
-
-            const optionsContainer = document.getElementById('quiz-options');
-            optionsContainer.innerHTML = '';
-
-            // خلط ترتيب الخيارات مع تتبع الإجابة الصحيحة
-            const indexedOptions = qObj.options.map((text, idx) => ({
-                text,
-                isCorrect: idx === qObj.answer
-            }));
-            for (let i = indexedOptions.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
-            }
-
-            indexedOptions.forEach(opt => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'w-full text-right font-naskh font-bold text-base p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-600 transition active:scale-98';
-                btn.textContent = opt.text;
-                btn.onclick = () => handleQuizAnswer(btn, opt.isCorrect, optionsContainer);
-                optionsContainer.appendChild(btn);
-            });
-
-            document.getElementById('quiz-modal').classList.remove('hidden');
-        }
-
-        function handleQuizAnswer(clickedBtn, isCorrect, container) {
-            if (quizAnswered) return;
-            quizAnswered = true;
-
-            const feedback = document.getElementById('quiz-feedback');
-            Array.from(container.children).forEach(b => b.disabled = true);
-
-            if (isCorrect) {
-                playSuccessFanfare();
-                clickedBtn.className = 'w-full text-right font-naskh font-bold text-base p-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950';
-                state.stars += 1;
-                document.getElementById('stars-count').textContent = state.stars;
-                saveLocalState();
-                feedback.className = 'mb-4 p-3 rounded-2xl font-bold text-sm bg-emerald-50 text-emerald-800 border border-emerald-200';
-                feedback.textContent = '🌟 إِجَابَةٌ صَحِيحَةٌ! حَصَلْتَ عَلَى نَجْمَةٍ جَدِيدَةٍ!';
-            } else {
-                playErrorSound();
-                clickedBtn.className = 'w-full text-right font-naskh font-bold text-base p-3 rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-950';
-                feedback.className = 'mb-4 p-3 rounded-2xl font-bold text-sm bg-amber-50 text-amber-900 border border-amber-200';
-                feedback.textContent = '💡 حَاوِلْ مَرَّةً أُخْرَى فِي القِرَاءَةِ القَادِمَةِ، أَنْتَ بَطَلٌ!';
-            }
-            feedback.classList.remove('hidden');
-        }
-
-        function closeQuizModal() {
-            playClickSound();
-            document.getElementById('quiz-modal').classList.add('hidden');
-        }
-
-        // =====================================================================
-        // 12. تهيئة التطبيق الفورية عند التحميل
+        // 13. تهيئة التطبيق الفورية عند التحميل وتشغيل المزامنة المستمرة
         // =====================================================================
         function bootstrapApp() {
             loadLocalState();
             rebuildCurriculumFromSync();
             initializeAppIcons();
+            updateCloudStatusUI(false);
             document.getElementById('stars-count').textContent = state.stars;
             updateStudentLoginGateUI();
             updateTeacherUI();
             selectGrade(1, false);
+
+            // جلب آخر التحديثات فوراً عند فتح التطبيق على أي جهاز
+            pullLatestUpdatesFromRemote(true);
+
+            // فحص تلقائي للتحديثات الجديدة كل ٢٥ ثانية وعند العودة للتطبيق
+            setInterval(() => {
+                pullLatestUpdatesFromRemote(false);
+            }, 25000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    pullLatestUpdatesFromRemote(false);
+                }
+            });
         }
 
         if (document.readyState === 'loading') {
@@ -2531,13 +3134,18 @@
     </script>
 
     <!-- ===================================================================== -->
-    <!-- المزامنة السحابية الاختيارية في الخلفية (لا تعطل فتح التطبيق أبداً)   -->
+    <!-- المزامنة السحابية الاختيارية في الخلفية                                -->
     <!-- ===================================================================== -->
     <script type="module">
         (async function initOptionalCloudSync() {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const firebaseConfig = JSON.parse(__firebase_config);
+                let firebaseConfig = null;
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                } else {
+                    const customRaw = localStorage.getItem('alawael_wael_firebase_cfg_v1');
+                    if (customRaw) firebaseConfig = JSON.parse(customRaw);
+                }
                 if (!firebaseConfig || !firebaseConfig.apiKey) return;
 
                 const appMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
@@ -2547,12 +3155,16 @@
                 const app = appMod.initializeApp(firebaseConfig);
                 const auth = authMod.getAuth(app);
                 const db = fsMod.getFirestore(app);
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'alawael-wael-shared-v1';
 
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await authMod.signInWithCustomToken(auth, __initial_auth_token);
                 } else {
                     await authMod.signInAnonymously(auth);
+                }
+
+                if (typeof window.updateCloudStatusUI === 'function') {
+                    window.updateCloudStatusUI(true);
                 }
 
                 const globalConfigRef = fsMod.doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'global_config');
@@ -2618,7 +3230,9 @@
                     }
                 };
             } catch (e) {
-                // يعمل التطبيق محلياً بكامل كفاءته في حال عدم توفر السحابة
+                if (typeof window.updateCloudStatusUI === 'function') {
+                    window.updateCloudStatusUI(false);
+                }
             }
         })();
     </script>
