@@ -324,6 +324,10 @@
                                 class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
                             🗑️ حَذْفُ النَّصِّ
                         </button>
+                        <button type="button" onclick="removeAllDuplicatesNow()"
+                                class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                            🧹 حَذْفُ المُكَرَّرِ
+                        </button>
                         <button type="button" onclick="requestRestoreDefaults()"
                                 class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
                             ♻️ اسْتِعَادَةُ النُّصُوصِ
@@ -1333,6 +1337,8 @@
             studentsFilterGrade: 0,
             studentLocalPhotos: {},
             deletedDefaultKeys: [],
+            deletedStoryIds: [],
+            deletedStudentIds: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
             cloudUri: '',
@@ -1485,6 +1491,20 @@
         }
 
         // ==================== التخزين المحلي والمزامنة السحابية الجذرية ====================
+        function normalizeTextForDedupe(str) {
+            return String(str || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function getStoryContentSignature(story) {
+            if (!story) return '';
+            return `${Number(story.grade || 1)}||${normalizeTextForDedupe(story.title)}||${normalizeTextForDedupe(story.text)}`;
+        }
+
+        function getStudentContentSignature(student) {
+            if (!student) return '';
+            return `${Number(student.grade || 1)}||${normalizeTextForDedupe(student.name)}`;
+        }
+
         function isRealStudent(st) {
             return st && typeof st === 'object' && st.id !== 'demo_student_1' && String(st.name || '').trim().length > 0;
         }
@@ -1497,7 +1517,9 @@
         }
 
         function mergeStudentsLists(baseList, incomingList) {
-            const combined = [...(Array.isArray(baseList) ? baseList : []), ...(Array.isArray(incomingList) ? incomingList : [])];
+            const deletedStuSet = new Set(state.deletedStudentIds || []);
+            const combined = [...(Array.isArray(baseList) ? baseList : []), ...(Array.isArray(incomingList) ? incomingList : [])]
+                .filter(st => st && !deletedStuSet.has(st.id));
             const realOnly = combined.filter(isRealStudent);
             if (realOnly.length === 0) {
                 return combined.length > 0 ? [combined[0]] : [];
@@ -1526,16 +1548,20 @@
         }
 
         function mergeStoriesLists(baseList, incomingList) {
+            const deletedStorySet = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
             const combined = [...(Array.isArray(baseList) ? baseList : []), ...(Array.isArray(incomingList) ? incomingList : [])];
-            const seen = new Map();
+            const seenSignatures = new Set();
+            const result = [];
             for (const item of combined) {
                 if (!item || !item.title || !item.text) continue;
-                const key = item.id || `${item.grade}_${item.title.trim()}`;
-                if (!seen.has(key)) {
-                    seen.set(key, item);
+                if (item.id && deletedStorySet.has(item.id)) continue;
+                const sig = getStoryContentSignature(item);
+                if (!seenSignatures.has(sig)) {
+                    seenSignatures.add(sig);
+                    result.push(item);
                 }
             }
-            return Array.from(seen.values());
+            return result;
         }
 
         function saveLocalState() {
@@ -1545,6 +1571,8 @@
                     studentsList: state.studentsList,
                     studentLocalPhotos: state.studentLocalPhotos,
                     deletedDefaultKeys: state.deletedDefaultKeys,
+                    deletedStoryIds: state.deletedStoryIds,
+                    deletedStudentIds: state.deletedStudentIds,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
                     cloudUri: state.cloudUri,
@@ -1552,23 +1580,45 @@
                     syncCount: state.syncCount
                 });
                 localStorage.setItem(STORAGE_KEY, serialized);
-                if (hasRealTeacherData()) {
-                    localStorage.setItem(BACKUP_SNAPSHOT_KEY, serialized);
-                }
+                localStorage.setItem(BACKUP_SNAPSHOT_KEY, serialized);
             } catch (e) {}
         }
 
-        function scanAndMergeAllLocalStorageKeys() {
+        function scanAndMergeAllLocalStorageKeys(onlyPrimary = true) {
             let foundAny = false;
-            const candidateKeys = new Set(LEGACY_KEYS);
-            try {
-                for (let i = 0; i < localStorage.length; i++) {
-                    const k = localStorage.key(i);
-                    if (k && (k.includes('alawael') || k.includes('wael') || k.includes('speed_reading'))) {
-                        candidateKeys.add(k);
+            const candidateKeys = onlyPrimary
+                ? [STORAGE_KEY, BACKUP_SNAPSHOT_KEY]
+                : Array.from(new Set(LEGACY_KEYS));
+
+            if (!onlyPrimary) {
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && (k.includes('alawael') || k.includes('wael') || k.includes('speed_reading'))) {
+                            if (!candidateKeys.includes(k)) candidateKeys.push(k);
+                        }
                     }
-                }
-            } catch (e) {}
+                } catch (e) {}
+            }
+
+            // جمع قوائم المحذوفات أولاً حتى لا تُستعاد أي عناصر سبق حذفها
+            for (const key of candidateKeys) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw || !raw.trim().startsWith('{')) continue;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== 'object') continue;
+                    if (Array.isArray(parsed.deletedDefaultKeys)) {
+                        state.deletedDefaultKeys = Array.from(new Set([...state.deletedDefaultKeys, ...parsed.deletedDefaultKeys]));
+                    }
+                    if (Array.isArray(parsed.deletedStoryIds)) {
+                        state.deletedStoryIds = Array.from(new Set([...state.deletedStoryIds, ...parsed.deletedStoryIds]));
+                    }
+                    if (Array.isArray(parsed.deletedStudentIds)) {
+                        state.deletedStudentIds = Array.from(new Set([...state.deletedStudentIds, ...parsed.deletedStudentIds]));
+                    }
+                } catch (e) {}
+            }
 
             for (const key of candidateKeys) {
                 try {
@@ -1591,10 +1641,6 @@
                         state.studentLocalPhotos = { ...parsed.studentLocalPhotos, ...state.studentLocalPhotos };
                     }
 
-                    if (Array.isArray(parsed.deletedDefaultKeys)) {
-                        state.deletedDefaultKeys = Array.from(new Set([...state.deletedDefaultKeys, ...parsed.deletedDefaultKeys]));
-                    }
-
                     const rawStories = parsed.sharedTeacherStories || parsed.customStories || parsed.teacherStories;
                     if (Array.isArray(rawStories) && rawStories.length > 0) {
                         state.sharedTeacherStories = mergeStoriesLists(state.sharedTeacherStories, rawStories);
@@ -1611,8 +1657,12 @@
                         state.cloudUri = parsed.cloudUri;
                     }
 
-                    if (typeof parsed.lastUpdated === 'number' && parsed.lastUpdated > state.lastUpdated && hasRealTeacherData()) {
+                    if (typeof parsed.lastUpdated === 'number' && parsed.lastUpdated > state.lastUpdated) {
                         state.lastUpdated = parsed.lastUpdated;
+                    }
+
+                    if (typeof parsed.syncCount === 'number' && parsed.syncCount > state.syncCount) {
+                        state.syncCount = parsed.syncCount;
                     }
                 } catch (e) {}
             }
@@ -1620,30 +1670,8 @@
         }
 
         function loadLocalState() {
-            scanAndMergeAllLocalStorageKeys();
-
-            try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const cloudParam = (urlParams.get('cloud') || '').trim();
-                if (cloudParam && cloudParam.startsWith('https://') && cloudParam !== state.cloudUri) {
-                    state.cloudUri = cloudParam;
-                    state.lastUpdated = 0;
-                    saveLocalState();
-                }
-            } catch (e) {}
-
-            if (!Array.isArray(state.studentsList) || state.studentsList.length === 0) {
-                state.studentsList = [
-                    {
-                        id: 'demo_student_1',
-                        name: 'عُمَرُ وائِلٍ',
-                        grade: 1,
-                        pin: '101',
-                        photo: '',
-                        gifts: ['trophy', 'crown']
-                    }
-                ];
-            }
+            const hasPrimary = Boolean(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_SNAPSHOT_KEY));
+            scanAndMergeAllLocalStorageKeys(hasPrimary);
         }
 
         function updateSyncCounterBadge() {
@@ -1653,24 +1681,25 @@
             }
         }
 
-        function refreshOpenViewsAfterSync(notifyUser = true) {
+        function refreshOpenViewsAfterSync(notifyUser = false) {
             saveLocalState();
             renderAppLogos();
             updateSyncCounterBadge();
-            updateLoggedStudentBanner();
 
-            if (state.isTeacherUnlocked) {
-                renderStudentsFilterTabs();
-                renderTeacherStudentsList();
-            }
-
-            const mainApp = document.getElementById('main-app');
-            if (mainApp && !mainApp.classList.contains('hidden')) {
+            const mainAppEl = document.getElementById('main-app');
+            if (mainAppEl && !mainAppEl.classList.contains('hidden')) {
+                updateLoggedStudentBanner();
                 renderGradeTabs();
                 renderStoryPills();
                 if (!state.isPlaying) {
                     loadCurrentStory();
                 }
+            }
+
+            const studentsModalEl = document.getElementById('students-manager-modal');
+            if (studentsModalEl && !studentsModalEl.classList.contains('hidden')) {
+                renderStudentsFilterTabs();
+                renderTeacherStudentsList();
             }
 
             if (notifyUser) {
@@ -1690,40 +1719,49 @@
                 return false;
             }
 
-            if (!forceMergeHistorical && incomingTs > 0 && incomingTs <= state.lastUpdated && hasRealTeacherData()) {
+            if (!forceMergeHistorical && incomingTs > 0 && incomingTs <= state.lastUpdated) {
                 return false;
             }
 
+            if (Array.isArray(data.deletedDefaultKeys)) {
+                state.deletedDefaultKeys = Array.from(new Set([...state.deletedDefaultKeys, ...data.deletedDefaultKeys]));
+            }
+            if (Array.isArray(data.deletedStoryIds)) {
+                state.deletedStoryIds = Array.from(new Set([...state.deletedStoryIds, ...data.deletedStoryIds]));
+            }
+            if (Array.isArray(data.deletedStudentIds)) {
+                state.deletedStudentIds = Array.from(new Set([...state.deletedStudentIds, ...data.deletedStudentIds]));
+            }
+
+            const deletedStorySet = new Set([...state.deletedDefaultKeys, ...state.deletedStoryIds]);
+            const deletedStuSet = new Set(state.deletedStudentIds);
+            const filteredIncomingStories = incomingStories.filter(s => s && !deletedStorySet.has(s.id));
+            const filteredIncomingStudents = incomingStudents.filter(st => st && !deletedStuSet.has(st.id));
+
             let changed = false;
 
-            if (incomingStudents.length > 0) {
-                const beforeCount = state.studentsList.filter(isRealStudent).length;
+            if (filteredIncomingStudents.length > 0 || !forceMergeHistorical) {
+                const beforeCount = state.studentsList.length;
                 if (forceMergeHistorical) {
-                    state.studentsList = mergeStudentsLists(state.studentsList, incomingStudents);
+                    state.studentsList = mergeStudentsLists(state.studentsList, filteredIncomingStudents);
                 } else {
-                    state.studentsList = incomingStudents.some(isRealStudent)
-                        ? incomingStudents.map(st => ({ ...st, photo: st.photo || '' }))
-                        : mergeStudentsLists(state.studentsList, incomingStudents);
+                    state.studentsList = filteredIncomingStudents.some(isRealStudent)
+                        ? mergeStudentsLists([], filteredIncomingStudents)
+                        : mergeStudentsLists(state.studentsList, filteredIncomingStudents);
                 }
-                if (state.studentsList.filter(isRealStudent).length !== beforeCount || !forceMergeHistorical) {
+                if (state.studentsList.length !== beforeCount || !forceMergeHistorical) {
                     changed = true;
                 }
             }
 
-            if (incomingStories.length > 0 || (!forceMergeHistorical && Array.isArray(data.sharedTeacherStories))) {
+            if (filteredIncomingStories.length > 0 || (!forceMergeHistorical && Array.isArray(data.sharedTeacherStories))) {
                 const beforeStories = state.sharedTeacherStories.length;
                 state.sharedTeacherStories = forceMergeHistorical
-                    ? mergeStoriesLists(state.sharedTeacherStories, incomingStories)
-                    : incomingStories;
+                    ? mergeStoriesLists(state.sharedTeacherStories, filteredIncomingStories)
+                    : mergeStoriesLists([], filteredIncomingStories);
                 if (state.sharedTeacherStories.length !== beforeStories || !forceMergeHistorical) {
                     changed = true;
                 }
-            }
-
-            if (Array.isArray(data.deletedDefaultKeys)) {
-                state.deletedDefaultKeys = forceMergeHistorical
-                    ? Array.from(new Set([...state.deletedDefaultKeys, ...data.deletedDefaultKeys]))
-                    : data.deletedDefaultKeys;
             }
 
             if (data.iconConfig && typeof data.iconConfig === 'object') {
@@ -1909,7 +1947,7 @@
                 playClickSound();
                 showLiveSyncToast('🔍 جَارِي فَحْصُ السَّحَابَةِ وَجَمِيعِ النُّسَخِ السَّابِقَةِ لِاسْتِرْجَاعِ الطُّلَّابِ وَالنُّصُوصِ وَالشِّعَارِ...');
             }
-            const localFound = scanAndMergeAllLocalStorageKeys();
+            const localFound = scanAndMergeAllLocalStorageKeys(false);
             const cloudFound = await pullAllCloudUpdates(false, true);
 
             if (localFound || cloudFound) {
@@ -1943,6 +1981,8 @@
                 studentsList: state.studentsList,
                 sharedTeacherStories: state.sharedTeacherStories,
                 deletedDefaultKeys: state.deletedDefaultKeys,
+                deletedStoryIds: state.deletedStoryIds,
+                deletedStudentIds: state.deletedStudentIds,
                 iconConfig: state.iconConfig
             };
             const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
@@ -2082,6 +2122,8 @@
                 studentsList: state.studentsList,
                 sharedTeacherStories: state.sharedTeacherStories,
                 deletedDefaultKeys: state.deletedDefaultKeys,
+                deletedStoryIds: state.deletedStoryIds,
+                deletedStudentIds: state.deletedStudentIds,
                 iconConfig: state.iconConfig,
                 cloudUri: state.cloudUri || '',
                 lastUpdated: state.lastUpdated,
@@ -2244,11 +2286,8 @@
             state.isStudentAuthenticated = false;
             state.currentStudentId = null;
             enterMainAppView();
-            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ! جَارِي التَّحَقُّقُ مِنْ بَيَانَاتِكَ السَّابِقَةِ...');
-            await recoverAllPreviousData(false);
-            if (hasRealTeacherData()) {
-                await syncTeacherChangesEverywhere(false);
-            }
+            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ!');
+            await pullAllCloudUpdates(false, false);
         }
 
         function enterMainAppView() {
@@ -2597,6 +2636,10 @@
         async function deleteStudentByTeacher(studentId) {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
+            if (!Array.isArray(state.deletedStudentIds)) state.deletedStudentIds = [];
+            if (studentId && !state.deletedStudentIds.includes(studentId)) {
+                state.deletedStudentIds.push(studentId);
+            }
             state.studentsList = (state.studentsList || []).filter(s => s.id !== studentId);
             renderStudentsFilterTabs();
             renderTeacherStudentsList();
@@ -2719,74 +2762,166 @@
 
         // ==================== إدارة النصوص والمناهج ====================
         function getStoriesForGrade(grade) {
-            const base = (curriculumData[grade]?.stories || []).filter(s => !(state.deletedDefaultKeys || []).includes(s.id));
-            const custom = (state.sharedTeacherStories || []).filter(s => Number(s.grade) === Number(grade));
+            const deletedIds = new Set([...(state.deletedDefaultKeys || []), ...(state.deletedStoryIds || [])]);
+            const base = (curriculumData[grade]?.stories || []).filter(s => !deletedIds.has(s.id));
+            const custom = (state.sharedTeacherStories || []).filter(s => Number(s.grade) === Number(grade) && !deletedIds.has(s.id));
             return [...base, ...custom];
+        }
+
+        async function removeAllDuplicatesNow() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            if (!Array.isArray(state.deletedStoryIds)) state.deletedStoryIds = [];
+            if (!Array.isArray(state.deletedStudentIds)) state.deletedStudentIds = [];
+
+            let removedStoriesCount = 0;
+            const seenStorySigs = new Set();
+            // إضافة توقيعات النصوص الأساسية أولاً لمنع تكرارها
+            Object.entries(curriculumData).forEach(([g, gObj]) => {
+                (gObj.stories || []).forEach(st => {
+                    seenStorySigs.add(getStoryContentSignature({ ...st, grade: Number(g) }));
+                });
+            });
+
+            const uniqueCustomStories = [];
+            for (const st of (state.sharedTeacherStories || [])) {
+                const sig = getStoryContentSignature(st);
+                if (seenStorySigs.has(sig)) {
+                    removedStoriesCount++;
+                    if (st.id && !state.deletedStoryIds.includes(st.id)) {
+                        state.deletedStoryIds.push(st.id);
+                    }
+                } else {
+                    seenStorySigs.add(sig);
+                    uniqueCustomStories.push(st);
+                }
+            }
+            state.sharedTeacherStories = uniqueCustomStories;
+
+            let removedStudentsCount = 0;
+            const seenStudentSigs = new Set();
+            const uniqueStudents = [];
+            for (const stu of (state.studentsList || [])) {
+                const sig = getStudentContentSignature(stu);
+                if (seenStudentSigs.has(sig)) {
+                    removedStudentsCount++;
+                    if (stu.id && !state.deletedStudentIds.includes(stu.id)) {
+                        state.deletedStudentIds.push(stu.id);
+                    }
+                } else {
+                    seenStudentSigs.add(sig);
+                    uniqueStudents.push(stu);
+                }
+            }
+            state.studentsList = uniqueStudents;
+
+            state.currentStoryIndex = 0;
+            renderStoryPills();
+            loadCurrentStory();
+            renderStudentsFilterTabs();
+            renderTeacherStudentsList();
+
+            const totalRemoved = removedStoriesCount + removedStudentsCount;
+            if (totalRemoved > 0) {
+                playSuccessFanfare();
+                showLiveSyncToast(`🧹 تَمَّ حَذْفُ (${totalRemoved}) عُنْصُرٍ مُكَرَّرٍ بِنَجَاحٍ وَمُزَامَنَتُهُ لِلْجَمِيعِ!`);
+                await syncTeacherChangesEverywhere(false);
+            } else {
+                showLiveSyncToast('✅ لَا تُوجَدُ أَيُّ عَنَاصِرَ مُكَرَّرَةٍ حَالِيًّا!');
+            }
         }
 
         function renderGradeTabs() {
             const container = document.getElementById('grade-tabs');
             if (!container) return;
 
+            const student = state.isStudentAuthenticated
+                ? (state.studentsList || []).find(s => s.id === state.currentStudentId)
+                : null;
+            const lockedGrade = (student && !state.isTeacherUnlocked) ? Number(student.grade) : null;
+
             let html = '';
             for (let g = 1; g <= 6; g++) {
-                const isSelected = state.currentGrade === g;
-                const isLockedForStudent = state.isStudentAuthenticated && !state.isTeacherUnlocked && g !== state.currentGrade;
+                const gInfo = curriculumData[g];
+                const isActive = Number(state.currentGrade) === g;
+                const isLocked = lockedGrade !== null && lockedGrade !== g;
 
-                html += `
-                    <button type="button" onclick="selectGrade(${g})"
-                        class="py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm border transition flex items-center justify-center gap-1 ${
-                            isSelected
-                                ? 'bg-blue-900 text-amber-300 border-blue-900 shadow-sm'
-                                : isLockedForStudent
-                                    ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                                    : 'bg-white hover:bg-blue-50 text-slate-800 border-slate-200'
-                        }">
-                        <span>${isLockedForStudent ? '🔒' : '📘'}</span>
-                        <span>${curriculumData[g].shortName}</span>
-                    </button>
-                `;
+                if (isLocked) {
+                    html += `
+                        <button type="button" onclick="selectGrade(${g})"
+                            class="py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 cursor-not-allowed opacity-75">
+                            <span>🔒</span>
+                            <span>${gInfo.shortName}</span>
+                        </button>
+                    `;
+                } else {
+                    html += `
+                        <button type="button" onclick="selectGrade(${g})"
+                            class="py-2.5 px-2 rounded-xl border font-bold text-xs sm:text-sm transition active:scale-95 ${
+                                isActive
+                                    ? 'bg-blue-900 text-amber-300 border-blue-900 shadow-sm'
+                                    : 'bg-white hover:bg-blue-50 text-slate-800 border-blue-200'
+                            }">
+                            ${gInfo.shortName}
+                        </button>
+                    `;
+                }
             }
             container.innerHTML = html;
         }
 
         function selectGrade(grade) {
-            if (state.isStudentAuthenticated && !state.isTeacherUnlocked && grade !== state.currentGrade) {
-                showLiveSyncToast(`🔒 أَنْتَ مُسَجَّلٌ فِي ${curriculumData[state.currentGrade].name} حَسَبَ رَقْمِكَ السِّرِّيِّ.`);
+            const targetGrade = Number(grade) || 1;
+            const student = state.isStudentAuthenticated
+                ? (state.studentsList || []).find(s => s.id === state.currentStudentId)
+                : null;
+
+            if (student && !state.isTeacherUnlocked && Number(student.grade) !== targetGrade) {
+                playClickSound();
+                const assignedName = curriculumData[student.grade]?.name || '';
+                showLiveSyncToast(`🔒 هَذَا الحِسَابُ مُخَصَّصٌ لِـ (${assignedName}) فَقَطْ حَسَبَ تَحْدِيدِ المُعَلِّمِ.`);
                 return;
             }
+
             playClickSound();
             stopReading();
-            state.currentGrade = grade;
+            state.currentGrade = targetGrade;
             state.currentStoryIndex = 0;
-            if (state.isTeacherUnlocked) {
-                setSpeed(curriculumData[grade].defaultWpm, false);
-            }
+            state.wpm = curriculumData[targetGrade]?.defaultWpm ?? 60;
+
             renderGradeTabs();
             renderStoryPills();
+            setSpeed(state.wpm, false);
             loadCurrentStory();
         }
 
         function renderStoryPills() {
             const container = document.getElementById('story-pills');
             const countBadge = document.getElementById('grade-stories-count');
-            const stories = getStoriesForGrade(state.currentGrade);
-            if (countBadge) countBadge.textContent = `${stories.length} نُصُوصٍ`;
-
             if (!container) return;
+
+            const stories = getStoriesForGrade(state.currentGrade);
+            if (countBadge) {
+                countBadge.textContent = `${stories.length} دُرُوسٍ`;
+            }
+
             if (stories.length === 0) {
-                container.innerHTML = `<span class="text-xs text-slate-500">لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا.</span>`;
+                container.innerHTML = `<div class="text-xs text-slate-500 font-bold py-2">لَا تُوجَدُ نُصُوصٌ فِي هَذَا الصَّفِّ حَالِيًّا.</div>`;
                 return;
             }
 
+            if (state.currentStoryIndex >= stories.length) {
+                state.currentStoryIndex = 0;
+            }
+
             container.innerHTML = stories.map((story, idx) => {
-                const active = idx === state.currentStoryIndex;
+                const isActive = idx === state.currentStoryIndex;
                 return `
                     <button type="button" onclick="selectStory(${idx})"
-                        class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition ${
-                            active
-                                ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-2xs'
-                                : 'bg-slate-50 hover:bg-blue-50 text-slate-700 border-slate-200'
+                        class="px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition active:scale-95 ${
+                            isActive
+                                ? 'bg-blue-900 text-amber-300 border-blue-900 shadow-xs'
+                                : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200'
                         }">
                         ${idx + 1}. ${story.title}
                     </button>
@@ -2797,7 +2932,7 @@
         function selectStory(index) {
             playClickSound();
             stopReading();
-            state.currentStoryIndex = index;
+            state.currentStoryIndex = Number(index) || 0;
             renderStoryPills();
             loadCurrentStory();
         }
@@ -2805,73 +2940,91 @@
         function loadCurrentStory() {
             const stories = getStoriesForGrade(state.currentGrade);
             const story = stories[state.currentStoryIndex] || stories[0];
+
+            const titleEl = document.getElementById('current-story-title');
+            const fsTitleEl = document.getElementById('fs-story-title');
+            const tagEl = document.getElementById('current-story-tag');
+            const wordCountEl = document.getElementById('word-count-label');
+            const hlDisplay = document.getElementById('highlight-display');
+            const fsHlDisplay = document.getElementById('fs-highlight-display');
+            const rsvpBox = document.getElementById('rsvp-word-box');
+            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+
             if (!story) {
-                document.getElementById('current-story-title').textContent = 'لَا يُوجَدُ نَصٌّ';
-                document.getElementById('fs-story-title').textContent = 'لَا يُوجَدُ نَصٌّ';
-                document.getElementById('highlight-display').innerHTML = '';
-                document.getElementById('fs-highlight-display').innerHTML = '';
                 state.words = [];
+                state.currentWordIndex = 0;
+                if (titleEl) titleEl.textContent = 'لَا يُوجَدُ نَصٌّ مُحَدَّدٌ';
+                if (fsTitleEl) fsTitleEl.textContent = 'لَا يُوجَدُ نَصٌّ مُحَدَّدٌ';
+                if (tagEl) tagEl.textContent = '';
+                if (wordCountEl) wordCountEl.textContent = '0';
+                if (hlDisplay) hlDisplay.innerHTML = '';
+                if (fsHlDisplay) fsHlDisplay.innerHTML = '';
+                if (rsvpBox) rsvpBox.textContent = 'اسْتَعِدَّ';
+                if (fsRsvpBox) fsRsvpBox.textContent = 'اسْتَعِدَّ';
+                updateEstimatedTime();
+                updateProgressBar(0);
                 return;
             }
 
-            document.getElementById('current-story-title').textContent = story.title;
-            document.getElementById('fs-story-title').textContent = story.title;
-            document.getElementById('current-story-tag').textContent = story.tag || 'نَصٌّ قِرَائِيٌّ';
-
-            const cleanWords = story.text.trim().split(/\s+/).filter(Boolean);
-            state.words = cleanWords;
+            state.words = String(story.text || '')
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean);
             state.currentWordIndex = 0;
 
-            document.getElementById('word-count-label').textContent = cleanWords.length;
+            if (titleEl) titleEl.textContent = story.title;
+            if (fsTitleEl) fsTitleEl.textContent = story.title;
+            if (tagEl) tagEl.textContent = story.tag || '';
+            if (wordCountEl) wordCountEl.textContent = String(state.words.length);
+
+            if (hlDisplay) {
+                hlDisplay.innerHTML = state.words
+                    .map((w, i) => `<span id="word-span-${i}" class="arabic-word">${w}</span>`)
+                    .join(' ');
+            }
+
+            if (fsHlDisplay) {
+                fsHlDisplay.innerHTML = state.words
+                    .map((w, i) => `<span id="fs-word-span-${i}" class="arabic-word">${w}</span>`)
+                    .join(' ');
+            }
+
+            const firstWord = state.words[0] || 'اسْتَعِدَّ';
+            if (rsvpBox) rsvpBox.textContent = firstWord;
+            if (fsRsvpBox) fsRsvpBox.textContent = firstWord;
+
             updateEstimatedTime();
-
-            const highlightEl = document.getElementById('highlight-display');
-            highlightEl.innerHTML = cleanWords
-                .map((word, idx) => `<span id="word-span-${idx}" class="arabic-word">${word}</span>`)
-                .join(' ');
-
-            const fsHighlightEl = document.getElementById('fs-highlight-display');
-            fsHighlightEl.innerHTML = cleanWords
-                .map((word, idx) => `<span id="fs-word-span-${idx}" class="arabic-word">${word}</span>`)
-                .join(' ');
-
-            const firstWord = cleanWords[0] || 'اسْتَعِدَّ';
-            document.getElementById('rsvp-word-box').textContent = firstWord;
-            document.getElementById('fs-rsvp-word-box').textContent = firstWord;
             updateProgressBar(0);
+            updatePlayButtonUI();
         }
 
-        // ==================== التحكم بالسرعة (من 10 إلى 175) وأوضاع القراءة وملء الشاشة ====================
-        function adjustSpeedBy(delta) {
-            setSpeed((state.wpm || 10) + delta, true);
+        function getSpeedTitle(wpm) {
+            if (wpm <= 15) return 'مُبْتَدِئٌ 🌱';
+            if (wpm <= 40) return 'سُلَحْفَاةٌ 🐢';
+            if (wpm <= 75) return 'أَرْنَبٌ 🐇';
+            if (wpm <= 105) return 'حِصَانٌ 🐎';
+            if (wpm <= 135) return 'فَهْدٌ 🐆';
+            if (wpm <= 160) return 'صَقْرٌ 🦅';
+            return 'صَارُوخٌ 🚀';
         }
 
         function setSpeed(wpm, playSound = true) {
             if (playSound) playClickSound();
-            const parsed = (wpm === '' || wpm === null || wpm === undefined || isNaN(Number(wpm))) ? 60 : Number(wpm);
-            state.wpm = Math.max(10, Math.min(175, Math.round(parsed)));
+            const clamped = Math.max(10, Math.min(175, Number(wpm) || 10));
+            state.wpm = clamped;
 
             const slider = document.getElementById('wpm-slider');
-            if (slider) slider.value = state.wpm;
+            if (slider) slider.value = String(clamped);
 
             const badge = document.getElementById('wpm-badge');
-            if (badge) {
-                if (state.wpm >= 10 && state.wpm < 30) {
-                    badge.textContent = `${state.wpm} كَلِمَةً / دَقِيقَةً (مُبْتَدِئٌ 🌱)`;
-                } else {
-                    badge.textContent = `${state.wpm} كَلِمَةً / دَقِيقَةً`;
-                }
-            }
+            if (badge) badge.textContent = `${clamped} كَلِمَةً / دَقِيقَةً (${getSpeedTitle(clamped)})`;
 
             const fsBadge = document.getElementById('fs-wpm-badge');
-            if (fsBadge) {
-                fsBadge.textContent = `${state.wpm} ك/د`;
-            }
+            if (fsBadge) fsBadge.textContent = `${clamped} ك/د`;
 
             document.querySelectorAll('.speed-preset-btn').forEach(btn => {
-                const btnWpm = Number(btn.getAttribute('data-wpm'));
-                const isBeginnerActive = btnWpm === 10 && state.wpm >= 10 && state.wpm < 30;
-                if (btnWpm === state.wpm || isBeginnerActive) {
+                const presetVal = Number(btn.getAttribute('data-wpm'));
+                if (presetVal === clamped) {
                     btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-blue-900 text-amber-300 border-blue-900 shadow-xs';
                 } else {
                     btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200';
@@ -2881,9 +3034,12 @@
             updateEstimatedTime();
 
             if (state.isPlaying && !state.isPaused) {
-                clearInterval(state.timerId);
                 startTimerLoop();
             }
+        }
+
+        function adjustSpeedBy(delta) {
+            setSpeed((state.wpm || 10) + Number(delta || 0), true);
         }
 
         function updateEstimatedTime() {
@@ -3251,9 +3407,12 @@
 
             if (action.type === 'deleteStory' && action.story) {
                 const stId = action.story.id;
-                if (stId.startsWith('custom_')) {
-                    state.sharedTeacherStories = state.sharedTeacherStories.filter(s => s.id !== stId);
-                } else if (!state.deletedDefaultKeys.includes(stId)) {
+                if (!Array.isArray(state.deletedStoryIds)) state.deletedStoryIds = [];
+                if (stId && !state.deletedStoryIds.includes(stId)) {
+                    state.deletedStoryIds.push(stId);
+                }
+                state.sharedTeacherStories = (state.sharedTeacherStories || []).filter(s => s.id !== stId);
+                if (!String(stId).startsWith('custom_') && !state.deletedDefaultKeys.includes(stId)) {
                     state.deletedDefaultKeys.push(stId);
                 }
                 state.currentStoryIndex = 0;
@@ -3261,7 +3420,9 @@
                 loadCurrentStory();
                 await syncTeacherChangesEverywhere(true);
             } else if (action.type === 'restoreDefaults') {
+                const defaultIds = new Set(Object.values(curriculumData).flatMap(g => (g.stories || []).map(s => s.id)));
                 state.deletedDefaultKeys = [];
+                state.deletedStoryIds = (state.deletedStoryIds || []).filter(id => !defaultIds.has(id));
                 state.currentStoryIndex = 0;
                 renderStoryPills();
                 loadCurrentStory();
