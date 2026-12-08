@@ -2,8 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="الأوائل مع أستاذ وائل">
     <title>الأوائل مع أستاذ وائل للقراءة السريعة</title>
+    <link id="dynamic-manifest-link" rel="manifest" href="">
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="">
     <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- تحميل خط النسخ العربي بشكل غير معطّل لفتح الصفحة فوراً -->
@@ -60,6 +66,21 @@
             color: #1e3a8a;
         }
 
+        /* ألوان وضع ملء الشاشة للتتبع المضيء */
+        .fs-highlight-container .arabic-word {
+            color: #e2e8f0;
+        }
+        .fs-highlight-container .arabic-word.read-word {
+            color: #93c5fd;
+        }
+        .fs-highlight-container .arabic-word.active-word {
+            background-color: #facc15;
+            color: #0f172a;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(250, 204, 21, 0.6);
+            transform: scale(1.08);
+        }
+
         .rsvp-word-box {
             font-family: var(--naskh-font);
             letter-spacing: 0 !important;
@@ -85,7 +106,7 @@
 <body class="text-slate-800 select-none">
 
     <!-- إشعار المزامنة الفورية العائم -->
-    <div id="live-sync-toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 hidden transform transition-all duration-300">
+    <div id="live-sync-toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[70] hidden transform transition-all duration-300">
         <div class="bg-slate-900/95 text-white border border-amber-400/60 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3">
             <span class="text-xl shrink-0">☁️</span>
             <p id="live-sync-toast-text" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
@@ -109,7 +130,7 @@
                     لِتَنْمِيَةِ مَهَارَاتِ القِرَاءَةِ السَّرِيعَةِ وَالفَهْمِ الِاسْتِيعَابِيِّ
                 </p>
 
-                <!-- مؤشر حالة المزامنة السحابية -->
+                <!-- مؤشر حالة المزامنة السحابية + زر التحديث + زر تثبيت التطبيق -->
                 <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/70 px-3 py-1 rounded-full text-xs text-emerald-300 font-bold">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
@@ -119,6 +140,11 @@
                             class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 px-2.5 py-1 rounded-full text-xs font-bold transition active:scale-95">
                         <span>🔄</span>
                         <span>تَحْدِيثٌ الآنَ</span>
+                    </button>
+                    <button type="button" onclick="triggerInstallApp()"
+                            class="install-app-trigger-btn inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1 rounded-full text-xs font-bold shadow-md transition active:scale-95">
+                        <span>📲</span>
+                        <span>تَثْبِيتُ التَّطْبِيقِ</span>
                     </button>
                 </div>
             </div>
@@ -179,9 +205,13 @@
                     <p id="student-pin-error" class="hidden text-center text-xs sm:text-sm font-bold text-rose-600 mt-2.5 bg-rose-50 border border-rose-200 rounded-xl py-2 px-3"></p>
                 </div>
 
-                <!-- زر دخول المعلم -->
+                <!-- زر دخول المعلم وتثبيت التطبيق -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
-                    <span class="text-xs text-slate-500 font-semibold">خَاصٌّ بِإِدَارَةِ المِنَصَّةِ وَالطُّلَّابِ:</span>
+                    <button type="button" onclick="triggerInstallApp()"
+                            class="install-app-trigger-btn inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition active:scale-95">
+                        <span>📲</span>
+                        <span>تَثْبِيتُ التَّطْبِيقِ عَلَى الشَّاشَةِ</span>
+                    </button>
                     <button type="button" onclick="openTeacherPinModal()"
                             class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition active:scale-95">
                         <span>🔐</span>
@@ -216,22 +246,29 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <!-- زر تثبيت التطبيق -->
+                    <button type="button" onclick="triggerInstallApp()"
+                            class="install-app-trigger-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-xs transition active:scale-95 flex items-center gap-1">
+                        <span>📲</span>
+                        <span>تَثْبِيتٌ</span>
+                    </button>
+
                     <!-- عداد النجوم -->
-                    <div class="bg-amber-400/20 border border-amber-300/60 text-amber-300 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                    <div class="bg-amber-400/20 border border-amber-300/60 text-amber-300 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1">
                         <span>⭐</span>
                         <span id="star-count">0</span>
                     </div>
 
                     <!-- زر وضع المعلم -->
                     <button type="button" id="teacher-mode-btn" onclick="handleTeacherHeaderBtnClick()"
-                            class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-300 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95">
+                            class="bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-amber-300 px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95">
                         🔐 المُعَلِّمُ
                     </button>
 
                     <!-- زر الخروج لبوابة الدخول -->
                     <button type="button" onclick="logoutToEntryGate()"
-                            class="bg-rose-600/90 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95">
+                            class="bg-rose-600/90 hover:bg-rose-700 text-white px-2.5 sm:px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95">
                         🚪 خُرُوجٌ
                     </button>
                 </div>
@@ -341,8 +378,11 @@
                     </span>
                 </div>
 
-                <!-- الأزرار الستة المتدرجة (30، 60، 90، 120، 150، 175) -->
-                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="speed-presets">
+                <!-- الأزرار السبعة المتدرجة (من مبتدئ ١٠ إلى ١٧٥) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2" id="speed-presets">
+                    <button type="button" data-wpm="10" onclick="setSpeed(10)" class="speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition">
+                        🌱 مُبْتَدِئٌ (١٠)
+                    </button>
                     <button type="button" data-wpm="30" onclick="setSpeed(30)" class="speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition">
                         🐢 سُلَحْفَاةٌ (٣٠)
                     </button>
@@ -363,13 +403,17 @@
                     </button>
                 </div>
 
-                <!-- شريط التمرير + تبديل وضع القراءة -->
+                <!-- شريط التمرير من ١٠ إلى ١٧٥ + أزرار الضبط الدقيق للمبتدئ + تبديل وضع القراءة -->
                 <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
                     <div class="w-full flex items-center gap-2">
-                        <span class="text-xs font-bold text-slate-500">٣٠</span>
-                        <input type="range" id="wpm-slider" min="30" max="175" step="5" value="60"
+                        <button type="button" onclick="adjustSpeedBy(-1)" title="إنقاص السرعة"
+                                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-100 text-blue-950 font-bold text-base shrink-0 border border-slate-300">−</button>
+                        <span class="text-xs font-bold text-slate-500">١٠</span>
+                        <input type="range" id="wpm-slider" min="10" max="175" step="1" value="60"
                                oninput="setSpeed(parseInt(this.value, 10))" class="w-full cursor-pointer">
                         <span class="text-xs font-bold text-slate-500">١٧٥</span>
+                        <button type="button" onclick="adjustSpeedBy(1)" title="زيادة السرعة"
+                                class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-100 text-blue-950 font-bold text-base shrink-0 border border-slate-300">+</button>
                     </div>
 
                     <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0 w-full sm:w-auto justify-center">
@@ -425,6 +469,10 @@
                             class="bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95">
                         ▶️ ابْدَأِ القِرَاءَةَ
                     </button>
+                    <button type="button" onclick="openFullscreenReading()"
+                            class="bg-blue-900 hover:bg-blue-950 text-amber-300 font-bold text-sm sm:text-base px-4 py-3 rounded-2xl shadow-xs transition active:scale-95">
+                        ⛶ مِلْءُ الشَّاشَةِ
+                    </button>
                     <button type="button" onclick="resetReading()"
                             class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-2xs transition active:scale-95">
                         🔄 إِعَادَةٌ
@@ -438,7 +486,82 @@
         </main>
     </div>
 
-    <!-- ==================== ٣. النوافذ المنبثقة (Modals) ==================== -->
+    <!-- ==================== ٣. شاشة القراءة الكاملة (Fullscreen Reading Mode) ==================== -->
+    <div id="fullscreen-reading-overlay" class="fixed inset-0 z-50 hidden bg-slate-950 text-white flex flex-col">
+        <!-- الشريط العلوي لملء الشاشة -->
+        <div class="bg-slate-900/95 border-b border-slate-800 px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="text-amber-400 text-lg">📖</span>
+                <h3 id="fs-story-title" class="text-sm sm:text-lg font-bold text-amber-300 truncate"></h3>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- تحكم سريع بالسرعة داخل ملء الشاشة -->
+                <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-xl px-2 py-1">
+                    <button type="button" onclick="adjustSpeedBy(-5)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold text-sm">−</button>
+                    <span id="fs-wpm-badge" class="text-xs sm:text-sm font-bold text-white px-2">60 ك/د</span>
+                    <button type="button" onclick="adjustSpeedBy(5)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-amber-300 font-bold text-sm">+</button>
+                </div>
+
+                <!-- تبديل الوميض / التتبع داخل ملء الشاشة -->
+                <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl">
+                    <button type="button" id="fs-mode-rsvp-btn" onclick="setReadingMode('rsvp')"
+                            class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300">
+                        ⚡ وميض
+                    </button>
+                    <button type="button" id="fs-mode-highlight-btn" onclick="setReadingMode('highlight')"
+                            class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300">
+                        📖 تتبع
+                    </button>
+                </div>
+
+                <!-- زر الخروج من ملء الشاشة -->
+                <button type="button" onclick="exitFullscreenReading(true)"
+                        class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md transition active:scale-95">
+                    ✕ إِنْهَاءُ مِلْءِ الشَّاشَةِ
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التقدم في ملء الشاشة -->
+        <div class="w-full h-2 bg-slate-800 shrink-0">
+            <div id="fs-reading-progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-400 transition-all duration-150" style="width: 0%"></div>
+        </div>
+
+        <!-- منطقة القراءة الموسعة بملء الشاشة -->
+        <div class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 overflow-y-auto">
+            <!-- عرض الوميض السريع بملء الشاشة -->
+            <div id="fs-rsvp-display" class="w-full h-full flex flex-col items-center justify-center">
+                <div class="text-xs sm:text-sm text-amber-300/80 font-bold mb-4">رَكِّزْ نَظَرَكَ فِي مُنْتَصَفِ الشَّاشَةِ</div>
+                <div id="fs-rsvp-word-box" class="rsvp-word-box text-5xl sm:text-7xl md:text-8xl font-bold text-amber-300 px-8 py-8 sm:px-14 sm:py-10 rounded-3xl bg-slate-900 border-2 border-amber-400/70 min-w-[260px] sm:min-w-[380px] text-center shadow-2xl">
+                    اسْتَعِدَّ
+                </div>
+            </div>
+
+            <!-- عرض التتبع المضيء بملء الشاشة -->
+            <div id="fs-highlight-display" class="hidden fs-highlight-container w-full max-w-4xl my-auto p-4 sm:p-8 text-3xl sm:text-5xl leading-[2.4] text-right arabic-intact-text">
+                <!-- تُحقن الكلمات المتصلة هنا -->
+            </div>
+        </div>
+
+        <!-- أزرار التحكم السفلية في ملء الشاشة -->
+        <div class="bg-slate-900/95 border-t border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <button type="button" id="fs-play-pause-btn" onclick="togglePlayPause(false)"
+                    class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95">
+                ⏸️ إِيقَافٌ مُؤَقَّتٌ
+            </button>
+            <button type="button" onclick="resetReading()"
+                    class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-sm sm:text-base px-5 py-3 rounded-2xl transition active:scale-95">
+                🔄 إِعَادَةٌ
+            </button>
+            <button type="button" onclick="exitFullscreenReading(true); openQuizModal();"
+                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-lg transition active:scale-95">
+                🧠 اخْتِبَارُ الفَهْمِ
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ٤. النوافذ المنبثقة (Modals) ==================== -->
 
     <!-- أ. نافذة الرقم السري للمعلم -->
     <div id="teacher-pin-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
@@ -456,7 +579,48 @@
         </div>
     </div>
 
-    <!-- ب. نافذة إدارة الطلبة والهدايا والأرقام السرية (للمعلم فقط) -->
+    <!-- ب. نافذة تثبيت التطبيق على الشاشة الرئيسية -->
+    <div id="install-app-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-400 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <h3 class="text-lg sm:text-xl font-bold text-blue-950">📲 تَثْبِيتُ التَّطْبِيقِ عَلَى جِهَازِكَ</h3>
+                <button type="button" onclick="closeModal('install-app-modal')" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-semibold">
+                ثَبِّتْ تَطْبِيقَ <span class="text-blue-900 font-bold">«الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ»</span> عَلَى شَاشَةِ جَوَّالِكَ أَوْ جِهَازِكَ اللَّوْحِيِّ لِفَتْحِهِ مُبَاشَرَةً كَتَطْبِيقٍ مُسْتَقِلٍّ بِلَا مُتَصَفِّحٍ:
+            </p>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-1.5">
+                <div class="text-xs sm:text-sm font-bold text-emerald-950">🤖 لِأَجْهِزَةِ الأَنْدْرُويدِ (Chrome / Samsung):</div>
+                <ol class="text-xs text-slate-700 list-decimal pr-4 space-y-1">
+                    <li>اضْغَطْ عَلَى النِّقَاطِ الثَّلَاثِ <span class="font-bold">(⋮)</span> فِي أَعْلَى أَوْ أَسْفَلِ المُتَصَفِّحِ.</li>
+                    <li>اخْتَرْ <span class="font-bold text-emerald-900">«تَثْبِيتُ التَّطْبِيقِ»</span> أَوْ <span class="font-bold text-emerald-900">«الإِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ»</span>.</li>
+                </ol>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 space-y-1.5">
+                <div class="text-xs sm:text-sm font-bold text-blue-950">🍎 لِأَجْهِزَةِ الآيْفُونِ وَالآيْبَادِ (Safari):</div>
+                <ol class="text-xs text-slate-700 list-decimal pr-4 space-y-1">
+                    <li>اضْغَطْ عَلَى أَيْقُونَةِ المُشَارَكَةِ <span class="font-bold">(⬆️)</span> فِي أَسْفَلِ الشَّاشَةِ.</li>
+                    <li>اخْتَرْ <span class="font-bold text-blue-900">«إِضَافَةٌ إِلَى الصَّفْحَةِ الرَّئِيسِيَّةِ» (Add to Home Screen)</span> ثُمَّ اضْغَطْ <span class="font-bold">«إِضَافَةٌ»</span>.</li>
+                </ol>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="copyPermanentStudentLink(); closeModal('install-app-modal');"
+                        class="flex-1 bg-blue-900 hover:bg-blue-950 text-amber-300 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition">
+                    🔗 نَسْخُ رَابِطِ التَّطْبِيقِ
+                </button>
+                <button type="button" onclick="closeModal('install-app-modal')"
+                        class="px-5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition">
+                    حَسَنًا
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ج. نافذة إدارة الطلبة والهدايا والأرقام السرية (للمعلم فقط) -->
     <div id="students-manager-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl border-2 border-purple-300">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200 shrink-0">
@@ -524,7 +688,7 @@
         </div>
     </div>
 
-    <!-- ج. نافذة إضافة نص جديد (للمعلم فقط) -->
+    <!-- د. نافذة إضافة نص جديد (للمعلم فقط) -->
     <div id="add-story-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border-2 border-emerald-300 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-200 pb-2">
@@ -578,7 +742,7 @@
         </div>
     </div>
 
-    <!-- د. نافذة تغيير صورة التطبيق (للمعلم فقط) -->
+    <!-- هـ. نافذة تغيير صورة التطبيق (للمعلم فقط) -->
     <div id="icon-settings-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-blue-300 space-y-4 text-center">
             <h3 class="text-lg font-bold text-blue-950">🖼️ تَغْيِيرُ شِعَارِ التَّطْبِيقِ (لِلْمُعَلِّمِ فَقَطْ)</h3>
@@ -601,7 +765,7 @@
         </div>
     </div>
 
-    <!-- هـ. نافذة اختبار الفهم الاستيعابي -->
+    <!-- و. نافذة اختبار الفهم الاستيعابي -->
     <div id="quiz-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
             <div class="flex items-center justify-between">
@@ -614,7 +778,7 @@
         </div>
     </div>
 
-    <!-- و. نافذة تأكيد الحذف / الاستعادة -->
+    <!-- ز. نافذة تأكيد الحذف / الاستعادة -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-rose-300 text-center space-y-4">
             <div class="text-4xl">⚠️</div>
@@ -627,11 +791,11 @@
         </div>
     </div>
 
-    <!-- ==================== ٤. المنطق البرمجي وبيانات المنهج والمزامنة السحابية الفورية ==================== -->
+    <!-- ==================== ٥. المنطق البرمجي وبيانات المنهج والمزامنة السحابية الفورية ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v9';
-        const LEGACY_KEYS = ['alawael_wael_speed_reading_v8', 'alawael_wael_speed_reading_v7', 'alawael_wael_speed_reading_v6', 'alawael_wael_speed_reading_v5'];
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v10';
+        const LEGACY_KEYS = ['alawael_wael_speed_reading_v9', 'alawael_wael_speed_reading_v8', 'alawael_wael_speed_reading_v7', 'alawael_wael_speed_reading_v6'];
         const NTFY_FULL_TOPIC = 'alawael_wael_omarelshafei11_full_v9';
         const KV_APP_KEY = 'alawaelwaelomarelshafei11v9';
         const KV_URI_ITEM = 'latestclouduri';
@@ -679,7 +843,7 @@
             1: {
                 name: 'الصَّفُّ الأَوَّلُ',
                 shortName: 'الأَوَّلُ',
-                defaultWpm: 30,
+                defaultWpm: 10,
                 stories: [
                     {
                         id: 'g1_letters_alpha',
@@ -1091,6 +1255,7 @@
             mode: 'rsvp',
             isPlaying: false,
             isPaused: false,
+            isFullscreenReading: false,
             currentWordIndex: 0,
             words: [],
             timerId: null,
@@ -1115,7 +1280,72 @@
         let editingStudentPhotoTargetId = null;
         let sseFullConnection = null;
         let isPullingUpdates = false;
+        let deferredInstallPrompt = null;
         const processedMessageIds = new Set();
+
+        // ==================== تهيئة التثبيت (PWA Install Prompt + Manifest) ====================
+        function setupPwaManifestAndInstall() {
+            try {
+                const svgIconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEFAULT_LOGO_SVG.trim());
+                const appleIcon = document.getElementById('dynamic-apple-icon');
+                if (appleIcon) appleIcon.href = svgIconDataUrl;
+
+                const manifestObj = {
+                    name: 'الأوائل مع أستاذ وائل للقراءة السريعة',
+                    short_name: 'الأوائل',
+                    description: 'منصة القراءة السريعة والفهم الاستيعابي مع أستاذ وائل',
+                    start_url: window.location.href.split('#')[0],
+                    display: 'standalone',
+                    background_color: '#0f172a',
+                    theme_color: '#1e3a8a',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [
+                        {
+                            src: svgIconDataUrl,
+                            sizes: '192x192',
+                            type: 'image/svg+xml',
+                            purpose: 'any maskable'
+                        },
+                        {
+                            src: svgIconDataUrl,
+                            sizes: '512x512',
+                            type: 'image/svg+xml',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('dynamic-manifest-link');
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (e) {}
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                showLiveSyncToast('🎉 تَمَّ تَثْبِيتُ تَطْبِيقِ «الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ» عَلَى جِهَازِكَ بِنَجَاحٍ!');
+            });
+        }
+
+        async function triggerInstallApp() {
+            playClickSound();
+            if (deferredInstallPrompt) {
+                try {
+                    deferredInstallPrompt.prompt();
+                    const choiceResult = await deferredInstallPrompt.userChoice;
+                    if (choiceResult && choiceResult.outcome === 'accepted') {
+                        deferredInstallPrompt = null;
+                        return;
+                    }
+                } catch (e) {}
+            }
+            document.getElementById('install-app-modal').classList.remove('hidden');
+        }
 
         // ==================== دالة جلب سريعة بمهلة زمنية لمنع أي بطء في المعاينة ====================
         async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
@@ -1232,7 +1462,6 @@
                 }
             } catch (e) {}
 
-            // دعم قراءة رابط السحابة إذا أُرسل في الرابط
             try {
                 const urlParams = new URLSearchParams(window.location.search);
                 const cloudParam = (urlParams.get('cloud') || '').trim();
@@ -1243,7 +1472,6 @@
                 }
             } catch (e) {}
 
-            // طالب تجريبي افتراضي واحد لتسهيل التجربة قبل إضافة الطلبة
             if (!Array.isArray(state.studentsList) || state.studentsList.length === 0) {
                 state.studentsList = [
                     {
@@ -1334,7 +1562,6 @@
             return true;
         }
 
-        // ١. الحفظ في السحابة الدائمة + تحديث المؤشر الثابت المشترك لجميع الطلبة
         async function saveToPermanentCloudStore(fullPayload) {
             let activeUri = state.cloudUri || '';
 
@@ -1388,7 +1615,6 @@
             if (activeUri) {
                 state.cloudUri = activeUri;
                 saveLocalState();
-                // حفظ رابط السحابة في مفتاح ثابت معروف لجميع أجهزة الطلاب تلقائياً
                 try {
                     const encodedUri = encodeURIComponent(activeUri);
                     await fetchWithTimeout(`${KV_BASE_URL}/UpdateValue/${KV_APP_KEY}/${KV_URI_ITEM}/${encodedUri}`, {
@@ -1400,7 +1626,6 @@
             return activeUri;
         }
 
-        // ٢. البث الفوري الكامل في طلب واحد مستقل
         async function broadcastFullPayloadSingleRequest(fullPayload) {
             try {
                 const bodyStr = JSON.stringify(fullPayload);
@@ -1465,7 +1690,6 @@
         async function pollNtfyFullTopic(notifyUser = false) {
             let appliedAny = false;
             try {
-                // جلب آخر رسائل خلال 30 دقيقة فقط لتسريع التحميل وعدم تنزيل سجل قديم ضخم
                 const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FULL_TOPIC}/json?poll=1&since=30m`, { cache: 'no-store' }, 4000);
                 if (res.ok) {
                     const txt = await res.text();
@@ -1526,14 +1750,12 @@
                 };
             } catch (e) {}
 
-            // فحص دوري كل 8 ثوانٍ لضمان وصول التحديثات بدون إجهاد الشبكة
             setInterval(() => {
                 if (!state.isTeacherUnlocked) {
                     pullAllCloudUpdates(true);
                 }
             }, 8000);
 
-            // فحص فوري عند رجوع الطالب إلى شاشة التطبيق أو فتح قفل الجوال
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible' && !state.isTeacherUnlocked) {
                     pullAllCloudUpdates(true);
@@ -1686,7 +1908,7 @@
             state.currentStudentId = matchedStudent.id;
             state.currentGrade = Number(matchedStudent.grade) || 1;
             state.currentStoryIndex = 0;
-            state.wpm = curriculumData[state.currentGrade]?.defaultWpm || 60;
+            state.wpm = curriculumData[state.currentGrade]?.defaultWpm ?? 60;
 
             playSuccessFanfare();
             enterMainAppView();
@@ -1747,6 +1969,7 @@
         }
 
         function logoutToEntryGate() {
+            exitFullscreenReading(false);
             stopReading();
             playClickSound();
             state.isTeacherUnlocked = false;
@@ -2278,12 +2501,15 @@
             const story = stories[state.currentStoryIndex] || stories[0];
             if (!story) {
                 document.getElementById('current-story-title').textContent = 'لَا يُوجَدُ نَصٌّ';
+                document.getElementById('fs-story-title').textContent = 'لَا يُوجَدُ نَصٌّ';
                 document.getElementById('highlight-display').innerHTML = '';
+                document.getElementById('fs-highlight-display').innerHTML = '';
                 state.words = [];
                 return;
             }
 
             document.getElementById('current-story-title').textContent = story.title;
+            document.getElementById('fs-story-title').textContent = story.title;
             document.getElementById('current-story-tag').textContent = story.tag || 'نَصٌّ قِرَائِيٌّ';
 
             const cleanWords = story.text.trim().split(/\s+/).filter(Boolean);
@@ -2298,24 +2524,53 @@
                 .map((word, idx) => `<span id="word-span-${idx}" class="arabic-word">${word}</span>`)
                 .join(' ');
 
-            document.getElementById('rsvp-word-box').textContent = cleanWords[0] || 'اسْتَعِدَّ';
-            updateProgressBar();
+            const fsHighlightEl = document.getElementById('fs-highlight-display');
+            fsHighlightEl.innerHTML = cleanWords
+                .map((word, idx) => `<span id="fs-word-span-${idx}" class="arabic-word">${word}</span>`)
+                .join(' ');
+
+            const firstWord = cleanWords[0] || 'اسْتَعِدَّ';
+            document.getElementById('rsvp-word-box').textContent = firstWord;
+            document.getElementById('fs-rsvp-word-box').textContent = firstWord;
+            updateProgressBar(0);
         }
 
-        // ==================== التحكم بالسرعة وأوضاع القراءة ====================
+        // ==================== التحكم بالسرعة (من 0 إلى 175) وأوضاع القراءة وملء الشاشة ====================
+        function adjustSpeedBy(delta) {
+            setSpeed((state.wpm || 0) + delta, true);
+        }
+
+        // ==================== التحكم بالسرعة (من 10 إلى 175) وأوضاع القراءة وملء الشاشة ====================
+        function adjustSpeedBy(delta) {
+            setSpeed((state.wpm || 10) + delta, true);
+        }
+
         function setSpeed(wpm, playSound = true) {
             if (playSound) playClickSound();
-            state.wpm = Math.max(30, Math.min(175, Number(wpm) || 60));
+            const parsed = (wpm === '' || wpm === null || wpm === undefined || isNaN(Number(wpm))) ? 60 : Number(wpm);
+            state.wpm = Math.max(10, Math.min(175, Math.round(parsed)));
 
             const slider = document.getElementById('wpm-slider');
             if (slider) slider.value = state.wpm;
 
             const badge = document.getElementById('wpm-badge');
-            if (badge) badge.textContent = `${state.wpm} كَلِمَةً / دَقِيقَةً`;
+            if (badge) {
+                if (state.wpm >= 10 && state.wpm < 30) {
+                    badge.textContent = `${state.wpm} كَلِمَةً / دَقِيقَةً (مُبْتَدِئٌ 🌱)`;
+                } else {
+                    badge.textContent = `${state.wpm} كَلِمَةً / دَقِيقَةً`;
+                }
+            }
+
+            const fsBadge = document.getElementById('fs-wpm-badge');
+            if (fsBadge) {
+                fsBadge.textContent = `${state.wpm} ك/د`;
+            }
 
             document.querySelectorAll('.speed-preset-btn').forEach(btn => {
                 const btnWpm = Number(btn.getAttribute('data-wpm'));
-                if (btnWpm === state.wpm) {
+                const isBeginnerActive = btnWpm === 10 && state.wpm >= 10 && state.wpm < 30;
+                if (btnWpm === state.wpm || isBeginnerActive) {
                     btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-blue-900 text-amber-300 border-blue-900 shadow-xs';
                 } else {
                     btn.className = 'speed-preset-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-bold transition bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200';
@@ -2332,9 +2587,11 @@
 
         function updateEstimatedTime() {
             const totalWords = state.words.length || 0;
-            const seconds = totalWords > 0 ? Math.max(1, Math.round((totalWords / state.wpm) * 60)) : 0;
             const el = document.getElementById('est-time-label');
-            if (el) el.textContent = seconds;
+            if (!el) return;
+            const safeWpm = Math.max(10, state.wpm || 10);
+            const seconds = totalWords > 0 ? Math.max(1, Math.round((totalWords / safeWpm) * 60)) : 0;
+            el.textContent = seconds;
         }
 
         function setReadingMode(mode, playSound = true) {
@@ -2346,20 +2603,71 @@
             const hlBox = document.getElementById('highlight-display');
             const rsvpBox = document.getElementById('rsvp-display');
 
+            const fsHlBtn = document.getElementById('fs-mode-highlight-btn');
+            const fsRsvpBtn = document.getElementById('fs-mode-rsvp-btn');
+            const fsHlBox = document.getElementById('fs-highlight-display');
+            const fsRsvpBox = document.getElementById('fs-rsvp-display');
+
             if (mode === 'highlight') {
                 hlBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs';
                 rsvpBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
                 hlBox.classList.remove('hidden');
                 rsvpBox.classList.add('hidden');
+
+                fsHlBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300';
+                fsRsvpBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300';
+                fsHlBox.classList.remove('hidden');
+                fsRsvpBox.classList.add('hidden');
             } else {
                 rsvpBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-blue-900 text-amber-300 shadow-2xs';
                 hlBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
                 rsvpBox.classList.remove('hidden');
                 hlBox.classList.add('hidden');
+
+                fsRsvpBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-700 text-amber-300';
+                fsHlBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300';
+                fsRsvpBox.classList.remove('hidden');
+                fsHlBox.classList.add('hidden');
             }
         }
 
-        function togglePlayPause() {
+        // ==================== وضع ملء الشاشة التلقائي عند بدء القراءة ====================
+        function openFullscreenReading() {
+            state.isFullscreenReading = true;
+            const overlay = document.getElementById('fullscreen-reading-overlay');
+            if (overlay) overlay.classList.remove('hidden');
+
+            try {
+                const docEl = document.documentElement;
+                if (docEl.requestFullscreen && !document.fullscreenElement) {
+                    docEl.requestFullscreen().catch(() => {});
+                } else if (docEl.webkitRequestFullscreen && !document.webkitFullscreenElement) {
+                    docEl.webkitRequestFullscreen();
+                }
+            } catch (e) {}
+        }
+
+        function exitFullscreenReading(pausePlayback = false) {
+            state.isFullscreenReading = false;
+            const overlay = document.getElementById('fullscreen-reading-overlay');
+            if (overlay) overlay.classList.add('hidden');
+
+            if (pausePlayback && state.isPlaying && !state.isPaused) {
+                state.isPaused = true;
+                clearInterval(state.timerId);
+                updatePlayButtonUI();
+            }
+
+            try {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+            } catch (e) {}
+        }
+
+        function togglePlayPause(autoEnterFullscreen = true) {
             playClickSound();
             if (!state.words.length) return;
 
@@ -2370,6 +2678,9 @@
                 }
                 state.isPlaying = true;
                 state.isPaused = false;
+                if (autoEnterFullscreen) {
+                    openFullscreenReading();
+                }
                 updatePlayButtonUI();
                 highlightCurrentWord();
                 startTimerLoop();
@@ -2379,13 +2690,18 @@
                 updatePlayButtonUI();
             } else {
                 state.isPaused = false;
+                if (autoEnterFullscreen && !state.isFullscreenReading) {
+                    openFullscreenReading();
+                }
                 updatePlayButtonUI();
                 startTimerLoop();
             }
         }
 
         function startTimerLoop() {
-            const intervalMs = Math.round(60000 / state.wpm);
+            clearInterval(state.timerId);
+            const safeWpm = Math.max(10, state.wpm || 10);
+            const intervalMs = Math.round(60000 / safeWpm);
             state.timerId = setInterval(() => {
                 state.currentWordIndex++;
                 if (state.currentWordIndex >= state.words.length) {
@@ -2398,20 +2714,39 @@
 
         function highlightCurrentWord() {
             const idx = state.currentWordIndex;
+
+            // تحديث البطاقة العادية
             const prevEl = document.getElementById(`word-span-${idx - 1}`);
             if (prevEl) {
                 prevEl.classList.remove('active-word');
                 prevEl.classList.add('read-word');
             }
-
             const currEl = document.getElementById(`word-span-${idx}`);
             if (currEl) {
                 currEl.classList.add('active-word');
             }
 
-            const rsvpBox = document.getElementById('rsvp-word-box');
-            if (rsvpBox && state.words[idx]) {
-                rsvpBox.textContent = state.words[idx];
+            // تحديث شاشة ملء الشاشة
+            const fsPrevEl = document.getElementById(`fs-word-span-${idx - 1}`);
+            if (fsPrevEl) {
+                fsPrevEl.classList.remove('active-word');
+                fsPrevEl.classList.add('read-word');
+            }
+            const fsCurrEl = document.getElementById(`fs-word-span-${idx}`);
+            if (fsCurrEl) {
+                fsCurrEl.classList.add('active-word');
+                if (state.isFullscreenReading && state.mode === 'highlight') {
+                    fsCurrEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            const currentWord = state.words[idx];
+            if (currentWord) {
+                const rsvpBox = document.getElementById('rsvp-word-box');
+                if (rsvpBox) rsvpBox.textContent = currentWord;
+
+                const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+                if (fsRsvpBox) fsRsvpBox.textContent = currentWord;
             }
 
             updateProgressBar();
@@ -2421,15 +2756,26 @@
             clearInterval(state.timerId);
             state.isPlaying = false;
             state.isPaused = false;
-            const lastEl = document.getElementById(`word-span-${state.words.length - 1}`);
+
+            const lastIdx = state.words.length - 1;
+            const lastEl = document.getElementById(`word-span-${lastIdx}`);
             if (lastEl) {
                 lastEl.classList.remove('active-word');
                 lastEl.classList.add('read-word');
             }
+            const fsLastEl = document.getElementById(`fs-word-span-${lastIdx}`);
+            if (fsLastEl) {
+                fsLastEl.classList.remove('active-word');
+                fsLastEl.classList.add('read-word');
+            }
+
             updateProgressBar(100);
             updatePlayButtonUI();
             playSuccessFanfare();
-            setTimeout(() => openQuizModal(), 450);
+            setTimeout(() => {
+                exitFullscreenReading(false);
+                openQuizModal();
+            }, 450);
         }
 
         function stopReading() {
@@ -2444,8 +2790,11 @@
             stopReading();
             state.currentWordIndex = 0;
             resetWordStyles();
+            const firstWord = state.words[0] || 'اسْتَعِدَّ';
             const rsvpBox = document.getElementById('rsvp-word-box');
-            if (rsvpBox) rsvpBox.textContent = state.words[0] || 'اسْتَعِدَّ';
+            if (rsvpBox) rsvpBox.textContent = firstWord;
+            const fsRsvpBox = document.getElementById('fs-rsvp-word-box');
+            if (fsRsvpBox) fsRsvpBox.textContent = firstWord;
             updateProgressBar(0);
         }
 
@@ -2453,32 +2802,56 @@
             for (let i = 0; i < state.words.length; i++) {
                 const el = document.getElementById(`word-span-${i}`);
                 if (el) el.classList.remove('active-word', 'read-word');
+                const fsEl = document.getElementById(`fs-word-span-${i}`);
+                if (fsEl) fsEl.classList.remove('active-word', 'read-word');
             }
         }
 
         function updateProgressBar(forcedPct = null) {
-            const bar = document.getElementById('reading-progress-bar');
-            if (!bar) return;
             const pct = forcedPct !== null
                 ? forcedPct
                 : state.words.length > 0
                     ? Math.min(100, Math.round(((state.currentWordIndex + 1) / state.words.length) * 100))
                     : 0;
-            bar.style.width = `${pct}%`;
+
+            const bar = document.getElementById('reading-progress-bar');
+            if (bar) bar.style.width = `${pct}%`;
+
+            const fsBar = document.getElementById('fs-reading-progress-bar');
+            if (fsBar) fsBar.style.width = `${pct}%`;
         }
 
         function updatePlayButtonUI() {
             const btn = document.getElementById('play-pause-btn');
-            if (!btn) return;
+            const fsBtn = document.getElementById('fs-play-pause-btn');
+
             if (state.isPlaying && !state.isPaused) {
-                btn.innerHTML = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
-                btn.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                if (btn) {
+                    btn.innerHTML = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
+                    btn.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                }
+                if (fsBtn) {
+                    fsBtn.innerHTML = '⏸️ إِيقَافٌ مُؤَقَّتٌ';
+                    fsBtn.className = 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
+                }
             } else if (state.isPlaying && state.isPaused) {
-                btn.innerHTML = '▶️ مُتَابَعَةُ القِرَاءَةِ';
-                btn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                if (btn) {
+                    btn.innerHTML = '▶️ مُتَابَعَةُ القِرَاءَةِ';
+                    btn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                }
+                if (fsBtn) {
+                    fsBtn.innerHTML = '▶️ مُتَابَعَةُ القِرَاءَةِ';
+                    fsBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
+                }
             } else {
-                btn.innerHTML = '▶️ ابْدَأِ القِرَاءَةَ';
-                btn.className = 'bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                if (btn) {
+                    btn.innerHTML = '▶️ ابْدَأِ القِرَاءَةَ';
+                    btn.className = 'bg-gradient-to-l from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition active:scale-95';
+                }
+                if (fsBtn) {
+                    fsBtn.innerHTML = '▶️ ابْدَأِ القِرَاءَةَ';
+                    fsBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition active:scale-95';
+                }
             }
         }
 
@@ -2642,12 +3015,12 @@
         // ==================== تهيئة التطبيق الفورية ====================
         function initAppImmediately() {
             try {
+                setupPwaManifestAndInstall();
                 loadLocalState();
                 renderAppLogos();
                 updateSyncCounterBadge();
                 document.getElementById('star-count').textContent = state.stars;
 
-                // تشغيل المزامنة السحابية في الخلفية بعد اكتمال الرسم الأولي لتسريع المعاينة
                 setTimeout(() => {
                     pullAllCloudUpdates(false);
                     startRealtimeCloudListener();
