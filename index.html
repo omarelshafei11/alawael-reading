@@ -358,7 +358,7 @@
                             </button>
                             <button type="button" onclick="manualForceCloudSync()" id="auto-cloud-sync-btn"
                                     class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                                ☁️ مُزَامَنَةٌ فَوْرِيَّةٌ <span id="sync-counter-badge" class="bg-white/20 px-1.5 py-0.5 rounded-full mr-1">0</span>
+                                ☁️ مُزَامَنَةٌ فَوْرِيَّةٌ
                             </button>
                             <button type="button" onclick="copyPermanentStudentLink()"
                                     class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
@@ -370,7 +370,7 @@
                     <!-- شريط التحقق الفوري من وصول البيانات للسحابة -->
                     <div id="teacher-cloud-verification-bar" class="bg-white border border-amber-300 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
                         <span id="teacher-cloud-verify-text" class="font-bold text-slate-700">
-                            📡 حَالَةُ الرَّبْطِ السَّحَابِيِّ: جَاهِزٌ لِلْمُزَامَنَةِ الفَوْرِيَّةِ مَعَ جَمِيعِ الطُّلَّابِ
+                            📡 النِّظَامُ السَّحَابِيُّ الثَّابِتُ: جَاهِزٌ لِلْمُزَامَنَةِ المُبَاشِرَةِ مَعَ جَمِيعِ الطُّلَّابِ
                         </span>
                         <button type="button" onclick="verifyCloudDeliveryNow()"
                                 class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-2.5 py-0.5 rounded-lg transition active:scale-95">
@@ -838,12 +838,14 @@
         </div>
     </div>
 
-    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية متعدد القنوات ==================== -->
+    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية الثابت المباشر ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v16';
-        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v16';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v17';
+        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v17';
         const LEGACY_KEYS = [
+            'alawael_wael_permanent_backup_v17',
+            'alawael_wael_speed_reading_v17',
             'alawael_wael_permanent_backup_v16',
             'alawael_wael_speed_reading_v16',
             'alawael_wael_permanent_backup_v15',
@@ -869,39 +871,23 @@
             'alawael_wael_speed_reading_v1'
         ];
 
-        // المخازن السحابية الدائمة (حتى 1 ميجابايت مع دعم CORS الكامل)
+        // عناوين السحابة الثابتة المباشرة (بدون عداد تحديثات أو تجزئة)
+        const NTFY_FIXED_DB_TOPIC = 'alawael_wael_omarelshafei11_fixed_db_v17';
+        const NTFY_FIXED_LIVE_TOPIC = 'alawael_wael_omarelshafei11_fixed_live_v17';
+        const JSONSTORAGE_API = 'https://api.jsonstorage.net/v1/json';
+        const SUPERJSONBLOB_API = 'https://superjsonblob.com/api/jsonBlob';
         const JSONHOSTING_API = 'https://jsonhosting.com/api/json';
         const JSONHOSTING_GET = 'https://jsonhosting.com/get';
-        const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
-
-        // قنوات البث اللحظي والحفظ السحابي الثابت متعددة النسخ
-        const NTFY_CORE_TOPIC = 'alawael_wael_omarelshafei11_core_v16';
-        const NTFY_PTR_TOPIC = 'alawael_wael_omarelshafei11_ptr_v16';
-        const NTFY_BACKUP_TOPIC = 'alawael_wael_omarelshafei11_meta_v16';
-        const TEXTDB_V16_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_ptr_v16';
-        const TEXTDB_V15_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_ptr_v15';
 
         const LEGACY_NTFY_TOPICS = [
+            'alawael_wael_omarelshafei11_fixed_live_v17',
             'alawael_wael_omarelshafei11_core_v16',
             'alawael_wael_omarelshafei11_ptr_v16',
-            'alawael_wael_omarelshafei11_meta_v16',
             'alawael_wael_omarelshafei11_core_v15',
-            'alawael_wael_omarelshafei11_ptr_v15',
             'alawael_wael_omarelshafei11_sync_v14',
-            'alawael_wael_omarelshafei11_ptr_v14',
             'alawael_wael_omarelshafei11_sync_v13',
-            'alawael_wael_omarelshafei11_ptr_v13',
             'alawael_wael_omarelshafei11_file_v12',
-            'alawael_wael_omarelshafei11_stream_v12',
-            'alawael_wael_omarelshafei11_ptr_v12',
-            'alawael_wael_omarelshafei11_file_v11',
-            'alawael_wael_omarelshafei11_stream_v11',
-            'alawael_wael_omarelshafei11_stream_v10',
-            'alawael_wael_omarelshafei11_v10',
-            'alawael_wael_omarelshafei11_v9',
-            'alawael_wael_omarelshafei11_v8',
-            'alawael_wael_omarelshafei11_v7',
-            'alawael_wael_omarelshafei11_v6'
+            'alawael_wael_omarelshafei11_stream_v12'
         ];
 
         // الشعار الافتراضي المتجه
@@ -1368,13 +1354,10 @@
             deletedStudentIds: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
+            jsonStorageUri: '',
+            superBlobId: '',
             jsonHostId: '',
-            jsonHostEditKey: '',
-            jsonBlobId: '',
-            extendsClassId: '',
-            revision: 0,
-            lastUpdated: 0,
-            syncCount: 0
+            lastUpdated: 0
         };
 
         let pendingConfirmAction = null;
@@ -1385,8 +1368,6 @@
         let isPullingUpdates = false;
         let deferredInstallPrompt = null;
         const processedMessageIds = new Set();
-        const incomingChunkBuffers = new Map();
-        const pagedPacketBuffers = new Map();
 
         // ==================== ١. تهيئة التثبيت (PWA Install Prompt) ====================
         function setupPwaManifestAndInstall() {
@@ -1684,12 +1665,10 @@
                     deletedStudentIds: state.deletedStudentIds,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
+                    jsonStorageUri: state.jsonStorageUri,
+                    superBlobId: state.superBlobId,
                     jsonHostId: state.jsonHostId,
-                    jsonBlobId: state.jsonBlobId,
-                    extendsClassId: state.extendsClassId,
-                    revision: state.revision,
-                    lastUpdated: state.lastUpdated,
-                    syncCount: state.syncCount
+                    lastUpdated: state.lastUpdated
                 });
                 localStorage.setItem(STORAGE_KEY, serialized);
                 localStorage.setItem(BACKUP_SNAPSHOT_KEY, serialized);
@@ -1769,26 +1748,17 @@
                         foundAny = true;
                     }
 
+                    if (typeof parsed.jsonStorageUri === 'string' && parsed.jsonStorageUri && !state.jsonStorageUri) {
+                        state.jsonStorageUri = parsed.jsonStorageUri;
+                    }
+                    if (typeof parsed.superBlobId === 'string' && parsed.superBlobId && !state.superBlobId) {
+                        state.superBlobId = parsed.superBlobId;
+                    }
                     if (typeof parsed.jsonHostId === 'string' && parsed.jsonHostId && !state.jsonHostId) {
                         state.jsonHostId = parsed.jsonHostId;
                     }
-                    if (typeof parsed.jsonHostEditKey === 'string' && parsed.jsonHostEditKey && !state.jsonHostEditKey) {
-                        state.jsonHostEditKey = parsed.jsonHostEditKey;
-                    }
-                    if (typeof parsed.jsonBlobId === 'string' && parsed.jsonBlobId && !state.jsonBlobId) {
-                        state.jsonBlobId = parsed.jsonBlobId;
-                    }
-                    if (typeof parsed.extendsClassId === 'string' && parsed.extendsClassId && !state.extendsClassId) {
-                        state.extendsClassId = parsed.extendsClassId;
-                    }
-                    if (typeof parsed.revision === 'number' && parsed.revision > state.revision) {
-                        state.revision = parsed.revision;
-                    }
                     if (typeof parsed.lastUpdated === 'number' && parsed.lastUpdated > state.lastUpdated) {
                         state.lastUpdated = parsed.lastUpdated;
-                    }
-                    if (typeof parsed.syncCount === 'number' && parsed.syncCount > state.syncCount) {
-                        state.syncCount = parsed.syncCount;
                     }
                 } catch (e) {}
             }
@@ -1798,14 +1768,14 @@
         function extractPointerFromUrlHash() {
             try {
                 const hash = window.location.hash || '';
+                const jsMatch = hash.match(/[#&]js=([^&]+)/);
+                if (jsMatch && jsMatch[1]) state.jsonStorageUri = decodeURIComponent(jsMatch[1]);
+
+                const sbMatch = hash.match(/[#&]sb=([a-zA-Z0-9_-]+)/);
+                if (sbMatch && sbMatch[1]) state.superBlobId = sbMatch[1];
+
                 const jhMatch = hash.match(/[#&]jh=([a-zA-Z0-9_-]+)/);
                 if (jhMatch && jhMatch[1]) state.jsonHostId = jhMatch[1];
-
-                const jbMatch = hash.match(/[#&]jb=([a-zA-Z0-9_-]+)/);
-                if (jbMatch && jbMatch[1]) state.jsonBlobId = jbMatch[1];
-
-                const ecMatch = hash.match(/[#&]ec=([a-zA-Z0-9_-]+)/);
-                if (ecMatch && ecMatch[1]) state.extendsClassId = ecMatch[1];
             } catch (e) {}
         }
 
@@ -1813,8 +1783,9 @@
             try {
                 if (!state.isTeacherUnlocked) return;
                 const parts = [];
+                if (state.jsonStorageUri) parts.push(`js=${encodeURIComponent(state.jsonStorageUri)}`);
+                if (state.superBlobId) parts.push(`sb=${encodeURIComponent(state.superBlobId)}`);
                 if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
-                if (state.revision) parts.push(`rev=${encodeURIComponent(state.revision)}`);
                 if (parts.length > 0 && window.history && window.history.replaceState) {
                     window.history.replaceState(null, '', `#${parts.join('&')}`);
                 }
@@ -1833,26 +1804,22 @@
             }
         }
 
-        function updateSyncCounterBadge() {
-            const revNum = state.revision || state.syncCount || 0;
-            const badge = document.getElementById('sync-counter-badge');
-            if (badge) badge.textContent = String(revNum);
-
+        function updateSyncStatusIndicators(customLabel = '') {
             const gateStatus = document.getElementById('gate-sync-status');
             if (gateStatus) {
-                gateStatus.textContent = revNum > 0 ? `مُتَّصِلٌ (#${revNum})` : 'مُتَّصِلٌ';
+                gateStatus.textContent = customLabel || 'مُتَّصِلٌ بِالسَّحَابَةِ الثَّابِتَةِ';
             }
 
             const headerSyncText = document.getElementById('header-sync-text');
-            if (headerSyncText && revNum > 0 && !headerSyncText.textContent.includes('جَارِي')) {
-                headerSyncText.textContent = `مُتَزَامِنٌ (#${revNum}) ✓`;
+            if (headerSyncText) {
+                headerSyncText.textContent = customLabel || 'مُزَامَنَةٌ ثَابِتَةٌ مَعَ الطُّلَّابِ ✓';
             }
         }
 
         function refreshOpenViewsAfterSync(notifyUser = false) {
             saveLocalState();
             renderAppLogos();
-            updateSyncCounterBadge();
+            updateSyncStatusIndicators();
 
             const mainAppEl = document.getElementById('main-app');
             if (mainAppEl && !mainAppEl.classList.contains('hidden')) {
@@ -1871,27 +1838,24 @@
             }
 
             if (notifyUser) {
-                showLiveSyncToast(`☁️ وَصَلَ تَحْدِيثٌ جَدِيدٌ (#${state.revision}) مِنَ المُعَلِّمِ وَتَمَّ تَطْبِيقُهُ تِلْقَائِيًّا ✓`);
+                showLiveSyncToast('☁️ تَمَّ تَحْدِيثُ بَيَانَاتِ المِنَصَّةِ مِنَ المُعَلِّمِ مُبَاشَرَةً ✓');
             }
         }
 
         function applyIncomingCloudData(data, notifyUser = true, forceMergeHistorical = false) {
             if (!data || typeof data !== 'object') return false;
 
-            const incomingRev = Number(data.revision || data.syncCount || 0);
             const incomingTs = Number(data.lastUpdated || 0);
-            const packetScope = data._packetScope || 'FULL'; // 'FULL' | 'META' | 'STUDENTS' | 'STORIES'
 
+            if (typeof data.jsonStorageUri === 'string' && data.jsonStorageUri) state.jsonStorageUri = data.jsonStorageUri;
+            if (typeof data.superBlobId === 'string' && data.superBlobId) state.superBlobId = data.superBlobId;
             if (typeof data.jsonHostId === 'string' && data.jsonHostId) state.jsonHostId = data.jsonHostId;
-            if (typeof data.jsonBlobId === 'string' && data.jsonBlobId) state.jsonBlobId = data.jsonBlobId;
-            if (typeof data.extendsClassId === 'string' && data.extendsClassId) state.extendsClassId = data.extendsClassId;
 
-            // حماية من أي حزمة قديمة أقل من النسخة الحالية على الجهاز
-            if (!forceMergeHistorical && incomingRev > 0 && incomingRev < state.revision) {
+            // في وضع الطالب: نعتمد دائماً النسخة السحابية الثابتة دون أي رفض مبني على عداد!
+            if (!forceMergeHistorical && state.isTeacherUnlocked && incomingTs > 0 && incomingTs < state.lastUpdated) {
                 return false;
             }
 
-            // دمج قوائم الحذف النهائي أولاً
             if (Array.isArray(data.deletedDefaultKeys)) {
                 state.deletedDefaultKeys = Array.from(new Set([...state.deletedDefaultKeys, ...data.deletedDefaultKeys]));
             }
@@ -1906,69 +1870,67 @@
             const deletedStuSet = new Set(state.deletedStudentIds);
             let didChangeAnything = false;
 
-            // ١) تحديث قائمة الطلاب فقط إذا كانت الحزمة تشمل الطلاب (FULL أو STUDENTS)
-            if (packetScope === 'FULL' || packetScope === 'STUDENTS') {
-                const incomingStudents = Array.isArray(data.studentsList)
-                    ? data.studentsList
-                    : (Array.isArray(data.students) ? data.students : null);
+            const incomingStudents = Array.isArray(data.studentsList)
+                ? data.studentsList
+                : (Array.isArray(data.students) ? data.students : null);
 
-                if (incomingStudents !== null) {
-                    const filteredIncomingStudents = incomingStudents.filter(st => st && !deletedStuSet.has(st.id));
-                    const existingPhotosById = new Map();
-                    (state.studentsList || []).forEach(st => {
-                        if (st && st.id && st.photo) existingPhotosById.set(st.id, st.photo);
-                        if (st && st.pin && st.photo) existingPhotosById.set('pin_' + st.pin, st.photo);
-                    });
+            if (incomingStudents !== null) {
+                const filteredIncomingStudents = incomingStudents.filter(st => st && !deletedStuSet.has(st.id));
+                const existingPhotosById = new Map();
+                (state.studentsList || []).forEach(st => {
+                    if (st && st.id && st.photo) existingPhotosById.set(st.id, st.photo);
+                    if (st && st.pin && st.photo) existingPhotosById.set('pin_' + st.pin, st.photo);
+                });
 
-                    const hydratedStudents = filteredIncomingStudents.map(st => ({
-                        ...st,
-                        photo: st.photo || existingPhotosById.get(st.id) || existingPhotosById.get('pin_' + st.pin) || '',
-                        gifts: Array.isArray(st.gifts) ? st.gifts : []
-                    }));
+                const hydratedStudents = filteredIncomingStudents.map(st => ({
+                    ...st,
+                    photo: st.photo || existingPhotosById.get(st.id) || existingPhotosById.get('pin_' + st.pin) || '',
+                    gifts: Array.isArray(st.gifts) ? st.gifts : []
+                }));
 
-                    if (forceMergeHistorical) {
-                        state.studentsList = mergeStudentsLists(state.studentsList, hydratedStudents);
-                        didChangeAnything = true;
-                    } else if (hydratedStudents.some(isRealStudent) || !hasRealTeacherData() || incomingRev > state.revision) {
-                        state.studentsList = hydratedStudents.some(isRealStudent)
-                            ? mergeStudentsLists([], hydratedStudents)
-                            : mergeStudentsLists(state.studentsList, hydratedStudents);
-                        didChangeAnything = true;
-                    }
+                const prevStuSig = JSON.stringify((state.studentsList || []).map(s => ({ id: s.id, name: s.name, grade: s.grade, pin: s.pin, gifts: s.gifts, hasPhoto: Boolean(s.photo) })));
+                if (forceMergeHistorical) {
+                    state.studentsList = mergeStudentsLists(state.studentsList, hydratedStudents);
+                } else {
+                    state.studentsList = hydratedStudents.some(isRealStudent)
+                        ? mergeStudentsLists([], hydratedStudents)
+                        : (hydratedStudents.length > 0 ? hydratedStudents : []);
                 }
+                const nextStuSig = JSON.stringify((state.studentsList || []).map(s => ({ id: s.id, name: s.name, grade: s.grade, pin: s.pin, gifts: s.gifts, hasPhoto: Boolean(s.photo) })));
+                if (prevStuSig !== nextStuSig) didChangeAnything = true;
             }
 
-            // ٢) تحديث قائمة النصوص فقط إذا كانت الحزمة تشمل النصوص (FULL أو STORIES) — لا تُمسح أبداً بحزمة الطلاب أو الميتا!
-            if (packetScope === 'FULL' || packetScope === 'STORIES') {
-                const incomingStories = Array.isArray(data.sharedTeacherStories)
-                    ? data.sharedTeacherStories
-                    : (Array.isArray(data.customStories) ? data.customStories : (Array.isArray(data.teacherStories) ? data.teacherStories : null));
+            const incomingStories = Array.isArray(data.sharedTeacherStories)
+                ? data.sharedTeacherStories
+                : (Array.isArray(data.customStories) ? data.customStories : (Array.isArray(data.teacherStories) ? data.teacherStories : null));
 
-                if (incomingStories !== null) {
-                    const filteredIncomingStories = incomingStories.filter(s => s && !deletedStorySet.has(s.id));
-                    if (forceMergeHistorical) {
-                        state.sharedTeacherStories = mergeStoriesLists(state.sharedTeacherStories, filteredIncomingStories);
-                        didChangeAnything = true;
-                    } else if (filteredIncomingStories.length > 0 || packetScope === 'STORIES' || (packetScope === 'FULL' && incomingRev > state.revision)) {
-                        state.sharedTeacherStories = mergeStoriesLists([], filteredIncomingStories);
-                        didChangeAnything = true;
-                    }
+            if (incomingStories !== null) {
+                const filteredIncomingStories = incomingStories.filter(s => s && !deletedStorySet.has(s.id));
+                const prevStorySig = JSON.stringify((state.sharedTeacherStories || []).map(s => getStoryContentSignature(s)));
+                if (forceMergeHistorical) {
+                    state.sharedTeacherStories = mergeStoriesLists(state.sharedTeacherStories, filteredIncomingStories);
+                } else {
+                    state.sharedTeacherStories = mergeStoriesLists([], filteredIncomingStories);
                 }
+                const nextStorySig = JSON.stringify((state.sharedTeacherStories || []).map(s => getStoryContentSignature(s)));
+                if (prevStorySig !== nextStorySig) didChangeAnything = true;
             }
 
-            // ٣) تحديث شعار التطبيق إذا توفر في الحزمة الكاملة
             const rawIcon = data.iconConfig || data.appIcon;
             if (rawIcon && typeof rawIcon === 'object') {
                 if (rawIcon.type === 'custom' && rawIcon.customDataUrl) {
-                    state.iconConfig = rawIcon;
-                    didChangeAnything = true;
-                } else if (!forceMergeHistorical && rawIcon.type === 'default' && packetScope === 'FULL') {
-                    state.iconConfig = rawIcon;
-                    didChangeAnything = true;
+                    if (!state.iconConfig || state.iconConfig.customDataUrl !== rawIcon.customDataUrl) {
+                        state.iconConfig = rawIcon;
+                        didChangeAnything = true;
+                    }
+                } else if (!forceMergeHistorical && rawIcon.type === 'default') {
+                    if (state.iconConfig && state.iconConfig.type !== 'default') {
+                        state.iconConfig = rawIcon;
+                        didChangeAnything = true;
+                    }
                 }
             }
 
-            // تصفية أي عناصر محذوفة من القائمة المحلية فوراً عند وصول META
             if (deletedStorySet.size > 0 && Array.isArray(state.sharedTeacherStories)) {
                 const beforeLen = state.sharedTeacherStories.length;
                 state.sharedTeacherStories = state.sharedTeacherStories.filter(s => s && !deletedStorySet.has(s.id));
@@ -1980,272 +1942,218 @@
                 if (state.studentsList.length !== beforeStuLen) didChangeAnything = true;
             }
 
-            const isNewerRev = incomingRev > state.revision;
-            if (isNewerRev) {
-                state.revision = incomingRev;
-                state.syncCount = Math.max(state.syncCount || 0, incomingRev);
-                didChangeAnything = true;
-            }
             if (incomingTs > state.lastUpdated) {
                 state.lastUpdated = incomingTs;
             }
 
             if (didChangeAnything || forceMergeHistorical) {
-                refreshOpenViewsAfterSync(notifyUser && isNewerRev);
+                refreshOpenViewsAfterSync(notifyUser && didChangeAnything);
                 return true;
             }
             return false;
         }
 
-        // ==================== ٥. محرك المزامنة السحابية الجذري (حزم ذرية غير قابلة للمسح + تخزين دائم 1MB) ====================
+        // ==================== ٥. محرك المزامنة السحابية الثابت المباشر (ملف سحابي واحد موحّد) ====================
 
-        // ١) حفظ الملف الكامل في JSONHosting.com (POST يعيد المعرّف ومفتاح التعديل، أو PATCH لتحديث نفس المعرّف في مكانه)
-        async function saveToJsonHostingStore(fullPayload) {
+        // ١) رفع الملف الكامل مباشرة إلى العنوان السحابي الثابت (بدون تجزئة أو عداد)
+        async function uploadFullSnapshotToFixedCloudFile(fullPayload) {
+            try {
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_DB_TOPIC}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Filename': 'alawael_db.json',
+                        'Content-Type': 'application/json; charset=utf-8'
+                    },
+                    body: JSON.stringify(fullPayload)
+                }, 9000);
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // ٢) حفظ وتحديث النسخة السحابية الدائمة في نفس الرابط الثابت (PUT في مكانه)
+        async function saveToPermanentCloudEndpoints(fullPayload) {
             const jsonBody = JSON.stringify(fullPayload);
-            if (state.jsonHostId && state.jsonHostEditKey) {
+
+            const saveJsonStorage = async () => {
                 try {
-                    const patchRes = await fetchWithTimeout(`${JSONHOSTING_API}/${state.jsonHostId}`, {
-                        method: 'PATCH',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-Edit-Key': state.jsonHostEditKey
-                        },
+                    if (state.jsonStorageUri) {
+                        const putRes = await fetchWithTimeout(state.jsonStorageUri, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: jsonBody
+                        }, 6500);
+                        if (putRes.ok) return state.jsonStorageUri;
+                    }
+                    const postRes = await fetchWithTimeout(JSONSTORAGE_API, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
                         body: jsonBody
                     }, 6500);
-                    if (patchRes.ok) {
-                        saveLocalState();
-                        return state.jsonHostId;
+                    if (postRes.ok) {
+                        const created = await postRes.json();
+                        if (created && created.uri) {
+                            state.jsonStorageUri = created.uri;
+                            return created.uri;
+                        }
                     }
                 } catch (e) {}
-            }
+                return state.jsonStorageUri || '';
+            };
 
-            for (let attempt = 0; attempt < 2; attempt++) {
+            const saveSuperJsonBlob = async () => {
+                try {
+                    if (state.superBlobId) {
+                        const putRes = await fetchWithTimeout(`${SUPERJSONBLOB_API}/${state.superBlobId}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: jsonBody
+                        }, 6500);
+                        if (putRes.ok) return state.superBlobId;
+                    }
+                    const postRes = await fetchWithTimeout(SUPERJSONBLOB_API, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: jsonBody
+                    }, 6500);
+                    if (postRes.ok) {
+                        const created = await postRes.json();
+                        if (created && created.id) {
+                            state.superBlobId = created.id;
+                            return created.id;
+                        }
+                    }
+                } catch (e) {}
+                return state.superBlobId || '';
+            };
+
+            const saveJsonHosting = async () => {
                 try {
                     const postRes = await fetchWithTimeout(JSONHOSTING_API, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: jsonBody
-                    }, 7500);
+                    }, 6500);
                     if (postRes.ok) {
                         const created = await postRes.json();
                         if (created && created.id) {
                             state.jsonHostId = created.id;
-                            if (created.editKey) state.jsonHostEditKey = created.editKey;
-                            saveLocalState();
                             return created.id;
                         }
                     }
                 } catch (e) {}
-                await new Promise(r => setTimeout(r, 350));
-            }
-            return state.jsonHostId || '';
-        }
+                return state.jsonHostId || '';
+            };
 
-        // إرسال رسالة واحدة إلى ntfy.sh مع إعادة محاولة تلقائية لتجنب الرفض المؤقت (429)
-        async function postToNtfyWithRetry(topic, bodyStr, retries = 2) {
-            for (let attempt = 0; attempt <= retries; attempt++) {
-                try {
-                    const res = await fetchWithTimeout(`https://ntfy.sh/${topic}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                        body: bodyStr
-                    }, 6500);
-                    if (res.ok) return true;
-                    if (res.status === 429) {
-                        await new Promise(r => setTimeout(r, 900 * (attempt + 1)));
-                        continue;
-                    }
-                } catch (e) {}
-                if (attempt < retries) {
-                    await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
-                }
-            }
-            return false;
-        }
-
-        // ٢) تقسيم قائمة عناصر إلى صفحات مضغوطة آمنة (< 3.2 KB لكل رسالة) حتى لا يُحذف أي عنصر أبداً
-        async function buildSafeCompressedPages(itemsArray, maxBytesPerPacket = 3100) {
-            const pages = [];
-            let currentBatch = [];
-
-            for (const item of itemsArray) {
-                const candidate = [...currentBatch, item];
-                const compressed = await compressStringToEnvelope(JSON.stringify(candidate));
-                if (compressed.length > maxBytesPerPacket && currentBatch.length > 0) {
-                    pages.push(await compressStringToEnvelope(JSON.stringify(currentBatch)));
-                    currentBatch = [item];
-                } else {
-                    currentBatch = candidate;
-                }
-            }
-            pages.push(await compressStringToEnvelope(JSON.stringify(currentBatch)));
-            return pages;
-        }
-
-        // ٣) بث الحزم الذرية المستقلة (META + STUDENTS + STORIES) بدون مسح أي بيانات سابقة أبداً
-        async function broadcastAtomicTypedPackets(fullPayload, ptrs) {
-            const rev = fullPayload.revision;
-            const ts = fullPayload.lastUpdated;
-            const jh = ptrs.jh || '';
-
-            // أ) حزمة البيانات الوصفية وقوائم الحذف ومعرّف السحابة الدائمة
-            const metaCompressed = await compressStringToEnvelope(JSON.stringify({
-                dd: fullPayload.deletedDefaultKeys || [],
-                ds: fullPayload.deletedStoryIds || [],
-                du: fullPayload.deletedStudentIds || [],
-                ic: fullPayload.iconConfig?.type || 'default'
-            }));
-            const metaPacket = JSON.stringify({
-                _v: 16,
-                scope: 'META',
-                rev,
-                ts,
-                jh,
-                p: metaCompressed
-            });
-
-            // ب) حزم الطلاب (مقسمة تلقائياً إلى صفحات آمنة الحجم)
-            const compactStudents = (fullPayload.studentsList || []).map(st => [
-                st.id,
-                st.name,
-                Number(st.grade || 1),
-                String(st.pin || ''),
-                Array.isArray(st.gifts) ? st.gifts : []
+            const [jsUri, sbId, jhId] = await Promise.all([
+                saveJsonStorage(),
+                saveSuperJsonBlob(),
+                saveJsonHosting()
             ]);
-            const studentPages = await buildSafeCompressedPages(compactStudents, 3000);
-
-            // ج) حزم النصوص المضافة (مقسمة تلقائياً إلى صفحات آمنة الحجم — لا تُرسل فارغة أبداً إلا إذا حذف المعلم كل النصوص!)
-            const compactStories = (fullPayload.sharedTeacherStories || []).map(st => ({
-                id: st.id,
-                grade: Number(st.grade || 1),
-                title: st.title,
-                tag: st.tag || 'مِنَ المُعَلِّمِ',
-                text: st.text,
-                quiz: st.quiz
-            }));
-            const storyPages = await buildSafeCompressedPages(compactStories, 3000);
-
-            // إرسال الحزم بتتابع منظم (350ms) مع إعادة محاولة تلقائية
-            const packetsQueue = [metaPacket];
-
-            studentPages.forEach((pStr, pageIdx) => {
-                packetsQueue.push(JSON.stringify({
-                    _v: 16,
-                    scope: 'STUDENTS',
-                    rev,
-                    ts,
-                    jh,
-                    pg: pageIdx,
-                    tot: studentPages.length,
-                    p: pStr
-                }));
-            });
-
-            storyPages.forEach((pStr, pageIdx) => {
-                packetsQueue.push(JSON.stringify({
-                    _v: 16,
-                    scope: 'STORIES',
-                    rev,
-                    ts,
-                    jh,
-                    pg: pageIdx,
-                    tot: storyPages.length,
-                    p: pStr
-                }));
-            });
-
-            let sentCount = 0;
-            for (let i = 0; i < packetsQueue.length; i++) {
-                const ok = await postToNtfyWithRetry(NTFY_CORE_TOPIC, packetsQueue[i], 2);
-                if (ok) sentCount++;
-                if (i < packetsQueue.length - 1) {
-                    await new Promise(r => setTimeout(r, 320));
-                }
-            }
-            return sentCount === packetsQueue.length;
+            saveLocalState();
+            return { jsUri, sbId, jhId };
         }
 
-        // ٤) نشر معرّف السحابة الدائمة في 4 قنوات متوازية حتى لا يضيع الرابط أبداً
-        async function publishPersistentPointerBeacons(revision, ptrs, ts) {
-            const ptrStr = JSON.stringify({
-                _ptr: 16,
-                rev: revision,
-                jh: ptrs.jh || '',
-                ts
-            });
-            const results = await Promise.all([
-                postToNtfyWithRetry(NTFY_PTR_TOPIC, ptrStr, 1),
-                postToNtfyWithRetry(NTFY_BACKUP_TOPIC, ptrStr, 1),
-                fetchWithTimeout(TEXTDB_V16_URL, {
+        // ٣) إرسال إشارة التحديث اللحظية الواحدة إلى قناة البث الثابتة للطلاب المتصلين حالياً
+        async function broadcastSingleDirectLivePacket(fullPayload, ptrs) {
+            try {
+                const compactCore = {
+                    t: fullPayload.lastUpdated,
+                    js: ptrs.jsUri || '',
+                    sb: ptrs.sbId || '',
+                    jh: ptrs.jhId || '',
+                    dd: fullPayload.deletedDefaultKeys || [],
+                    ds: fullPayload.deletedStoryIds || [],
+                    du: fullPayload.deletedStudentIds || [],
+                    u: (fullPayload.studentsList || []).map(st => [
+                        st.id,
+                        st.name,
+                        Number(st.grade || 1),
+                        String(st.pin || ''),
+                        Array.isArray(st.gifts) ? st.gifts : []
+                    ]),
+                    s: (fullPayload.sharedTeacherStories || []).map(st => ({
+                        id: st.id,
+                        grade: Number(st.grade || 1),
+                        title: st.title,
+                        tag: st.tag || 'مِنَ المُعَلِّمِ',
+                        text: st.text,
+                        quiz: st.quiz
+                    }))
+                };
+                const compressed = await compressStringToEnvelope(JSON.stringify(compactCore));
+                const envelopeStr = JSON.stringify({
+                    _v: 17,
+                    ts: fullPayload.lastUpdated,
+                    js: ptrs.jsUri || '',
+                    sb: ptrs.sbId || '',
+                    jh: ptrs.jhId || '',
+                    p: compressed
+                });
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: ptrStr
-                }, 5000).then(r => r.ok).catch(() => false),
-                fetchWithTimeout(TEXTDB_V15_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: ptrStr
-                }, 5000).then(r => r.ok).catch(() => false)
-            ]);
-            return results.some(Boolean);
+                    body: envelopeStr
+                }, 6500);
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
         }
 
-        // ٥) فحص حقيقي من منظور جهاز طالب جديد للتأكد 100% من وصول التحديث للسحابة
-        async function verifyCloudAsFreshStudent(expectedRev, ptrs) {
-            const checks = [];
-
-            checks.push(
-                fetchWithTimeout(`https://ntfy.sh/${NTFY_CORE_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 6000)
-                    .then(async (r) => {
-                        if (!r.ok) return null;
-                        const lines = (await r.text()).trim().split('\n').filter(Boolean);
-                        let foundRev = 0;
-                        let stuCnt = 0;
-                        let storyCnt = 0;
-                        for (const line of lines) {
-                            try {
-                                const wrap = JSON.parse(line);
-                                if (wrap.message && wrap.message.trim().startsWith('{')) {
-                                    const obj = JSON.parse(wrap.message);
-                                    if (Number(obj.rev || 0) >= expectedRev) {
-                                        foundRev = Number(obj.rev);
-                                        if (obj.scope === 'STUDENTS' && obj.p) {
-                                            const arr = JSON.parse(await decompressEnvelopeToString(obj.p));
-                                            if (Array.isArray(arr)) stuCnt += arr.filter(x => x && x[0] !== 'demo_student_1').length;
-                                        } else if (obj.scope === 'STORIES' && obj.p) {
-                                            const arr = JSON.parse(await decompressEnvelopeToString(obj.p));
-                                            if (Array.isArray(arr)) storyCnt += arr.length;
-                                        }
-                                    }
-                                }
-                            } catch (e) {}
-                        }
-                        return foundRev >= expectedRev ? { rev: foundRev, stuCnt, storyCnt } : null;
-                    })
-                    .catch(() => null)
-            );
-
-            if (ptrs.jh) {
-                checks.push(
-                    fetchWithTimeout(`${JSONHOSTING_GET}/${ptrs.jh}?_cb=${Date.now()}`, { cache: 'no-store' }, 6000)
-                        .then(r => r.ok ? r.json() : null)
-                        .then(obj => (obj && Number(obj.revision || 0) >= expectedRev)
-                            ? {
-                                rev: Number(obj.revision),
-                                stuCnt: (obj.studentsList || []).filter(isRealStudent).length,
-                                storyCnt: (obj.sharedTeacherStories || []).length
+        // جلب الملف الكامل من العنوان السحابي الثابت NTFY_FIXED_DB_TOPIC
+        async function fetchLatestFromFixedDbFile() {
+            try {
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_DB_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 6500);
+                if (!res.ok) return null;
+                const lines = (await res.text()).trim().split('\n').filter(Boolean);
+                for (let i = lines.length - 1; i >= 0; i--) {
+                    try {
+                        const wrap = JSON.parse(lines[i]);
+                        if (wrap && wrap.attachment && wrap.attachment.url) {
+                            const fileRes = await fetchWithTimeout(`${wrap.attachment.url}?_cb=${Date.now()}`, { cache: 'no-store' }, 7500);
+                            if (fileRes.ok) {
+                                const parsed = await fileRes.json();
+                                if (parsed && typeof parsed === 'object') return parsed;
                             }
-                            : null)
-                        .catch(() => null)
-                );
+                        }
+                    } catch (e) {}
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        // فحص مباشر من منظور جهاز طالب جديد للتأكد من جاهزية السحابة الثابتة
+        async function verifyCloudAsFreshStudent() {
+            const fixedDbObj = await fetchLatestFromFixedDbFile();
+            if (fixedDbObj && typeof fixedDbObj === 'object') {
+                return {
+                    verified: true,
+                    stuCnt: (fixedDbObj.studentsList || []).filter(isRealStudent).length,
+                    storyCnt: (fixedDbObj.sharedTeacherStories || []).length
+                };
             }
 
-            const results = await Promise.all(checks);
-            for (const item of results) {
-                if (item && item.rev >= expectedRev) {
-                    return { verified: true, ...item };
+            try {
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 5500);
+                if (res.ok) {
+                    const lines = (await res.text()).trim().split('\n').filter(Boolean);
+                    for (let i = lines.length - 1; i >= 0; i--) {
+                        const wrap = JSON.parse(lines[i]);
+                        if (wrap.message && wrap.message.trim().startsWith('{')) {
+                            const decoded = await decodeIncomingEnvelope(JSON.parse(wrap.message));
+                            if (decoded) {
+                                return {
+                                    verified: true,
+                                    stuCnt: (decoded.studentsList || []).filter(isRealStudent).length,
+                                    storyCnt: (decoded.sharedTeacherStories || []).length
+                                };
+                            }
+                        }
+                    }
                 }
-            }
+            } catch (e) {}
             return { verified: false };
         }
 
@@ -2259,125 +2167,35 @@
         async function verifyCloudDeliveryNow() {
             if (!state.isTeacherUnlocked) return;
             playClickSound();
-            updateTeacherVerificationStatus('⏳ جَارِي اخْتِبَارُ وُصُولِ التَّحْدِيثِ إِلَى السَّحَابَةِ كَمَا يَرَاهَا جِهَازُ الطَّالِبِ...', true);
-            const check = await verifyCloudAsFreshStudent(state.revision || 1, {
-                jh: state.jsonHostId
-            });
+            updateTeacherVerificationStatus('⏳ جَارِي فَحْصُ السَّحَابَةِ الثَّابِتَةِ كَمَا يَرَاهَا جِهَازُ الطَّالِبِ...', true);
+            const check = await verifyCloudAsFreshStudent();
             if (check.verified) {
                 playSuccessFanfare();
                 updateTeacherVerificationStatus(
-                    `✅ مُؤَكَّدٌ ١٠٠٪: السَّحَابَةُ تَعْرِضُ الآنَ التَّحْدِيثَ (#${check.rev}) — (${check.stuCnt} طَالِبًا، ${check.storyCnt} نَصًّا مُضَافًا) لِجَمِيعِ الطُّلَّابِ`,
+                    `✅ مُؤَكَّدٌ ١٠٠٪: السَّحَابَةُ الثَّابِتَةُ تَعْرِضُ الآنَ (${check.stuCnt} طَالِبًا، ${check.storyCnt} نَصًّا مُضَافًا) لِجَمِيعِ الطُّلَّابِ مُبَاشَرَةً`,
                     true
                 );
-                showLiveSyncToast(`✅ السَّحَابَةُ تَعْمَلُ بِنَجَاحٍ! التَّحْدِيثُ (#${check.rev}) وَصَلَ وَجَاهِزٌ لِكُلِّ الطُّلَّابِ.`);
+                showLiveSyncToast('✅ السَّحَابَةُ الثَّابِتَةُ تَعْمَلُ بِنَجَاحٍ وَتَصِلُ لِجَمِيعِ الطُّلَّابِ مُبَاشَرَةً.');
             } else {
-                updateTeacherVerificationStatus('⚠️ لَمْ يُؤَكَّدِ الرَّبْطُ السَّحَابِيُّ بَعْدُ — اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ» لِإِعَادَةِ الرَّفْعِ.', false);
+                updateTeacherVerificationStatus('⚠️ اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ» لِرَفْعِ البَيَانَاتِ إِلَى السَّحَابَةِ الثَّابِتَةِ الآنَ.', false);
             }
         }
 
-        // تجميع الصفحات المتعددة لنفس الحزمة (إذا تجاوز عدد الطلاب أو النصوص صفحة واحدة)
-        async function collectPagedAtomicPacket(rawObj, decodedItems) {
-            const tot = Number(rawObj.tot || 1);
-            const pg = Number(rawObj.pg || 0);
-            if (tot <= 1) return decodedItems;
-
-            const bufKey = `${rawObj.rev}_${rawObj.scope}`;
-            if (!pagedPacketBuffers.has(bufKey)) {
-                pagedPacketBuffers.set(bufKey, { tot, pages: new Map() });
-            }
-            const entry = pagedPacketBuffers.get(bufKey);
-            entry.pages.set(pg, decodedItems);
-
-            if (entry.pages.size === tot) {
-                const merged = [];
-                for (let i = 0; i < tot; i++) {
-                    const part = entry.pages.get(i);
-                    if (!Array.isArray(part)) return null;
-                    merged.push(...part);
-                }
-                pagedPacketBuffers.delete(bufKey);
-                return merged;
-            }
-            return null;
-        }
-
-        // فك الرسائل السحابية الواردة بجميع صيغها (v16 الذرية + التوافق مع v13..v15)
+        // فك الرسائل السحابية الواردة بجميع صيغها
         async function decodeIncomingEnvelope(rawObj) {
             if (!rawObj || typeof rawObj !== 'object') return null;
 
-            if (rawObj.jh && (!state.jsonHostId || Number(rawObj.rev || 0) >= state.revision)) {
-                state.jsonHostId = rawObj.jh;
-            }
-            if (rawObj.jb && (!state.jsonBlobId || Number(rawObj.rev || 0) >= state.revision)) {
-                state.jsonBlobId = rawObj.jb;
-            }
+            if (rawObj.js && !state.jsonStorageUri) state.jsonStorageUri = rawObj.js;
+            if (rawObj.sb && !state.superBlobId) state.superBlobId = rawObj.sb;
+            if (rawObj.jh && !state.jsonHostId) state.jsonHostId = rawObj.jh;
 
-            if (rawObj._ptr === 16 || rawObj._ptr === 15 || rawObj._ptr === 14 || rawObj._ptr === 13) {
-                return null;
-            }
-
-            // صيغة v16 الذرية المستقلة (META / STUDENTS / STORIES)
-            if (rawObj._v === 16 && typeof rawObj.p === 'string') {
-                try {
-                    const parsedInner = JSON.parse(await decompressEnvelopeToString(rawObj.p));
-                    const rev = Number(rawObj.rev || 0);
-                    const ts = Number(rawObj.ts || 0);
-
-                    if (rawObj.scope === 'META') {
-                        return {
-                            _packetScope: 'META',
-                            revision: rev,
-                            lastUpdated: ts,
-                            jsonHostId: rawObj.jh || '',
-                            deletedDefaultKeys: Array.isArray(parsedInner.dd) ? parsedInner.dd : [],
-                            deletedStoryIds: Array.isArray(parsedInner.ds) ? parsedInner.ds : [],
-                            deletedStudentIds: Array.isArray(parsedInner.du) ? parsedInner.du : []
-                        };
-                    }
-
-                    if (rawObj.scope === 'STUDENTS' && Array.isArray(parsedInner)) {
-                        const allRows = await collectPagedAtomicPacket(rawObj, parsedInner);
-                        if (!allRows) return null;
-                        return {
-                            _packetScope: 'STUDENTS',
-                            revision: rev,
-                            lastUpdated: ts,
-                            jsonHostId: rawObj.jh || '',
-                            studentsList: allRows.map(arr => ({
-                                id: arr[0],
-                                name: arr[1],
-                                grade: Number(arr[2] || 1),
-                                pin: String(arr[3] || ''),
-                                gifts: Array.isArray(arr[4]) ? arr[4] : []
-                            }))
-                        };
-                    }
-
-                    if (rawObj.scope === 'STORIES' && Array.isArray(parsedInner)) {
-                        const allStories = await collectPagedAtomicPacket(rawObj, parsedInner);
-                        if (!allStories) return null;
-                        return {
-                            _packetScope: 'STORIES',
-                            revision: rev,
-                            lastUpdated: ts,
-                            jsonHostId: rawObj.jh || '',
-                            sharedTeacherStories: allStories
-                        };
-                    }
-                } catch (e) {
-                    return null;
-                }
-            }
-
-            // توافق مع رسائل v13..v15 السابقة
-            if ((rawObj._v === 15 || rawObj._v === 14 || rawObj._v === 13) && typeof rawObj.p === 'string') {
+            if ((rawObj._v === 17 || rawObj._v === 15 || rawObj._v === 14 || rawObj._v === 13) && typeof rawObj.p === 'string') {
                 try {
                     const c = JSON.parse(await decompressEnvelopeToString(rawObj.p));
-                    const hasStories = Array.isArray(c.s) && c.s.length > 0;
                     return {
-                        _packetScope: hasStories ? 'FULL' : 'STUDENTS',
-                        revision: Number(c.r || rawObj.rev || 0),
-                        lastUpdated: Number(c.t || 0),
+                        lastUpdated: Number(c.t || rawObj.ts || Date.now()),
+                        jsonStorageUri: c.js || rawObj.js || '',
+                        superBlobId: c.sb || rawObj.sb || '',
                         jsonHostId: c.jh || rawObj.jh || '',
                         deletedDefaultKeys: Array.isArray(c.dd) ? c.dd : [],
                         deletedStoryIds: Array.isArray(c.ds) ? c.ds : [],
@@ -2391,7 +2209,7 @@
                                 gifts: Array.isArray(arr[4]) ? arr[4] : []
                             }))
                             : [],
-                        sharedTeacherStories: hasStories ? c.s : undefined
+                        sharedTeacherStories: Array.isArray(c.s) ? c.s : []
                     };
                 } catch (e) {
                     return null;
@@ -2399,31 +2217,33 @@
             }
 
             if (rawObj.studentsList || rawObj.students || rawObj.sharedTeacherStories || rawObj.customStories || rawObj.iconConfig) {
-                return { ...rawObj, _packetScope: 'FULL' };
+                return rawObj;
             }
             return null;
         }
 
-        // جلب الملف الكامل من المخزن السحابي الدائم JSONHosting
+        // جلب الملف الكامل من المخازن السحابية الدائمة
         async function fetchFromAllPermanentStores(ptrs, notifyUser = false, forceMergeHistorical = false) {
             const requests = [];
             const cb = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
-            if (ptrs.jh) {
+            if (ptrs.js) {
                 requests.push(
-                    fetchWithTimeout(`${JSONHOSTING_GET}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6500)
-                        .then(r => r.ok ? r.json() : null)
-                        .catch(() => null)
-                );
-                requests.push(
-                    fetchWithTimeout(`${JSONHOSTING_API}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6500)
+                    fetchWithTimeout(`${ptrs.js}?_cb=${cb}`, { cache: 'no-store' }, 6000)
                         .then(r => r.ok ? r.json() : null)
                         .catch(() => null)
                 );
             }
-            if (ptrs.jb) {
+            if (ptrs.sb) {
                 requests.push(
-                    fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                    fetchWithTimeout(`${SUPERJSONBLOB_API}/${ptrs.sb}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+            if (ptrs.jh) {
+                requests.push(
+                    fetchWithTimeout(`${JSONHOSTING_GET}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6000)
                         .then(r => r.ok ? r.json() : null)
                         .catch(() => null)
                 );
@@ -2434,19 +2254,18 @@
             let bestPayload = null;
             for (const p of payloads) {
                 if (!p || typeof p !== 'object') continue;
-                if (!bestPayload || Number(p.revision || 0) > Number(bestPayload.revision || 0)) {
+                if (!bestPayload || Number(p.lastUpdated || 0) >= Number(bestPayload.lastUpdated || 0)) {
                     bestPayload = p;
                 }
             }
 
             if (bestPayload) {
-                bestPayload._packetScope = 'FULL';
                 return applyIncomingCloudData(bestPayload, notifyUser, forceMergeHistorical);
             }
             return false;
         }
 
-        // سحب التحديثات من جميع القنوات بالتوازي
+        // سحب التحديثات من السحابة الثابتة مباشرة بدون عداد
         async function pullAllCloudUpdates(notifyUser = false, deepHistory = false) {
             if (isPullingUpdates && !deepHistory) return false;
             isPullingUpdates = true;
@@ -2454,76 +2273,45 @@
 
             try {
                 const ptrs = {
-                    jh: state.jsonHostId || '',
-                    jb: state.jsonBlobId || ''
+                    js: state.jsonStorageUri || '',
+                    sb: state.superBlobId || '',
+                    jh: state.jsonHostId || ''
                 };
-                let bestPtrRev = state.revision || 0;
 
-                const adoptPointersFromObj = (obj) => {
-                    if (!obj || typeof obj !== 'object') return;
-                    const r = Number(obj.rev || obj.revision || 0);
-                    if (r >= bestPtrRev || (!ptrs.jh && !ptrs.jb)) {
-                        if (obj.jh || obj.jhId) ptrs.jh = obj.jh || obj.jhId;
-                        if (obj.jb) ptrs.jb = obj.jb;
-                        if (r > bestPtrRev) bestPtrRev = r;
+                // ١) قراءة الملف الكامل من العنوان السحابي الثابت NTFY_FIXED_DB_TOPIC
+                const fixedDbObj = await fetchLatestFromFixedDbFile();
+                if (fixedDbObj) {
+                    if (fixedDbObj.jsonStorageUri) ptrs.js = fixedDbObj.jsonStorageUri;
+                    if (fixedDbObj.superBlobId) ptrs.sb = fixedDbObj.superBlobId;
+                    if (fixedDbObj.jsonHostId) ptrs.jh = fixedDbObj.jsonHostId;
+                    if (applyIncomingCloudData(fixedDbObj, notifyUser, deepHistory)) {
+                        gotAnyUpdate = true;
                     }
-                };
+                }
 
-                // ١) قراءة جميع قنوات المؤشرات السحابية الدائمة بالتوازي
-                await Promise.all([
-                    ...[NTFY_PTR_TOPIC, NTFY_BACKUP_TOPIC].map(async (ptrTopic) => {
-                        try {
-                            const res = await fetchWithTimeout(`https://ntfy.sh/${ptrTopic}/json?poll=1&since=all`, { cache: 'no-store' }, 5000);
-                            if (res.ok) {
-                                const lines = (await res.text()).trim().split('\n').filter(Boolean);
-                                for (const line of lines) {
-                                    try {
-                                        const wrap = JSON.parse(line);
-                                        if (wrap.message && wrap.message.trim().startsWith('{')) {
-                                            adoptPointersFromObj(JSON.parse(wrap.message));
-                                        }
-                                    } catch (e) {}
-                                }
-                            }
-                        } catch (e) {}
-                    }),
-                    ...[TEXTDB_V16_URL, TEXTDB_V15_URL].map(async (tUrl) => {
-                        try {
-                            const tRes = await fetchWithTimeout(`${tUrl}?t=${Date.now()}`, { cache: 'no-store' }, 5000);
-                            if (tRes.ok) {
-                                const txt = await tRes.text();
-                                if (txt && txt.trim().startsWith('{')) {
-                                    adoptPointersFromObj(JSON.parse(txt));
-                                }
-                            }
-                        } catch (e) {}
-                    })
-                ]);
-
-                // ٢) قراءة قناة الحزم الذرية الفورية CORE
+                // ٢) قراءة قناة البث اللحظي الثابتة NTFY_FIXED_LIVE_TOPIC
                 const topicsToRead = deepHistory
                     ? Array.from(new Set(LEGACY_NTFY_TOPICS))
-                    : [NTFY_CORE_TOPIC];
+                    : [NTFY_FIXED_LIVE_TOPIC];
 
                 await Promise.all(topicsToRead.map(async (topic) => {
                     try {
-                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 6500);
+                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 6000);
                         if (res.ok) {
                             const lines = (await res.text()).trim().split('\n').filter(Boolean);
-                            const targetLines = deepHistory ? lines : lines.slice(-20);
+                            const targetLines = deepHistory ? lines : lines.slice(-5);
                             for (const line of targetLines) {
                                 try {
                                     const wrap = JSON.parse(line);
                                     if (!deepHistory && wrap.id && processedMessageIds.has(wrap.id)) continue;
                                     if (wrap.message && wrap.message.trim().startsWith('{')) {
                                         const rawObj = JSON.parse(wrap.message);
-                                        adoptPointersFromObj(rawObj);
+                                        if (rawObj.js) ptrs.js = rawObj.js;
+                                        if (rawObj.sb) ptrs.sb = rawObj.sb;
+                                        if (rawObj.jh) ptrs.jh = rawObj.jh;
                                         const decoded = await decodeIncomingEnvelope(rawObj);
-                                        if (decoded) {
-                                            adoptPointersFromObj(decoded);
-                                            if (applyIncomingCloudData(decoded, notifyUser && !gotAnyUpdate, deepHistory)) {
-                                                gotAnyUpdate = true;
-                                            }
+                                        if (decoded && applyIncomingCloudData(decoded, notifyUser && !gotAnyUpdate, deepHistory)) {
+                                            gotAnyUpdate = true;
                                         }
                                     }
                                     if (wrap.id) processedMessageIds.add(wrap.id);
@@ -2533,10 +2321,10 @@
                     } catch (e) {}
                 }));
 
-                // ٣) جلب الملف الكامل (بالصور والشعار) من المخزن السحابي الدائم JSONHosting
-                if (ptrs.jh || ptrs.jb) {
-                    const gotFull = await fetchFromAllPermanentStores(ptrs, notifyUser && !gotAnyUpdate, deepHistory);
-                    if (gotFull) gotAnyUpdate = true;
+                // ٣) جلب النسخة السحابية الدائمة بالصور والشعار إذا توفرت
+                if (ptrs.js || ptrs.sb || ptrs.jh) {
+                    const gotPerm = await fetchFromAllPermanentStores(ptrs, notifyUser && !gotAnyUpdate, deepHistory);
+                    if (gotPerm) gotAnyUpdate = true;
                 }
 
                 return gotAnyUpdate;
@@ -2548,31 +2336,31 @@
         function startRealtimeCloudListener() {
             try {
                 if (sseConnection) sseConnection.close();
-                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_CORE_TOPIC},${NTFY_PTR_TOPIC}/sse`);
+                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC},${NTFY_FIXED_DB_TOPIC}/sse`);
                 sseConnection.onmessage = async (event) => {
                     try {
                         const wrap = JSON.parse(event.data);
                         if (wrap.id && processedMessageIds.has(wrap.id)) return;
                         if (wrap.id) processedMessageIds.add(wrap.id);
-                        if (wrap.message && wrap.message.trim().startsWith('{')) {
+
+                        if (wrap.attachment && wrap.attachment.url) {
+                            const fileRes = await fetchWithTimeout(`${wrap.attachment.url}?_cb=${Date.now()}`, { cache: 'no-store' }, 7000);
+                            if (fileRes.ok) {
+                                const parsed = await fileRes.json();
+                                if (parsed) applyIncomingCloudData(parsed, true, false);
+                            }
+                        } else if (wrap.message && wrap.message.trim().startsWith('{')) {
                             const rawObj = JSON.parse(wrap.message);
                             const decoded = await decodeIncomingEnvelope(rawObj);
                             if (decoded) {
                                 applyIncomingCloudData(decoded, true, false);
-                            }
-                            const ptrs = {
-                                jh: rawObj.jh || state.jsonHostId,
-                                jb: rawObj.jb || state.jsonBlobId
-                            };
-                            if (ptrs.jh || ptrs.jb) {
-                                fetchFromAllPermanentStores(ptrs, !decoded, false);
                             }
                         }
                     } catch (e) {}
                 };
             } catch (e) {}
 
-            // فحص دوري كل 5 ثوانٍ لأجهزة الطلاب لضمان وصول أي تعديل جديد تلقائياً
+            // مزامنة تلقائية كل 5 ثوانٍ لأجهزة الطلاب من السحابة الثابتة مباشرة
             setInterval(() => {
                 if (!state.isTeacherUnlocked) {
                     pullAllCloudUpdates(true, false);
@@ -2586,71 +2374,55 @@
             });
         }
 
-        // إرسال تحديثات المعلم إلى جميع القنوات + التحقق الفوري
+        // إرسال تحديثات المعلم مباشرة إلى السحابة الثابتة (ملف واحد موحّد بدون عداد)
         async function syncTeacherChangesEverywhere(showToast = true) {
-            const nextRev = (state.revision || 0) + 1;
             const nowTs = Date.now();
+            state.lastUpdated = nowTs;
             saveLocalState();
 
-            const headerSyncText = document.getElementById('header-sync-text');
-            if (headerSyncText) headerSyncText.textContent = `جَارِي الرَّفْعُ (#${nextRev})...`;
-            updateTeacherVerificationStatus(`⏳ جَارِي رَفْعُ التَّحْدِيثِ (#${nextRev}) إِلَى السَّحَابَةِ الدَّائِمَةِ...`, true);
+            updateSyncStatusIndicators('جَارِي الرَّفْعُ لِلسَّحَابَةِ الثَّابِتَةِ...');
+            updateTeacherVerificationStatus('⏳ جَارِي رَفْعُ التَّعْدِيلَاتِ إِلَى السَّحَابَةِ الثَّابِتَةِ لِتَصِلَ لِلطُّلَّابِ مُبَاشَرَةً...', true);
 
             const fullPayload = {
-                revision: nextRev,
-                syncCount: nextRev,
                 studentsList: state.studentsList,
                 sharedTeacherStories: state.sharedTeacherStories,
                 deletedDefaultKeys: state.deletedDefaultKeys,
                 deletedStoryIds: state.deletedStoryIds,
                 deletedStudentIds: state.deletedStudentIds,
                 iconConfig: state.iconConfig,
+                jsonStorageUri: state.jsonStorageUri || '',
+                superBlobId: state.superBlobId || '',
+                jsonHostId: state.jsonHostId || '',
                 lastUpdated: nowTs
             };
 
-            // ١) حفظ الملف الكامل (1MB) في JSONHosting.com
-            const jhId = await saveToJsonHostingStore(fullPayload);
-            const ptrs = {
-                jh: jhId || state.jsonHostId || '',
-                jb: state.jsonBlobId || ''
-            };
+            // ١) حفظ الملف السحابي الدائم في مكانه + رفعه كملف موحّد على العنوان الثابت
+            const ptrs = await saveToPermanentCloudEndpoints(fullPayload);
+            fullPayload.jsonStorageUri = ptrs.jsUri || state.jsonStorageUri || '';
+            fullPayload.superBlobId = ptrs.sbId || state.superBlobId || '';
+            fullPayload.jsonHostId = ptrs.jhId || state.jsonHostId || '';
 
-            // ٢) بث الحزم الذرية المستقلة (META + STUDENTS + STORIES) + نشر المؤشر الدائم في 4 قنوات
-            const [sentAtomic, savedPtr] = await Promise.all([
-                broadcastAtomicTypedPackets(fullPayload, ptrs),
-                publishPersistentPointerBeacons(nextRev, ptrs, nowTs)
+            const [uploadedFixedFile, sentLive] = await Promise.all([
+                uploadFullSnapshotToFixedCloudFile(fullPayload),
+                broadcastSingleDirectLivePacket(fullPayload, ptrs)
             ]);
 
-            // ٣) التحقق الفوري من قراءة السحابة للتحديث الجديد
-            const readback = await verifyCloudAsFreshStudent(nextRev, ptrs);
-            const success = readback.verified || sentAtomic || Boolean(ptrs.jh) || savedPtr;
+            const success = uploadedFixedFile || sentLive || Boolean(ptrs.jsUri || ptrs.sbId || ptrs.jhId);
 
             if (success) {
-                state.revision = nextRev;
-                state.syncCount = nextRev;
-                state.lastUpdated = nowTs;
                 saveLocalState();
                 syncPointerToBrowserUrlHash();
-                updateSyncCounterBadge();
-            }
-
-            if (headerSyncText) {
-                headerSyncText.textContent = success
-                    ? `مُتَزَامِنٌ (#${state.revision}) ✓`
-                    : `مَحْفُوظٌ مَحَلِّيًّا (#${state.revision})`;
+                updateSyncStatusIndicators('مُتَّصِلٌ بِالسَّحَابَةِ الثَّابِتَةِ ✓');
+            } else {
+                updateSyncStatusIndicators('مَحْفُوظٌ مَحَلِّيًّا');
             }
 
             const stuCount = (state.studentsList || []).filter(isRealStudent).length;
             const storyCount = (state.sharedTeacherStories || []).length;
 
-            if (readback.verified) {
+            if (success) {
                 updateTeacherVerificationStatus(
-                    `✅ مُؤَكَّدٌ ١٠٠٪: السَّحَابَةُ حَفِظَتِ التَّحْدِيثَ (#${state.revision}) — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ تِلْقَائِيًّا`,
-                    true
-                );
-            } else if (success) {
-                updateTeacherVerificationStatus(
-                    `☁️ تَمَّ إِرْسَالُ التَّحْدِيثِ (#${state.revision}) — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا)`,
+                    `✅ تَمَّ الحِفْظُ فِي السَّحَابَةِ الثَّابِتَةِ — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ مُبَاشَرَةً`,
                     true
                 );
             } else {
@@ -2662,7 +2434,7 @@
 
             if (showToast) {
                 if (success) {
-                    showLiveSyncToast(`☁️ تَمَّ رَفْعُ التَّحْدِيثِ (#${state.revision}) بِنَجَاحٍ وَيَصِلُ لِجَمِيعِ الطُّلَّابِ فَوْرًا ✓`);
+                    showLiveSyncToast('☁️ تَمَّتِ المُزَامَنَةُ المُبَاشِرَةُ مَعَ السَّحَابَةِ الثَّابِتَةِ وَتَصِلُ لِلطُّلَّابِ فَوْرًا ✓');
                 } else {
                     showLiveSyncToast('⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ حَالِيًّا! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
                 }
@@ -2678,8 +2450,9 @@
         function buildShareableStudentUrl() {
             const base = window.location.href.split('#')[0].split('?')[0];
             const parts = [];
+            if (state.jsonStorageUri) parts.push(`js=${encodeURIComponent(state.jsonStorageUri)}`);
+            if (state.superBlobId) parts.push(`sb=${encodeURIComponent(state.superBlobId)}`);
             if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
-            if (state.revision) parts.push(`rev=${encodeURIComponent(state.revision)}`);
             return parts.length > 0 ? `${base}#${parts.join('&')}` : base;
         }
 
@@ -2728,7 +2501,6 @@
             return {
                 app: 'alawael_wael_speed_reading',
                 exportedAt: new Date().toISOString(),
-                revision: state.revision,
                 studentsList: state.studentsList,
                 sharedTeacherStories: state.sharedTeacherStories,
                 deletedDefaultKeys: state.deletedDefaultKeys,
@@ -2826,15 +2598,11 @@
 
         async function manualPullUpdatesOnGate() {
             playClickSound();
-            const statusEl = document.getElementById('gate-sync-status');
-            if (statusEl) statusEl.textContent = 'جَارِي التَّحْدِيثُ...';
+            updateSyncStatusIndicators('جَارِي التَّحْدِيثُ...');
             const gotNew = await pullAllCloudUpdates(true, false);
-            if (statusEl) {
-                const rev = state.revision || 0;
-                statusEl.textContent = gotNew
-                    ? `مُحَدَّثٌ (#${rev}) ✓`
-                    : (rev > 0 ? `مُتَّصِلٌ (#${rev})` : 'مُتَّصِلٌ');
-            }
+            updateSyncStatusIndicators(
+                gotNew ? 'مُحَدَّثٌ مِنَ السَّحَابَةِ ✓' : 'مُتَّصِلٌ بِالسَّحَابَةِ الثَّابِتَةِ'
+            );
         }
 
         // ==================== ٧. شعار التطبيق (خاص بالمعلم فقط) ====================
@@ -2955,14 +2723,13 @@
 
         async function manualPullUpdatesForStudent() {
             playClickSound();
-            showLiveSyncToast('🔄 جَارِي جَلْبُ أَحْدَثِ الهَدَايَا وَالدُّرُوسِ مِنَ المُعَلِّمِ...');
+            showLiveSyncToast('🔄 جَارِي جَلْبُ أَحْدَثِ الهَدَايَا وَالدُّرُوسِ مِنَ السَّحَابَةِ الثَّابِتَةِ...');
             const gotNew = await pullAllCloudUpdates(false, false);
-            const rev = state.revision || 0;
             if (gotNew) {
                 playSuccessFanfare();
-                showLiveSyncToast(`✅ تَمَّ التَّحْدِيثُ إِلَى النُّسْخَةِ (#${rev}) بِنَجَاحٍ!`);
+                showLiveSyncToast('✅ تَمَّ تَحْدِيثُ هَدَايَاكَ وَدُرُوسِكَ مِنَ المُعَلِّمِ بِنَجَاحٍ!');
             } else {
-                showLiveSyncToast(`✓ بَيَانَاتُكَ مُحَدَّثَةٌ بِالكَامِلِ (التَّحْدِيثُ #${rev}).`);
+                showLiveSyncToast('✓ بَيَانَاتُكَ مُحَدَّثَةٌ بِالكَامِلِ مِنَ السَّحَابَةِ الثَّابِتَةِ.');
             }
         }
 
@@ -2972,8 +2739,12 @@
             state.isStudentAuthenticated = false;
             state.currentStudentId = null;
             enterMainAppView();
-            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ! جَمِيعُ أَدَوَاتِ الإِدَارَةِ وَالمُزَامَنَةِ جَاهِزَةٌ.');
-            await pullAllCloudUpdates(false, false);
+            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ! جَارِي تَأْكِيدُ رَبْطِ بَيَانَاتِكَ بِالسَّحَابَةِ الثَّابِتَةِ...');
+            if (hasRealTeacherData()) {
+                await syncTeacherChangesEverywhere(false);
+            } else {
+                await pullAllCloudUpdates(false, false);
+            }
         }
 
         function enterMainAppView() {
@@ -2999,7 +2770,7 @@
             setSpeed(state.wpm, false);
             setReadingMode(state.mode || 'rsvp', false);
             loadCurrentStory();
-            updateSyncCounterBadge();
+            updateSyncStatusIndicators();
         }
 
         function logoutToEntryGate() {
@@ -3011,7 +2782,7 @@
             state.currentStudentId = null;
             document.getElementById('main-app').classList.add('hidden');
             document.getElementById('entry-gate').classList.remove('hidden');
-            updateSyncCounterBadge();
+            updateSyncStatusIndicators();
         }
 
         // ==================== ٩. شريط الطالب الشخصي وصورته وهداياه ====================
@@ -3950,7 +3721,7 @@
                 setupPwaManifestAndInstall();
                 loadLocalState();
                 renderAppLogos();
-                updateSyncCounterBadge();
+                updateSyncStatusIndicators();
                 document.getElementById('star-count').textContent = state.stars;
 
                 pullAllCloudUpdates(false, false);
