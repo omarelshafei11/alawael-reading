@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1e3a8a">
+    <meta name="theme-color" content="#060d1f">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="الأوائل مع أستاذ وائل">
@@ -90,8 +90,8 @@
         }
 
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
-            50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+            50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
         }
 
         .live-dot {
@@ -112,29 +112,46 @@
     <!-- ==================== ١. بوابة الدخول الرئيسية ==================== -->
     <div id="entry-gate" class="min-h-screen flex items-center justify-center p-3 sm:p-6">
         <div class="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-blue-200 overflow-hidden">
-            <div class="bg-gradient-to-l from-blue-950 via-blue-900 to-indigo-900 text-white p-5 sm:p-7 text-center relative">
-                <div class="flex justify-center mb-3">
-                    <div id="gate-app-logo" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/10 border-2 border-amber-400 p-1.5 shadow-xl flex items-center justify-center overflow-hidden"></div>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-amber-300 drop-shadow-xs">
-                    الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ
-                </h1>
-                <p class="text-sm sm:text-base text-blue-100 font-semibold mt-1">
-                    لِتَنْمِيَةِ مَهَارَاتِ القِرَاءَةِ السَّرِيعَةِ وَالفَهْمِ الِاسْتِيعَابِيِّ
-                </p>
-
-                <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-                    <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-700/70 px-3 py-1 rounded-full text-xs text-emerald-300 font-bold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
-                        <span id="gate-sync-status">مُتَّصِلٌ بِالسَّحَابَةِ — التَّحْدِيثَاتُ تَصِلُ تِلْقَائِيًّا</span>
+            <!-- رأس البوابة الداكن الأنيق المطابق لتصميم تطبيقك -->
+            <div class="bg-[#060d1f] text-white p-5 sm:p-7 relative border-b border-slate-800">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="text-right flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                                الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ
+                            </h1>
+                            <span class="text-2xl sm:text-3xl drop-shadow">👑</span>
+                        </div>
+                        <p class="text-xs sm:text-base text-sky-400 font-bold mt-1">
+                            المِنَصَّةُ التَّفَاعُلِيَّةُ لِلْقِرَاءَةِ السَّرِيعَةِ وَالفَهْمِ الِاسْتِيعَابِيِّ
+                        </p>
                     </div>
-                    <button type="button" onclick="manualPullUpdatesOnGate()"
-                            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 px-2.5 py-1 rounded-full text-xs font-bold transition active:scale-95">
-                        <span>🔄</span>
-                        <span>تَحْدِيثٌ الآنَ</span>
+                    <div id="gate-app-logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-blue-600 to-blue-900 border-2 border-sky-400/60 p-1.5 shadow-xl flex items-center justify-center overflow-hidden shrink-0"></div>
+                </div>
+
+                <!-- شريط الأزرار السريعة ومؤشر المزامنة الأخضر الحي -->
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="manualPullUpdatesOnGate()" title="تحديث فوري من السحابة"
+                            class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 px-3.5 py-2 rounded-full text-xs font-bold transition active:scale-95">
+                        <span id="gate-refresh-icon" class="text-sky-400 text-sm">🔄</span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400 live-dot"></span>
+                        <span id="gate-sync-status" class="text-emerald-300">مُتَّصِلٌ</span>
                     </button>
+
+                    <button type="button" onclick="focusStudentGateInput()"
+                            class="inline-flex items-center gap-2 bg-gradient-to-l from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-md transition active:scale-95">
+                        <span>🎓</span>
+                        <span>دُخُولُ الطَّالِبِ</span>
+                    </button>
+
+                    <button type="button" onclick="openTeacherPinModal()"
+                            class="inline-flex items-center gap-2 bg-slate-800/95 hover:bg-slate-700 border border-slate-600 text-slate-100 px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-md transition active:scale-95">
+                        <span>🛡️</span>
+                        <span>دُخُولُ المُعَلِّمِ</span>
+                    </button>
+
                     <button type="button" onclick="triggerInstallApp()"
-                            class="install-app-trigger-btn inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1 rounded-full text-xs font-bold shadow-md transition active:scale-95">
+                            class="install-app-trigger-btn inline-flex items-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 px-3.5 py-2 rounded-full text-xs font-bold transition active:scale-95">
                         <span>📲</span>
                         <span>تَثْبِيتُ التَّطْبِيقِ</span>
                     </button>
@@ -177,7 +194,7 @@
                 </div>
 
                 <!-- بوابة دخول الطالب برقمه السري الخاص -->
-                <div class="bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-xs">
+                <div id="student-login-card" class="bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300 rounded-2xl p-4 sm:p-5 shadow-xs transition">
                     <label for="student-pin-input" class="block text-sm sm:text-base font-bold text-slate-900 mb-1.5 text-center">
                         🎓 دُخُولُ الطَّالِبِ بِالرَّقْمِ السِّرِّيِّ الخَاصِّ
                     </label>
@@ -197,7 +214,7 @@
                     <p id="student-pin-error" class="hidden text-center text-xs sm:text-sm font-bold text-rose-600 mt-2.5 bg-rose-50 border border-rose-200 rounded-xl py-2 px-3"></p>
                 </div>
 
-                <!-- زر دخول المعلم وتثبيت التطبيق -->
+                <!-- شريط سفلي للتثبيت ودخول المعلم -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
                     <button type="button" onclick="triggerInstallApp()"
                             class="install-app-trigger-btn inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition active:scale-95">
@@ -216,15 +233,18 @@
 
     <!-- ==================== ٢. واجهة التطبيق الرئيسية ==================== -->
     <div id="main-app" class="hidden min-h-screen flex flex-col">
-        <header class="bg-gradient-to-l from-blue-950 via-blue-900 to-indigo-950 text-white shadow-lg sticky top-0 z-30">
+        <header class="bg-[#060d1f] text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
             <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                    <div id="header-app-logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/10 border border-amber-400 p-1 flex items-center justify-center overflow-hidden shrink-0"></div>
+                    <div id="header-app-logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-900/50 border border-sky-400/60 p-1 flex items-center justify-center overflow-hidden shrink-0"></div>
                     <div>
-                        <h2 class="text-base sm:text-xl font-bold text-amber-300 leading-tight">
-                            الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ
-                        </h2>
-                        <div class="flex items-center gap-2 text-[11px] sm:text-xs text-blue-200">
+                        <div class="flex items-center gap-1.5">
+                            <h2 class="text-base sm:text-xl font-bold text-white leading-tight">
+                                الأَوَائِلُ مَعَ أُسْتَاذِ وَائِلٍ
+                            </h2>
+                            <span class="text-base sm:text-lg">👑</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] sm:text-xs text-sky-300">
                             <span>القِرَاءَةُ السَّرِيعَةُ</span>
                             <span>•</span>
                             <span id="header-sync-indicator" class="inline-flex items-center gap-1 text-emerald-300 font-bold">
@@ -818,12 +838,14 @@
         </div>
     </div>
 
-    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية الثلاثي الدائم ==================== -->
+    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية متعدد القنوات ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v14';
-        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v14';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v15';
+        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v15';
         const LEGACY_KEYS = [
+            'alawael_wael_permanent_backup_v15',
+            'alawael_wael_speed_reading_v15',
             'alawael_wael_permanent_backup_v14',
             'alawael_wael_speed_reading_v14',
             'alawael_wael_permanent_backup_v13',
@@ -845,15 +867,21 @@
             'alawael_wael_speed_reading_v1'
         ];
 
-        // قنوات المزامنة السحابية الثلاثية الدائمة + البث اللحظي
+        // قنوات المزامنة السحابية الموثوقة والمباشرة بدون تعارض CORS
+        const JSONHOSTING_API = 'https://jsonhosting.com/api/json';
+        const JSONHOSTING_GET = 'https://jsonhosting.com/get';
         const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
         const EXTENDSCLASS_API = 'https://json.extendsclass.com/bin';
-        const JSONHOSTING_API = 'https://jsonhosting.com/api/json';
-        const NTFY_CORE_TOPIC = 'alawael_wael_omarelshafei11_sync_v14';
-        const NTFY_PTR_TOPIC = 'alawael_wael_omarelshafei11_ptr_v14';
-        const TEXTDB_V14_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_ptr_v14';
+
+        // قنوات البث اللحظي والحفظ السحابي الثابت على ntfy.sh + textdb
+        const NTFY_CORE_TOPIC = 'alawael_wael_omarelshafei11_core_v15';
+        const NTFY_PARTS_TOPIC = 'alawael_wael_omarelshafei11_parts_v15';
+        const NTFY_PTR_TOPIC = 'alawael_wael_omarelshafei11_ptr_v15';
+        const TEXTDB_V15_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_ptr_v15';
 
         const LEGACY_NTFY_TOPICS = [
+            'alawael_wael_omarelshafei11_core_v15',
+            'alawael_wael_omarelshafei11_ptr_v15',
             'alawael_wael_omarelshafei11_sync_v14',
             'alawael_wael_omarelshafei11_ptr_v14',
             'alawael_wael_omarelshafei11_sync_v13',
@@ -876,23 +904,20 @@
             <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#1e3a8a"/>
+                        <stop offset="0%" stop-color="#1d4ed8"/>
                         <stop offset="100%" stop-color="#0f172a"/>
                     </linearGradient>
                     <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="#fde047"/>
-                        <stop offset="100%" stop-color="#d97706"/>
+                        <stop offset="100%" stop-color="#f59e0b"/>
                     </linearGradient>
                 </defs>
                 <rect width="120" height="120" rx="26" fill="url(#bgGrad)"/>
                 <circle cx="60" cy="60" r="46" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-dasharray="6 4"/>
-                <path d="M26 76 Q43 68 60 76 Q77 68 94 76 L94 46 Q77 38 60 46 Q43 38 26 46 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-                <line x1="60" y1="46" x2="60" y2="76" stroke="#d97706" stroke-width="2"/>
-                <path d="M60 18 C67 28 69 38 69 44 L51 44 C51 38 53 28 60 18 Z" fill="url(#goldGrad)"/>
-                <circle cx="60" cy="33" r="3.5" fill="#1e3a8a"/>
-                <polygon points="32,26 34,31 39,31 35,34 36,39 32,36 28,39 29,34 25,31 30,31" fill="#fde047"/>
-                <polygon points="88,26 90,31 95,31 91,34 92,39 88,36 84,39 85,34 81,31 86,31" fill="#fde047"/>
-                <text x="60" y="99" text-anchor="middle" fill="#fde047" font-size="14" font-weight="bold">الأَوَائِلُ</text>
+                <path d="M26 76 Q43 68 60 76 Q77 68 94 76 L94 46 Q77 38 60 46 Q43 38 26 46 Z" fill="#ffffff" stroke="#fde047" stroke-width="2"/>
+                <line x1="60" y1="46" x2="60" y2="76" stroke="#1d4ed8" stroke-width="2"/>
+                <circle cx="60" cy="28" r="9" fill="#ffffff"/>
+                <text x="60" y="100" text-anchor="middle" fill="#fde047" font-size="14" font-weight="bold">الأَوَائِلُ</text>
             </svg>
         `;
 
@@ -1338,9 +1363,9 @@
             deletedStudentIds: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
+            jsonHostId: '',
             jsonBlobId: '',
             extendsClassId: '',
-            jsonHostId: '',
             revision: 0,
             lastUpdated: 0,
             syncCount: 0
@@ -1354,6 +1379,7 @@
         let isPullingUpdates = false;
         let deferredInstallPrompt = null;
         const processedMessageIds = new Set();
+        const incomingChunkBuffers = new Map();
 
         // ==================== ١. تهيئة التثبيت (PWA Install Prompt) ====================
         function setupPwaManifestAndInstall() {
@@ -1368,8 +1394,8 @@
                     description: 'منصة القراءة السريعة والفهم الاستيعابي مع أستاذ وائل',
                     start_url: window.location.href.split('#')[0],
                     display: 'standalone',
-                    background_color: '#0f172a',
-                    theme_color: '#1e3a8a',
+                    background_color: '#060d1f',
+                    theme_color: '#060d1f',
                     dir: 'rtl',
                     lang: 'ar',
                     icons: [
@@ -1409,8 +1435,20 @@
             document.getElementById('install-app-modal').classList.remove('hidden');
         }
 
+        function focusStudentGateInput() {
+            playClickSound();
+            const card = document.getElementById('student-login-card');
+            const input = document.getElementById('student-pin-input');
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-4', 'ring-amber-400/60');
+                setTimeout(() => card.classList.remove('ring-4', 'ring-amber-400/60'), 1400);
+            }
+            if (input) setTimeout(() => input.focus(), 180);
+        }
+
         // ==================== ٢. أدوات الشبكة والضغط الثنائي السريع ====================
-        async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -1534,7 +1572,7 @@
             }, durationMs);
         }
 
-        function compressSquareAvatar(file, callback, size = 120) {
+        function compressSquareAvatar(file, callback, size = 110) {
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const img = new Image();
@@ -1547,7 +1585,7 @@
                     const sx = (img.width - minDim) / 2;
                     const sy = (img.height - minDim) / 2;
                     ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
-                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                    callback(canvas.toDataURL('image/jpeg', 0.68));
                 };
                 img.src = ev.target.result;
             };
@@ -1639,9 +1677,9 @@
                     deletedStudentIds: state.deletedStudentIds,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
+                    jsonHostId: state.jsonHostId,
                     jsonBlobId: state.jsonBlobId,
                     extendsClassId: state.extendsClassId,
-                    jsonHostId: state.jsonHostId,
                     revision: state.revision,
                     lastUpdated: state.lastUpdated,
                     syncCount: state.syncCount
@@ -1724,18 +1762,14 @@
                         foundAny = true;
                     }
 
+                    if (typeof parsed.jsonHostId === 'string' && parsed.jsonHostId && !state.jsonHostId) {
+                        state.jsonHostId = parsed.jsonHostId;
+                    }
                     if (typeof parsed.jsonBlobId === 'string' && parsed.jsonBlobId && !state.jsonBlobId) {
                         state.jsonBlobId = parsed.jsonBlobId;
                     }
                     if (typeof parsed.extendsClassId === 'string' && parsed.extendsClassId && !state.extendsClassId) {
                         state.extendsClassId = parsed.extendsClassId;
-                    }
-                    if (typeof parsed.jsonHostId === 'string' && parsed.jsonHostId && !state.jsonHostId) {
-                        state.jsonHostId = parsed.jsonHostId;
-                    }
-                    if (typeof parsed.blobUrl === 'string' && parsed.blobUrl.includes('/jsonBlob/') && !state.jsonBlobId) {
-                        const extracted = parsed.blobUrl.split('/jsonBlob/')[1]?.split(/[?#]/)[0];
-                        if (extracted) state.jsonBlobId = extracted;
                     }
                     if (typeof parsed.revision === 'number' && parsed.revision > state.revision) {
                         state.revision = parsed.revision;
@@ -1754,14 +1788,14 @@
         function extractPointerFromUrlHash() {
             try {
                 const hash = window.location.hash || '';
+                const jhMatch = hash.match(/[#&]jh=([a-zA-Z0-9_-]+)/);
+                if (jhMatch && jhMatch[1]) state.jsonHostId = jhMatch[1];
+
                 const jbMatch = hash.match(/[#&]jb=([a-zA-Z0-9_-]+)/);
                 if (jbMatch && jbMatch[1]) state.jsonBlobId = jbMatch[1];
 
                 const ecMatch = hash.match(/[#&]ec=([a-zA-Z0-9_-]+)/);
                 if (ecMatch && ecMatch[1]) state.extendsClassId = ecMatch[1];
-
-                const jhMatch = hash.match(/[#&]jh=([a-zA-Z0-9_-]+)/);
-                if (jhMatch && jhMatch[1]) state.jsonHostId = jhMatch[1];
             } catch (e) {}
         }
 
@@ -1783,8 +1817,8 @@
             if (badge) badge.textContent = String(revNum);
 
             const gateStatus = document.getElementById('gate-sync-status');
-            if (gateStatus && revNum > 0) {
-                gateStatus.textContent = `مُتَّصِلٌ بِالسَّحَابَةِ — التَّحْدِيثُ #${revNum} نَشِطٌ ✓`;
+            if (gateStatus) {
+                gateStatus.textContent = revNum > 0 ? `مُتَّصِلٌ (#${revNum})` : 'مُتَّصِلٌ';
             }
 
             const headerSyncText = document.getElementById('header-sync-text');
@@ -1831,9 +1865,9 @@
             const rawIcon = data.iconConfig || data.appIcon;
             const incomingHasRealData = incomingStudents.some(isRealStudent) || incomingStories.length > 0 || (rawIcon && rawIcon.type === 'custom' && rawIcon.customDataUrl);
 
+            if (typeof data.jsonHostId === 'string' && data.jsonHostId) state.jsonHostId = data.jsonHostId;
             if (typeof data.jsonBlobId === 'string' && data.jsonBlobId) state.jsonBlobId = data.jsonBlobId;
             if (typeof data.extendsClassId === 'string' && data.extendsClassId) state.extendsClassId = data.extendsClassId;
-            if (typeof data.jsonHostId === 'string' && data.jsonHostId) state.jsonHostId = data.jsonHostId;
 
             if (!incomingHasRealData && hasRealTeacherData() && !forceMergeHistorical && incomingRev <= state.revision) {
                 return false;
@@ -1910,34 +1944,45 @@
             return incomingHasRealData || forceMergeHistorical;
         }
 
-        // ==================== ٥. محرك المزامنة السحابية الثلاثي الدائم + التحقق الفوري ====================
+        // ==================== ٥. محرك المزامنة السحابية الموثوق (بث فوري + تقسيم آمن + تخزين دائم) ====================
 
-        // المخزن الدائم ١: JSONBlob (CORS كامل + PUT في نفس الرابط + 75 يوماً متجددة)
+        // ١) حفظ في JSONHosting.com (POST يعيد المعرّف في جسم الاستجابة مباشرة وبدون ترويسات معقدة)
+        async function saveToJsonHostingStore(fullPayload) {
+            try {
+                const postRes = await fetchWithTimeout(JSONHOSTING_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(fullPayload)
+                }, 7000);
+                if (postRes.ok) {
+                    const created = await postRes.json();
+                    if (created && created.id) {
+                        state.jsonHostId = created.id;
+                        saveLocalState();
+                        return created.id;
+                    }
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        // ٢) حفظ في JSONBlob (يدعم PUT على نفس المعرّف + POST)
         async function saveToJsonBlobStore(fullPayload) {
             const jsonBody = JSON.stringify(fullPayload);
             if (state.jsonBlobId) {
                 try {
                     const putRes = await fetchWithTimeout(`${JSONBLOB_API}/${state.jsonBlobId}`, {
                         method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: jsonBody
                     }, 6000);
-                    if (putRes.ok) {
-                        return state.jsonBlobId;
-                    }
+                    if (putRes.ok) return state.jsonBlobId;
                 } catch (e) {}
             }
-
             try {
                 const postRes = await fetchWithTimeout(JSONBLOB_API, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: jsonBody
                 }, 6500);
                 if (postRes.ok) {
@@ -1957,7 +2002,7 @@
             return '';
         }
 
-        // المخزن الدائم ٢: ExtendsClass JSON Storage (CORS كامل + PUT في نفس الرابط)
+        // ٣) حفظ في ExtendsClass JSON Storage
         async function saveToExtendsClassStore(fullPayload) {
             const jsonBody = JSON.stringify(fullPayload);
             if (state.extendsClassId) {
@@ -1967,12 +2012,9 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: jsonBody
                     }, 6000);
-                    if (putRes.ok) {
-                        return state.extendsClassId;
-                    }
+                    if (putRes.ok) return state.extendsClassId;
                 } catch (e) {}
             }
-
             try {
                 const postRes = await fetchWithTimeout(EXTENDSCLASS_API, {
                     method: 'POST',
@@ -1991,35 +2033,15 @@
             return '';
         }
 
-        // المخزن الدائم ٣: JSONHosting.com (POST مباشر بدون أي ترويسات مخصصة تسبب تعارض CORS)
-        async function saveToJsonHostingStore(fullPayload) {
-            try {
-                const postRes = await fetchWithTimeout(JSONHOSTING_API, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(fullPayload)
-                }, 6500);
-                if (postRes.ok) {
-                    const created = await postRes.json();
-                    if (created && created.id) {
-                        state.jsonHostId = created.id;
-                        saveLocalState();
-                        return created.id;
-                    }
-                }
-            } catch (e) {}
-            return '';
-        }
-
-        // بث حزمة البيانات الأساسية المضغوطة في رسالة واحدة سريعة (< 3.8KB) عبر ntfy.sh
-        async function broadcastCompressedSingleMessage(fullPayload, ptrs) {
+        // ٤) بث الحزمة الأساسية المضغوطة فوراً في رسالة واحدة (< 3.8KB) عبر ntfy.sh
+        async function broadcastCorePacketInstant(fullPayload, ptrs) {
             try {
                 const compactObj = {
                     r: fullPayload.revision,
                     t: fullPayload.lastUpdated,
+                    jh: ptrs.jh || '',
                     jb: ptrs.jb || '',
                     ec: ptrs.ec || '',
-                    jh: ptrs.jh || '',
                     dd: fullPayload.deletedDefaultKeys || [],
                     ds: fullPayload.deletedStoryIds || [],
                     du: fullPayload.deletedStudentIds || [],
@@ -2042,23 +2064,25 @@
 
                 const compressedStr = await compressStringToEnvelope(JSON.stringify(compactObj));
                 const envelope = JSON.stringify({
-                    _v: 14,
+                    _v: 15,
+                    kind: 'CORE',
                     rev: fullPayload.revision,
+                    jh: ptrs.jh || '',
                     jb: ptrs.jb || '',
                     ec: ptrs.ec || '',
-                    jh: ptrs.jh || '',
                     p: compressedStr
                 });
 
                 const byteLen = new TextEncoder().encode(envelope).length;
-                const finalBody = byteLen <= 3950
+                const finalBody = byteLen <= 3850
                     ? envelope
                     : JSON.stringify({
-                        _v: 14,
+                        _v: 15,
+                        kind: 'CORE',
                         rev: fullPayload.revision,
+                        jh: ptrs.jh || '',
                         jb: ptrs.jb || '',
                         ec: ptrs.ec || '',
-                        jh: ptrs.jh || '',
                         p: await compressStringToEnvelope(JSON.stringify({ ...compactObj, s: [] }))
                     });
 
@@ -2066,21 +2090,55 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: finalBody
-                }, 5500);
+                }, 6000);
                 return res.ok;
             } catch (e) {
                 return false;
             }
         }
 
-        // نشر المؤشر السحابي الصغير (~130 بايت) في قناة المؤشرات و textdb
+        // ٥) بث الحزمة الكاملة (بما فيها الصور والشعار والنصوص الطويلة) مقسّمة لأجزاء آمنة عبر ntfy.sh
+        async function broadcastChunkedFullPayload(fullPayload) {
+            try {
+                const compressedFull = await compressStringToEnvelope(JSON.stringify(fullPayload));
+                const chunkSize = 2800;
+                const total = Math.ceil(compressedFull.length / chunkSize);
+                if (total > 28) return false; // حماية من الصور الضخمة جداً
+
+                for (let idx = 0; idx < total; idx++) {
+                    const partData = compressedFull.slice(idx * chunkSize, (idx + 1) * chunkSize);
+                    const partMsg = JSON.stringify({
+                        _v: 15,
+                        kind: 'PART',
+                        rev: fullPayload.revision,
+                        idx,
+                        total,
+                        d: partData
+                    });
+                    const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_PARTS_TOPIC}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                        body: partMsg
+                    }, 5500);
+                    if (!res.ok) return false;
+                    if (idx < total - 1) {
+                        await new Promise(r => setTimeout(r, 90));
+                    }
+                }
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // ٦) حفظ المؤشر الصغير الدائم في ntfy_ptr + textdb
         async function publishSmallPointerBackup(revision, ptrs, ts) {
             const ptrStr = JSON.stringify({
-                _ptr: 14,
+                _ptr: 15,
                 rev: revision,
+                jh: ptrs.jh || '',
                 jb: ptrs.jb || '',
                 ec: ptrs.ec || '',
-                jh: ptrs.jh || '',
                 ts
             });
             const [r1, r2] = await Promise.all([
@@ -2088,46 +2146,83 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: ptrStr
-                }, 4500).then(r => r.ok).catch(() => false),
-                fetchWithTimeout(TEXTDB_V14_URL, {
+                }, 5000).then(r => r.ok).catch(() => false),
+                fetchWithTimeout(TEXTDB_V15_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: ptrStr
-                }, 4500).then(r => r.ok).catch(() => false)
+                }, 5000).then(r => r.ok).catch(() => false)
             ]);
             return r1 || r2;
         }
 
-        // التحقق الفوري من أن السحابة تقرأ النسخة الجديدة بنجاح كما يراها جهاز الطالب
-        async function verifyCloudReadback(expectedRev, ptrs) {
+        // ٧) فحص حقيقي من منظور جهاز الطالب للتأكد 100% أن السحابة استقبلت النسخة الجديدة
+        async function verifyCloudAsFreshStudent(expectedRev, ptrs) {
             const checks = [];
-            if (ptrs.jb) {
-                checks.push(
-                    fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${Date.now()}`, { cache: 'no-store' }, 4500)
-                        .then(r => r.ok ? r.json() : null)
-                        .catch(() => null)
-                );
-            }
-            if (ptrs.ec) {
-                checks.push(
-                    fetchWithTimeout(`${EXTENDSCLASS_API}/${ptrs.ec}?_cb=${Date.now()}`, { cache: 'no-store' }, 4500)
-                        .then(r => r.ok ? r.json() : null)
-                        .catch(() => null)
-                );
-            }
+
+            // فحص قناة البث الفورية ntfy CORE
+            checks.push(
+                fetchWithTimeout(`https://ntfy.sh/${NTFY_CORE_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 5500)
+                    .then(async (r) => {
+                        if (!r.ok) return null;
+                        const lines = (await r.text()).trim().split('\n').filter(Boolean);
+                        for (let i = lines.length - 1; i >= 0; i--) {
+                            const wrap = JSON.parse(lines[i]);
+                            if (wrap.message && wrap.message.trim().startsWith('{')) {
+                                const obj = JSON.parse(wrap.message);
+                                if (Number(obj.rev || 0) >= expectedRev) {
+                                    const dec = await decodeIncomingEnvelope(obj);
+                                    if (dec) {
+                                        return {
+                                            rev: Number(obj.rev),
+                                            stuCnt: (dec.studentsList || []).filter(isRealStudent).length,
+                                            storyCnt: (dec.sharedTeacherStories || []).length
+                                        };
+                                    }
+                                }
+                            }
+                        }
+                        return null;
+                    })
+                    .catch(() => null)
+            );
+
+            // فحص JSONHosting GET
             if (ptrs.jh) {
                 checks.push(
-                    fetchWithTimeout(`${JSONHOSTING_API}/${ptrs.jh}?_cb=${Date.now()}`, { cache: 'no-store' }, 4500)
+                    fetchWithTimeout(`${JSONHOSTING_GET}/${ptrs.jh}?_cb=${Date.now()}`, { cache: 'no-store' }, 5500)
                         .then(r => r.ok ? r.json() : null)
+                        .then(obj => (obj && Number(obj.revision || 0) >= expectedRev)
+                            ? {
+                                rev: Number(obj.revision),
+                                stuCnt: (obj.studentsList || []).filter(isRealStudent).length,
+                                storyCnt: (obj.sharedTeacherStories || []).length
+                            }
+                            : null)
                         .catch(() => null)
                 );
             }
+
+            // فحص JSONBlob GET
+            if (ptrs.jb) {
+                checks.push(
+                    fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${Date.now()}`, { cache: 'no-store' }, 5500)
+                        .then(r => r.ok ? r.json() : null)
+                        .then(obj => (obj && Number(obj.revision || 0) >= expectedRev)
+                            ? {
+                                rev: Number(obj.revision),
+                                stuCnt: (obj.studentsList || []).filter(isRealStudent).length,
+                                storyCnt: (obj.sharedTeacherStories || []).length
+                            }
+                            : null)
+                        .catch(() => null)
+                );
+            }
+
             const results = await Promise.all(checks);
-            for (const obj of results) {
-                if (obj && Number(obj.revision || 0) >= expectedRev) {
-                    const stuCnt = Array.isArray(obj.studentsList) ? obj.studentsList.filter(isRealStudent).length : 0;
-                    const storyCnt = Array.isArray(obj.sharedTeacherStories) ? obj.sharedTeacherStories.length : 0;
-                    return { verified: true, rev: Number(obj.revision), stuCnt, storyCnt };
+            for (const item of results) {
+                if (item && item.rev >= expectedRev) {
+                    return { verified: true, ...item };
                 }
             }
             return { verified: false };
@@ -2144,42 +2239,78 @@
             if (!state.isTeacherUnlocked) return;
             playClickSound();
             updateTeacherVerificationStatus('⏳ جَارِي اخْتِبَارُ وُصُولِ التَّحْدِيثِ إِلَى السَّحَابَةِ كَمَا يَرَاهَا جِهَازُ الطَّالِبِ...', true);
-            const check = await verifyCloudReadback(state.revision || 1, {
+            const check = await verifyCloudAsFreshStudent(state.revision || 1, {
+                jh: state.jsonHostId,
                 jb: state.jsonBlobId,
-                ec: state.extendsClassId,
-                jh: state.jsonHostId
+                ec: state.extendsClassId
             });
             if (check.verified) {
                 playSuccessFanfare();
                 updateTeacherVerificationStatus(
-                    `✅ مُؤَكَّدٌ: السَّحَابَةُ تَعْرِضُ الآنَ التَّحْدِيثَ (#${check.rev}) — (${check.stuCnt} طَالِبًا، ${check.storyCnt} نَصًّا مُضَافًا) لِجَمِيعِ الطُّلَّابِ`,
+                    `✅ مُؤَكَّدٌ ١٠٠٪: السَّحَابَةُ تَعْرِضُ الآنَ التَّحْدِيثَ (#${check.rev}) — (${check.stuCnt} طَالِبًا، ${check.storyCnt} نَصًّا مُضَافًا) لِجَمِيعِ الطُّلَّابِ`,
                     true
                 );
-                showLiveSyncToast(`✅ السَّحَابَةُ تَعْمَلُ بِنَجَاحٍ! التَّحْدِيثُ (#${check.rev}) مَوْجُودٌ وَجَاهِزٌ لِكُلِّ الطُّلَّابِ.`);
+                showLiveSyncToast(`✅ السَّحَابَةُ تَعْمَلُ بِنَجَاحٍ! التَّحْدِيثُ (#${check.rev}) وَصَلَ وَجَاهِزٌ لِكُلِّ الطُّلَّابِ.`);
             } else {
                 updateTeacherVerificationStatus('⚠️ لَمْ يُؤَكَّدِ الرَّبْطُ السَّحَابِيُّ بَعْدُ — اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ» لِإِعَادَةِ الرَّفْعِ.', false);
             }
         }
 
-        // فك حزمة الرسالة المضغوطة الواردة
+        // تجميع الأجزاء المقسمة الواردة عبر ntfy_parts
+        async function handleIncomingChunkPart(rawObj) {
+            const rev = Number(rawObj.rev || 0);
+            const idx = Number(rawObj.idx);
+            const total = Number(rawObj.total);
+            if (!rev || isNaN(idx) || !total || typeof rawObj.d !== 'string') return null;
+
+            if (!incomingChunkBuffers.has(rev)) {
+                incomingChunkBuffers.set(rev, { total, parts: new Map() });
+            }
+            const entry = incomingChunkBuffers.get(rev);
+            entry.parts.set(idx, rawObj.d);
+
+            if (entry.parts.size === total) {
+                let joined = '';
+                for (let i = 0; i < total; i++) {
+                    if (!entry.parts.has(i)) return null;
+                    joined += entry.parts.get(i);
+                }
+                incomingChunkBuffers.delete(rev);
+                try {
+                    const plainStr = await decompressEnvelopeToString(joined);
+                    const fullObj = JSON.parse(plainStr);
+                    fullObj._hasAssetsUpgrade = true;
+                    return fullObj;
+                } catch (e) {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        // فك الرسائل السحابية الواردة بجميع صيغها
         async function decodeIncomingEnvelope(rawObj) {
             if (!rawObj || typeof rawObj !== 'object') return null;
 
+            if (rawObj.jh && (!state.jsonHostId || Number(rawObj.rev || 0) >= state.revision)) {
+                state.jsonHostId = rawObj.jh;
+            }
             if (rawObj.jb && (!state.jsonBlobId || Number(rawObj.rev || 0) >= state.revision)) {
                 state.jsonBlobId = rawObj.jb;
             }
             if (rawObj.ec && (!state.extendsClassId || Number(rawObj.rev || 0) >= state.revision)) {
                 state.extendsClassId = rawObj.ec;
             }
-            if (rawObj.jh && (!state.jsonHostId || Number(rawObj.rev || 0) >= state.revision)) {
-                state.jsonHostId = rawObj.jh;
-            }
 
-            if (rawObj._ptr === 14 || rawObj._ptr === 13) {
+            if (rawObj._ptr === 15 || rawObj._ptr === 14 || rawObj._ptr === 13) {
                 return null;
             }
 
-            if ((rawObj._v === 14 || rawObj._v === 13) && typeof rawObj.p === 'string') {
+            if (rawObj._v === 15 && rawObj.kind === 'PART') {
+                return await handleIncomingChunkPart(rawObj);
+            }
+
+            if ((rawObj._v === 15 || rawObj._v === 14 || rawObj._v === 13) && typeof rawObj.p === 'string') {
                 try {
                     const jsonStr = await decompressEnvelopeToString(rawObj.p);
                     const c = JSON.parse(jsonStr);
@@ -2187,9 +2318,9 @@
                         _isLightweightCore: true,
                         revision: Number(c.r || rawObj.rev || 0),
                         lastUpdated: Number(c.t || 0),
+                        jsonHostId: c.jh || rawObj.jh || '',
                         jsonBlobId: c.jb || rawObj.jb || '',
                         extendsClassId: c.ec || rawObj.ec || '',
-                        jsonHostId: c.jh || c.j || rawObj.jh || rawObj.jhId || '',
                         deletedDefaultKeys: Array.isArray(c.dd) ? c.dd : [],
                         deletedStoryIds: Array.isArray(c.ds) ? c.ds : [],
                         deletedStudentIds: Array.isArray(c.du) ? c.du : [],
@@ -2215,11 +2346,23 @@
             return null;
         }
 
-        // جلب البيانات الكاملة من المخازن السحابية الدائمة الثلاثة بالتوازي
+        // جلب الملف الكامل من المخازن السحابية الدائمة
         async function fetchFromAllPermanentStores(ptrs, notifyUser = false, forceMergeHistorical = false) {
             const requests = [];
             const cb = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
+            if (ptrs.jh) {
+                requests.push(
+                    fetchWithTimeout(`${JSONHOSTING_GET}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+                requests.push(
+                    fetchWithTimeout(`${JSONHOSTING_API}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
             if (ptrs.jb) {
                 requests.push(
                     fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${cb}`, { cache: 'no-store' }, 6000)
@@ -2230,13 +2373,6 @@
             if (ptrs.ec) {
                 requests.push(
                     fetchWithTimeout(`${EXTENDSCLASS_API}/${ptrs.ec}?_cb=${cb}`, { cache: 'no-store' }, 6000)
-                        .then(r => r.ok ? r.json() : null)
-                        .catch(() => null)
-                );
-            }
-            if (ptrs.jh) {
-                requests.push(
-                    fetchWithTimeout(`${JSONHOSTING_API}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6000)
                         .then(r => r.ok ? r.json() : null)
                         .catch(() => null)
                 );
@@ -2267,28 +2403,28 @@
 
             try {
                 const ptrs = {
+                    jh: state.jsonHostId || '',
                     jb: state.jsonBlobId || '',
-                    ec: state.extendsClassId || '',
-                    jh: state.jsonHostId || ''
+                    ec: state.extendsClassId || ''
                 };
                 let bestPtrRev = state.revision || 0;
 
                 const adoptPointersFromObj = (obj) => {
                     if (!obj || typeof obj !== 'object') return;
                     const r = Number(obj.rev || obj.revision || 0);
-                    if (r >= bestPtrRev || !ptrs.jb) {
+                    if (r >= bestPtrRev || (!ptrs.jh && !ptrs.jb)) {
+                        if (obj.jh || obj.jhId) ptrs.jh = obj.jh || obj.jhId;
                         if (obj.jb) ptrs.jb = obj.jb;
                         if (obj.ec) ptrs.ec = obj.ec;
-                        if (obj.jh || obj.jhId) ptrs.jh = obj.jh || obj.jhId;
                         if (r > bestPtrRev) bestPtrRev = r;
                     }
                 };
 
-                // ١) قراءة قناة المؤشرات السحابية الدائمة + textdb
+                // ١) قراءة قناة المؤشرات السحابية + textdb
                 await Promise.all([
                     (async () => {
                         try {
-                            const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_PTR_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 4500);
+                            const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_PTR_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 5000);
                             if (res.ok) {
                                 const lines = (await res.text()).trim().split('\n').filter(Boolean);
                                 for (const line of lines) {
@@ -2304,7 +2440,7 @@
                     })(),
                     (async () => {
                         try {
-                            const tRes = await fetchWithTimeout(`${TEXTDB_V14_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
+                            const tRes = await fetchWithTimeout(`${TEXTDB_V15_URL}?t=${Date.now()}`, { cache: 'no-store' }, 5000);
                             if (tRes.ok) {
                                 const txt = await tRes.text();
                                 if (txt && txt.trim().startsWith('{')) {
@@ -2315,18 +2451,21 @@
                     })()
                 ]);
 
-                // ٢) قراءة قناة الرسائل المضغوطة الفورية ntfy.sh
-                const topicsToRead = deepHistory ? Array.from(new Set(LEGACY_NTFY_TOPICS)) : [NTFY_CORE_TOPIC];
+                // ٢) قراءة قناة البيانات الفورية CORE + قناة الأجزاء الكاملة PARTS
+                const topicsToRead = deepHistory
+                    ? Array.from(new Set(LEGACY_NTFY_TOPICS))
+                    : [NTFY_CORE_TOPIC, NTFY_PARTS_TOPIC];
+
                 await Promise.all(topicsToRead.map(async (topic) => {
                     try {
-                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 5500);
+                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 6000);
                         if (res.ok) {
                             const lines = (await res.text()).trim().split('\n').filter(Boolean);
-                            const targetLines = deepHistory ? lines : lines.slice(-6);
+                            const targetLines = (deepHistory || topic === NTFY_PARTS_TOPIC) ? lines : lines.slice(-8);
                             for (const line of targetLines) {
                                 try {
                                     const wrap = JSON.parse(line);
-                                    if (!deepHistory && wrap.id && processedMessageIds.has(wrap.id)) continue;
+                                    if (!deepHistory && topic !== NTFY_PARTS_TOPIC && wrap.id && processedMessageIds.has(wrap.id)) continue;
                                     if (wrap.message && wrap.message.trim().startsWith('{')) {
                                         const rawObj = JSON.parse(wrap.message);
                                         adoptPointersFromObj(rawObj);
@@ -2345,8 +2484,8 @@
                     } catch (e) {}
                 }));
 
-                // ٣) جلب الملف الكامل (بالصور والشعار) من المخازن السحابية الدائمة الثلاثة
-                if (ptrs.jb || ptrs.ec || ptrs.jh) {
+                // ٣) جلب الملف الكامل من المخازن الدائمة
+                if (ptrs.jh || ptrs.jb || ptrs.ec) {
                     const gotFull = await fetchFromAllPermanentStores(ptrs, notifyUser && !gotAnyUpdate, deepHistory);
                     if (gotFull) gotAnyUpdate = true;
                 }
@@ -2360,7 +2499,7 @@
         function startRealtimeCloudListener() {
             try {
                 if (sseConnection) sseConnection.close();
-                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_CORE_TOPIC},${NTFY_PTR_TOPIC}/sse`);
+                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_CORE_TOPIC},${NTFY_PARTS_TOPIC},${NTFY_PTR_TOPIC}/sse`);
                 sseConnection.onmessage = async (event) => {
                     try {
                         const wrap = JSON.parse(event.data);
@@ -2373,11 +2512,11 @@
                                 applyIncomingCloudData(decoded, true, false);
                             }
                             const ptrs = {
+                                jh: rawObj.jh || state.jsonHostId,
                                 jb: rawObj.jb || state.jsonBlobId,
-                                ec: rawObj.ec || state.extendsClassId,
-                                jh: rawObj.jh || state.jsonHostId
+                                ec: rawObj.ec || state.extendsClassId
                             };
-                            if (ptrs.jb || ptrs.ec || ptrs.jh) {
+                            if (ptrs.jh || ptrs.jb || ptrs.ec) {
                                 fetchFromAllPermanentStores(ptrs, !decoded, false);
                             }
                         }
@@ -2385,7 +2524,7 @@
                 };
             } catch (e) {}
 
-            // فحص دوري كل 5 ثوانٍ لأجهزة الطلاب لضمان عدم فوات أي تحديث
+            // فحص دوري كل 5 ثوانٍ لأجهزة الطلاب لضمان وصول أي تعديل جديد تلقائياً
             setInterval(() => {
                 if (!state.isTeacherUnlocked) {
                     pullAllCloudUpdates(true, false);
@@ -2399,7 +2538,7 @@
             });
         }
 
-        // إرسال تحديثات المعلم إلى المخازن السحابية الدائمة الثلاثة + البث اللحظي + التحقق الفوري
+        // إرسال تحديثات المعلم إلى جميع القنوات بالتوازي + التحقق الفوري
         async function syncTeacherChangesEverywhere(showToast = true) {
             const nextRev = (state.revision || 0) + 1;
             const nowTs = Date.now();
@@ -2421,28 +2560,29 @@
                 lastUpdated: nowTs
             };
 
-            // ١) حفظ الملف الكامل بالتوازي في ٣ مخازن سحابية دائمة
-            const [jbId, ecId, jhId] = await Promise.all([
+            // ١) حفظ الملف الكامل في المخازن السحابية الدائمة بالتوازي
+            const [jhId, jbId, ecId] = await Promise.all([
+                saveToJsonHostingStore(fullPayload),
                 saveToJsonBlobStore(fullPayload),
-                saveToExtendsClassStore(fullPayload),
-                saveToJsonHostingStore(fullPayload)
+                saveToExtendsClassStore(fullPayload)
             ]);
 
             const ptrs = {
+                jh: jhId || state.jsonHostId || '',
                 jb: jbId || state.jsonBlobId || '',
-                ec: ecId || state.extendsClassId || '',
-                jh: jhId || state.jsonHostId || ''
+                ec: ecId || state.extendsClassId || ''
             };
 
-            // ٢) البث اللحظي المضغوط في رسالة واحدة + حفظ المؤشر السحابي الدائم
-            const [sentLive, savedPtr] = await Promise.all([
-                broadcastCompressedSingleMessage(fullPayload, ptrs),
+            // ٢) البث اللحظي المضغوط (CORE) + بث الأجزاء الكاملة بالصور (PARTS) + المؤشر الدائم
+            const [sentCore, sentParts, savedPtr] = await Promise.all([
+                broadcastCorePacketInstant(fullPayload, ptrs),
+                broadcastChunkedFullPayload(fullPayload),
                 publishSmallPointerBackup(nextRev, ptrs, nowTs)
             ]);
 
             // ٣) التحقق الفوري من قراءة السحابة للتحديث الجديد
-            const readback = await verifyCloudReadback(nextRev, ptrs);
-            const success = readback.verified || Boolean(ptrs.jb || ptrs.ec || ptrs.jh) || sentLive || savedPtr;
+            const readback = await verifyCloudAsFreshStudent(nextRev, ptrs);
+            const success = readback.verified || sentCore || sentParts || Boolean(ptrs.jh || ptrs.jb || ptrs.ec) || savedPtr;
 
             if (success) {
                 state.revision = nextRev;
@@ -2463,7 +2603,7 @@
 
             if (readback.verified) {
                 updateTeacherVerificationStatus(
-                    `✅ مُؤَكَّدٌ: السَّحَابَةُ حَفِظَتِ التَّحْدِيثَ (#${state.revision}) — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ تِلْقَائِيًّا`,
+                    `✅ مُؤَكَّدٌ ١٠٠٪: السَّحَابَةُ حَفِظَتِ التَّحْدِيثَ (#${state.revision}) — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ تِلْقَائِيًّا`,
                     true
                 );
             } else if (success) {
@@ -2496,9 +2636,9 @@
         function buildShareableStudentUrl() {
             const base = window.location.href.split('#')[0].split('?')[0];
             const parts = [];
+            if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
             if (state.jsonBlobId) parts.push(`jb=${encodeURIComponent(state.jsonBlobId)}`);
             if (state.extendsClassId) parts.push(`ec=${encodeURIComponent(state.extendsClassId)}`);
-            if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
             return parts.length > 0 ? `${base}#${parts.join('&')}` : base;
         }
 
@@ -2646,13 +2786,13 @@
         async function manualPullUpdatesOnGate() {
             playClickSound();
             const statusEl = document.getElementById('gate-sync-status');
-            if (statusEl) statusEl.textContent = 'جَارِي الجَلْبُ مِنَ السَّحَابَةِ...';
+            if (statusEl) statusEl.textContent = 'جَارِي التَّحْدِيثُ...';
             const gotNew = await pullAllCloudUpdates(true, false);
             if (statusEl) {
                 const rev = state.revision || 0;
                 statusEl.textContent = gotNew
-                    ? `تَمَّ التَّحْدِيثُ (#${rev}) بِنَجَاحٍ ✓`
-                    : `أَنْتَ عَلَى أَحْدَثِ نُسْخَةٍ (#${rev}) مِنَ المُعَلِّمِ ✓`;
+                    ? `مُحَدَّثٌ (#${rev}) ✓`
+                    : (rev > 0 ? `مُتَّصِلٌ (#${rev})` : 'مُتَّصِلٌ');
             }
         }
 
@@ -2791,11 +2931,8 @@
             state.isStudentAuthenticated = false;
             state.currentStudentId = null;
             enterMainAppView();
-            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ! جَارِي فَحْصُ وَمُزَامَنَةُ أَحْدَثِ بَيَانَاتِكَ...');
+            showLiveSyncToast('🔓 مَرْحَبًا أُسْتَاذَ وَائِلٍ! جَمِيعُ أَدَوَاتِ الإِدَارَةِ وَالمُزَامَنَةِ جَاهِزَةٌ.');
             await pullAllCloudUpdates(false, false);
-            if (hasRealTeacherData()) {
-                await syncTeacherChangesEverywhere(true);
-            }
         }
 
         function enterMainAppView() {
@@ -2900,7 +3037,7 @@
                 playSuccessFanfare();
                 showLiveSyncToast('📷 تَمَّ حِفْظُ صُورَتِكَ الشَّخْصِيَّةِ! تَظْهَرُ فِي حِسَابِكَ فَقَطْ.');
                 await syncTeacherChangesEverywhere(false);
-            }, 120);
+            }, 110);
             event.target.value = '';
         }
 
@@ -2946,7 +3083,7 @@
                 const box = document.getElementById('new-student-photo-preview-box');
                 box.classList.remove('hidden');
                 box.classList.add('flex');
-            }, 120);
+            }, 110);
         }
 
         function clearNewStudentPhotoDraft() {
@@ -3034,7 +3171,7 @@
                     await syncTeacherChangesEverywhere(true);
                 }
                 editingStudentPhotoTargetId = null;
-            }, 120);
+            }, 110);
             event.target.value = '';
         }
 
