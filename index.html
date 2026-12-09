@@ -298,50 +298,63 @@
 
             <!-- لوحة أدوات المعلم -->
             <div id="teacher-toolbar" class="hidden bg-amber-50 text-slate-900 border-t-2 border-amber-400 shadow-inner">
-                <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <button type="button" onclick="openStudentsManagerModal()"
-                                class="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            👨‍🎓 الطُّلَّابُ وَالهَدَايَا
-                        </button>
-                        <button type="button" onclick="openAddStoryModal()"
-                                class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            ➕ إِضَافَةُ نَصٍّ جَدِيدٍ
-                        </button>
-                        <button type="button" onclick="requestDeleteCurrentStory()"
-                                class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            🗑️ حَذْفُ النَّصِّ
-                        </button>
-                        <button type="button" onclick="removeAllDuplicatesNow()"
-                                class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            🧹 حَذْفُ المُكَرَّرِ
-                        </button>
-                        <button type="button" onclick="requestRestoreDefaults()"
-                                class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            ♻️ اسْتِعَادَةُ النُّصُوصِ
-                        </button>
-                        <button type="button" onclick="openIconSettingsModal()"
-                                class="bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            🖼️ صُورَةُ التَّطْبِيقِ
-                        </button>
+                <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <button type="button" onclick="openStudentsManagerModal()"
+                                    class="bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                👨‍🎓 الطُّلَّابُ وَالهَدَايَا
+                            </button>
+                            <button type="button" onclick="openAddStoryModal()"
+                                    class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                ➕ إِضَافَةُ نَصٍّ جَدِيدٍ
+                            </button>
+                            <button type="button" onclick="requestDeleteCurrentStory()"
+                                    class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                🗑️ حَذْفُ النَّصِّ
+                            </button>
+                            <button type="button" onclick="removeAllDuplicatesNow()"
+                                    class="bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                🧹 حَذْفُ المُكَرَّرِ
+                            </button>
+                            <button type="button" onclick="requestRestoreDefaults()"
+                                    class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                ♻️ اسْتِعَادَةُ النُّصُوصِ
+                            </button>
+                            <button type="button" onclick="openIconSettingsModal()"
+                                    class="bg-blue-800 hover:bg-blue-900 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                🖼️ صُورَةُ التَّطْبِيقِ
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="recoverAllPreviousData(true)"
+                                    class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                🔍 اسْتِرْجَاعُ البَيَانَاتِ السَّابِقَةِ
+                            </button>
+                            <button type="button" onclick="openBackupRestoreModal()"
+                                    class="bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                💾 نُسْخَةٌ احْتِيَاطِيَّةٌ
+                            </button>
+                            <button type="button" onclick="manualForceCloudSync()" id="auto-cloud-sync-btn"
+                                    class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                ☁️ مُزَامَنَةٌ فَوْرِيَّةٌ <span id="sync-counter-badge" class="bg-white/20 px-1.5 py-0.5 rounded-full mr-1">0</span>
+                            </button>
+                            <button type="button" onclick="copyPermanentStudentLink()"
+                                    class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+                                🔗 نَسْخُ رَابِطِ الطُّلَّابِ
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="recoverAllPreviousData(true)"
-                                class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            🔍 اسْتِرْجَاعُ البَيَانَاتِ السَّابِقَةِ
-                        </button>
-                        <button type="button" onclick="openBackupRestoreModal()"
-                                class="bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            💾 نُسْخَةٌ احْتِيَاطِيَّةٌ
-                        </button>
-                        <button type="button" onclick="manualForceCloudSync()" id="auto-cloud-sync-btn"
-                                class="bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            ☁️ مُزَامَنَةٌ فَوْرِيَّةٌ <span id="sync-counter-badge" class="bg-white/20 px-1.5 py-0.5 rounded-full mr-1">0</span>
-                        </button>
-                        <button type="button" onclick="copyPermanentStudentLink()"
-                                class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
-                            🔗 نَسْخُ رَابِطِ الطُّلَّابِ
+                    <!-- شريط التحقق الفوري من وصول البيانات للسحابة -->
+                    <div id="teacher-cloud-verification-bar" class="bg-white border border-amber-300 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+                        <span id="teacher-cloud-verify-text" class="font-bold text-slate-700">
+                            📡 حَالَةُ الرَّبْطِ السَّحَابِيِّ: جَاهِزٌ لِلْمُزَامَنَةِ الفَوْرِيَّةِ مَعَ جَمِيعِ الطُّلَّابِ
+                        </span>
+                        <button type="button" onclick="verifyCloudDeliveryNow()"
+                                class="bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold px-2.5 py-0.5 rounded-lg transition active:scale-95">
+                            🧪 اخْتِبَارُ وُصُولِ التَّحْدِيثِ لِلطُّلَّابِ
                         </button>
                     </div>
                 </div>
@@ -761,13 +774,13 @@
 
     <!-- ح. نافذة النسخ الاحتياطي والاستعادة اليدوية -->
     <div id="backup-restore-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-300 space-y-4 text-center">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-sky-300 space-y-3.5 text-center max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                <h3 class="text-lg font-bold text-blue-950">💾 النُّسْخَةُ الِاحْتِيَاطِيَّةُ وَالِاسْتِعَادَةُ</h3>
+                <h3 class="text-lg font-bold text-blue-950">💾 النُّسْخَةُ الِاحْتِيَاطِيَّةُ وَالرَّبْطُ الدَّائِمُ</h3>
                 <button type="button" onclick="closeModal('backup-restore-modal')" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
             </div>
-            <p id="backup-modal-context-note" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                احْفَظْ مَلَفًّا احْتِيَاطِيًّا يَحْتَوِي عَلَى جَمِيعِ أَسْمَاءِ الطُّلَّابِ وَهَدَايَاهُمْ وَالنُّصُوصِ المُضَافَةِ وَشِعَارِ التَّطْبِيقِ عَلَى جِهَازِكَ لِاسْتِعَادَتِهَا فِي أَيِّ وَقْتٍ:
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                احْفَظْ نُسْخَةً احْتِيَاطِيَّةً مِنْ جَمِيعِ الطُّلَّابِ وَالهَدَايَا وَالنُّصُوصِ المُضَافَةِ أَوِ انْقُلْهَا بَيْنَ الأَجْهِزَةِ:
             </p>
             <div class="flex flex-col gap-2.5">
                 <button type="button" onclick="recoverAllPreviousData(true)"
@@ -783,7 +796,7 @@
                     <input type="file" accept=".json,application/json" onchange="importBackupJsonFile(event)" class="hidden">
                 </label>
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-right space-y-2">
-                    <div class="text-xs font-bold text-blue-950">📋 أَوْ نَقْلُ البَيَانَاتِ نَصِّيًّا بَيْنَ الأَجْهِزَةِ:</div>
+                    <div class="text-xs font-bold text-blue-950">📋 نَقْلُ البَيَانَاتِ نَصِّيًّا بَيْنَ الأَجْهِزَةِ:</div>
                     <div class="flex gap-2">
                         <button type="button" onclick="copyBackupTextCode()"
                                 class="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
@@ -805,12 +818,14 @@
         </div>
     </div>
 
-    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية المضغوط والفوري ==================== -->
+    <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية الثلاثي الدائم ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v13';
-        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v13';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v14';
+        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v14';
         const LEGACY_KEYS = [
+            'alawael_wael_permanent_backup_v14',
+            'alawael_wael_speed_reading_v14',
             'alawael_wael_permanent_backup_v13',
             'alawael_wael_speed_reading_v13',
             'alawael_wael_permanent_backup_v12',
@@ -830,15 +845,17 @@
             'alawael_wael_speed_reading_v1'
         ];
 
-        // قنوات المزامنة السحابية الجذرية:
-        // 1) ntfy.sh برسالة واحدة مضغوطة (< 3.8KB) تصل في أقل من 0.3 ثانية بدون أي تقطيع أو مرفقات منتهية الصلاحية
-        // 2) JSONHosting.com (حتى 1MB دائم بدون انتهاء صلاحية) لحفظ كامل البيانات مع الصور والشعار وتحديثها في مكانها
-        const NTFY_CORE_TOPIC = 'alawael_wael_omarelshafei11_sync_v13';
-        const NTFY_PTR_TOPIC = 'alawael_wael_omarelshafei11_ptr_v13';
+        // قنوات المزامنة السحابية الثلاثية الدائمة + البث اللحظي
+        const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
+        const EXTENDSCLASS_API = 'https://json.extendsclass.com/bin';
         const JSONHOSTING_API = 'https://jsonhosting.com/api/json';
-        const TEXTDB_V13_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_v13';
+        const NTFY_CORE_TOPIC = 'alawael_wael_omarelshafei11_sync_v14';
+        const NTFY_PTR_TOPIC = 'alawael_wael_omarelshafei11_ptr_v14';
+        const TEXTDB_V14_URL = 'https://textdb.dev/api/data/alawael_wael_omarelshafei11_ptr_v14';
 
         const LEGACY_NTFY_TOPICS = [
+            'alawael_wael_omarelshafei11_sync_v14',
+            'alawael_wael_omarelshafei11_ptr_v14',
             'alawael_wael_omarelshafei11_sync_v13',
             'alawael_wael_omarelshafei11_ptr_v13',
             'alawael_wael_omarelshafei11_file_v12',
@@ -1321,9 +1338,9 @@
             deletedStudentIds: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
+            jsonBlobId: '',
+            extendsClassId: '',
             jsonHostId: '',
-            jsonHostEditKey: '',
-            blobUrl: '',
             revision: 0,
             lastUpdated: 0,
             syncCount: 0
@@ -1393,7 +1410,7 @@
         }
 
         // ==================== ٢. أدوات الشبكة والضغط الثنائي السريع ====================
-        async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -1422,8 +1439,6 @@
             return bytes;
         }
 
-        // ضغط البيانات باستخدام CompressionStream('deflate-raw') المدمج في المتصفح
-        // ليصل حجم ٤٠ طالباً + ١٥ نصاً إلى أقل من ١.٢ كيلوبايت في رسالة واحدة سريعة!
         async function compressStringToEnvelope(plainStr) {
             const rawBytes = new TextEncoder().encode(plainStr);
             if (typeof CompressionStream !== 'undefined') {
@@ -1624,9 +1639,9 @@
                     deletedStudentIds: state.deletedStudentIds,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
+                    jsonBlobId: state.jsonBlobId,
+                    extendsClassId: state.extendsClassId,
                     jsonHostId: state.jsonHostId,
-                    jsonHostEditKey: state.jsonHostEditKey,
-                    blobUrl: state.blobUrl,
                     revision: state.revision,
                     lastUpdated: state.lastUpdated,
                     syncCount: state.syncCount
@@ -1709,14 +1724,18 @@
                         foundAny = true;
                     }
 
+                    if (typeof parsed.jsonBlobId === 'string' && parsed.jsonBlobId && !state.jsonBlobId) {
+                        state.jsonBlobId = parsed.jsonBlobId;
+                    }
+                    if (typeof parsed.extendsClassId === 'string' && parsed.extendsClassId && !state.extendsClassId) {
+                        state.extendsClassId = parsed.extendsClassId;
+                    }
                     if (typeof parsed.jsonHostId === 'string' && parsed.jsonHostId && !state.jsonHostId) {
                         state.jsonHostId = parsed.jsonHostId;
                     }
-                    if (typeof parsed.jsonHostEditKey === 'string' && parsed.jsonHostEditKey && !state.jsonHostEditKey) {
-                        state.jsonHostEditKey = parsed.jsonHostEditKey;
-                    }
-                    if (typeof parsed.blobUrl === 'string' && parsed.blobUrl.startsWith('https://') && !state.blobUrl) {
-                        state.blobUrl = parsed.blobUrl;
+                    if (typeof parsed.blobUrl === 'string' && parsed.blobUrl.includes('/jsonBlob/') && !state.jsonBlobId) {
+                        const extracted = parsed.blobUrl.split('/jsonBlob/')[1]?.split(/[?#]/)[0];
+                        if (extracted) state.jsonBlobId = extracted;
                     }
                     if (typeof parsed.revision === 'number' && parsed.revision > state.revision) {
                         state.revision = parsed.revision;
@@ -1735,17 +1754,14 @@
         function extractPointerFromUrlHash() {
             try {
                 const hash = window.location.hash || '';
-                const jMatch = hash.match(/[#&]j=([a-zA-Z0-9_-]+)/);
-                if (jMatch && jMatch[1]) {
-                    state.jsonHostId = jMatch[1];
-                }
-                const bMatch = hash.match(/[#&]b=([^&]+)/);
-                if (bMatch && bMatch[1]) {
-                    const decoded = decodeURIComponent(bMatch[1]);
-                    if (decoded.startsWith('https://')) {
-                        state.blobUrl = decoded;
-                    }
-                }
+                const jbMatch = hash.match(/[#&]jb=([a-zA-Z0-9_-]+)/);
+                if (jbMatch && jbMatch[1]) state.jsonBlobId = jbMatch[1];
+
+                const ecMatch = hash.match(/[#&]ec=([a-zA-Z0-9_-]+)/);
+                if (ecMatch && ecMatch[1]) state.extendsClassId = ecMatch[1];
+
+                const jhMatch = hash.match(/[#&]jh=([a-zA-Z0-9_-]+)/);
+                if (jhMatch && jhMatch[1]) state.jsonHostId = jhMatch[1];
             } catch (e) {}
         }
 
@@ -1815,9 +1831,9 @@
             const rawIcon = data.iconConfig || data.appIcon;
             const incomingHasRealData = incomingStudents.some(isRealStudent) || incomingStories.length > 0 || (rawIcon && rawIcon.type === 'custom' && rawIcon.customDataUrl);
 
-            if (typeof data.jsonHostId === 'string' && data.jsonHostId) {
-                state.jsonHostId = data.jsonHostId;
-            }
+            if (typeof data.jsonBlobId === 'string' && data.jsonBlobId) state.jsonBlobId = data.jsonBlobId;
+            if (typeof data.extendsClassId === 'string' && data.extendsClassId) state.extendsClassId = data.extendsClassId;
+            if (typeof data.jsonHostId === 'string' && data.jsonHostId) state.jsonHostId = data.jsonHostId;
 
             if (!incomingHasRealData && hasRealTeacherData() && !forceMergeHistorical && incomingRev <= state.revision) {
                 return false;
@@ -1880,9 +1896,6 @@
                 }
             }
 
-            if (typeof data.blobUrl === 'string' && data.blobUrl.startsWith('https://')) {
-                state.blobUrl = data.blobUrl;
-            }
             if (incomingRev > state.revision) {
                 state.revision = incomingRev;
             }
@@ -1897,81 +1910,116 @@
             return incomingHasRealData || forceMergeHistorical;
         }
 
-        // ==================== ٥. محرك المزامنة السحابية الجذري (Single-Message Compressed + Permanent 1MB JSONHosting) ====================
+        // ==================== ٥. محرك المزامنة السحابية الثلاثي الدائم + التحقق الفوري ====================
 
-        // أ. حفظ كامل البيانات (بما فيها الصور والشعار حتى 1MB) في JSONHosting.com وتحديثه في مكانه
-        async function saveFullPayloadToJsonHosting(fullPayload) {
+        // المخزن الدائم ١: JSONBlob (CORS كامل + PUT في نفس الرابط + 75 يوماً متجددة)
+        async function saveToJsonBlobStore(fullPayload) {
             const jsonBody = JSON.stringify(fullPayload);
-            let activeId = state.jsonHostId || '';
-            let activeKey = state.jsonHostEditKey || '';
-
-            // المحاولة ١: تحديث المستند السحابي الدائم الموجود في مكانه عبر PATCH
-            if (activeId && activeKey) {
+            if (state.jsonBlobId) {
                 try {
-                    const patchRes = await fetchWithTimeout(`${JSONHOSTING_API}/${activeId}`, {
-                        method: 'PATCH',
+                    const putRes = await fetchWithTimeout(`${JSONBLOB_API}/${state.jsonBlobId}`, {
+                        method: 'PUT',
                         headers: {
                             'Content-Type': 'application/json',
-                            'X-Edit-Key': activeKey
+                            'Accept': 'application/json'
                         },
                         body: jsonBody
-                    }, 7000);
-
-                    if (patchRes.ok) {
-                        // التحقق من عدم وجود كاش قديم على الرابط
-                        try {
-                            const verifyRes = await fetchWithTimeout(`${JSONHOSTING_API}/${activeId}?_cb=${Date.now()}`, {
-                                cache: 'no-store'
-                            }, 4500);
-                            if (verifyRes.ok) {
-                                const verified = await verifyRes.json();
-                                if (Number(verified.revision || 0) === Number(fullPayload.revision || 0)) {
-                                    return activeId;
-                                }
-                            }
-                        } catch (e) {}
-                        // إذا كان الخادم يحتفظ بكاش قديم لنفس المعرّف، ننشئ نسخة جديدة فوراً ونبث معرّفها الجديد
-                        activeId = '';
-                        activeKey = '';
-                    } else {
-                        activeId = '';
-                        activeKey = '';
+                    }, 6000);
+                    if (putRes.ok) {
+                        return state.jsonBlobId;
                     }
-                } catch (e) {
-                    activeId = '';
-                    activeKey = '';
-                }
+                } catch (e) {}
             }
 
-            // المحاولة ٢: إنشاء مستند دائم جديد (يدعم 1MB وبدون انتهاء صلاحية)
+            try {
+                const postRes = await fetchWithTimeout(JSONBLOB_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: jsonBody
+                }, 6500);
+                if (postRes.ok) {
+                    let newId = postRes.headers.get('X-jsonblob') || '';
+                    if (!newId) {
+                        const loc = postRes.headers.get('Location') || '';
+                        const parts = loc.split('/jsonBlob/');
+                        if (parts[1]) newId = parts[1].split(/[?#]/)[0].trim();
+                    }
+                    if (newId) {
+                        state.jsonBlobId = newId;
+                        saveLocalState();
+                        return newId;
+                    }
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        // المخزن الدائم ٢: ExtendsClass JSON Storage (CORS كامل + PUT في نفس الرابط)
+        async function saveToExtendsClassStore(fullPayload) {
+            const jsonBody = JSON.stringify(fullPayload);
+            if (state.extendsClassId) {
+                try {
+                    const putRes = await fetchWithTimeout(`${EXTENDSCLASS_API}/${state.extendsClassId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: jsonBody
+                    }, 6000);
+                    if (putRes.ok) {
+                        return state.extendsClassId;
+                    }
+                } catch (e) {}
+            }
+
+            try {
+                const postRes = await fetchWithTimeout(EXTENDSCLASS_API, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: jsonBody
+                }, 6500);
+                if (postRes.ok) {
+                    const data = await postRes.json();
+                    if (data && data.id) {
+                        state.extendsClassId = data.id;
+                        saveLocalState();
+                        return data.id;
+                    }
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        // المخزن الدائم ٣: JSONHosting.com (POST مباشر بدون أي ترويسات مخصصة تسبب تعارض CORS)
+        async function saveToJsonHostingStore(fullPayload) {
             try {
                 const postRes = await fetchWithTimeout(JSONHOSTING_API, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: jsonBody
-                }, 7500);
+                    body: JSON.stringify(fullPayload)
+                }, 6500);
                 if (postRes.ok) {
                     const created = await postRes.json();
                     if (created && created.id) {
                         state.jsonHostId = created.id;
-                        state.jsonHostEditKey = created.editKey || '';
-                        fullPayload.jsonHostId = created.id;
                         saveLocalState();
                         return created.id;
                     }
                 }
             } catch (e) {}
-
-            return state.jsonHostId || '';
+            return '';
         }
 
-        // ب. بناء الحزمة الأساسية المضغوطة لإرسالها في رسالة واحدة (< 3,800 بايت) عبر ntfy.sh في < 0.3 ثانية
-        async function broadcastCompressedSingleMessage(fullPayload, jhId) {
+        // بث حزمة البيانات الأساسية المضغوطة في رسالة واحدة سريعة (< 3.8KB) عبر ntfy.sh
+        async function broadcastCompressedSingleMessage(fullPayload, ptrs) {
             try {
                 const compactObj = {
                     r: fullPayload.revision,
                     t: fullPayload.lastUpdated,
-                    j: jhId || fullPayload.jsonHostId || '',
+                    jb: ptrs.jb || '',
+                    ec: ptrs.ec || '',
+                    jh: ptrs.jh || '',
                     dd: fullPayload.deletedDefaultKeys || [],
                     ds: fullPayload.deletedStoryIds || [],
                     du: fullPayload.deletedStudentIds || [],
@@ -1994,76 +2042,144 @@
 
                 const compressedStr = await compressStringToEnvelope(JSON.stringify(compactObj));
                 const envelope = JSON.stringify({
-                    _v: 13,
+                    _v: 14,
                     rev: fullPayload.revision,
-                    jhId: jhId || fullPayload.jsonHostId || '',
+                    jb: ptrs.jb || '',
+                    ec: ptrs.ec || '',
+                    jh: ptrs.jh || '',
                     p: compressedStr
                 });
 
                 const byteLen = new TextEncoder().encode(envelope).length;
-                if (byteLen > 3950) {
-                    // احتياطي إذا زاد عدد النصوص الطويلة جداً عن 3950 بايت بعد الضغط: أرسل الطلاب + المؤشر السحابي أولاً
-                    const studentsOnlyObj = {
-                        ...compactObj,
-                        s: []
-                    };
-                    const compStu = await compressStringToEnvelope(JSON.stringify(studentsOnlyObj));
-                    const fallbackEnv = JSON.stringify({
-                        _v: 13,
+                const finalBody = byteLen <= 3950
+                    ? envelope
+                    : JSON.stringify({
+                        _v: 14,
                         rev: fullPayload.revision,
-                        jhId: jhId || fullPayload.jsonHostId || '',
-                        p: compStu
+                        jb: ptrs.jb || '',
+                        ec: ptrs.ec || '',
+                        jh: ptrs.jh || '',
+                        p: await compressStringToEnvelope(JSON.stringify({ ...compactObj, s: [] }))
                     });
-                    const res1 = await fetchWithTimeout(`https://ntfy.sh/${NTFY_CORE_TOPIC}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                        body: fallbackEnv
-                    }, 5000);
-                    return res1.ok;
-                }
 
                 const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_CORE_TOPIC}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: envelope
-                }, 5000);
+                    body: finalBody
+                }, 5500);
                 return res.ok;
             } catch (e) {
                 return false;
             }
         }
 
-        // ج. نشر المؤشر السحابي الصغير (~100 بايت) في قناة المؤشرات الدائمة و textdb
-        async function publishSmallPointerBackup(revision, jhId, ts) {
-            if (!jhId) return false;
-            const ptrStr = JSON.stringify({ _ptr: 13, rev: revision, jhId, ts });
+        // نشر المؤشر السحابي الصغير (~130 بايت) في قناة المؤشرات و textdb
+        async function publishSmallPointerBackup(revision, ptrs, ts) {
+            const ptrStr = JSON.stringify({
+                _ptr: 14,
+                rev: revision,
+                jb: ptrs.jb || '',
+                ec: ptrs.ec || '',
+                jh: ptrs.jh || '',
+                ts
+            });
             const [r1, r2] = await Promise.all([
                 fetchWithTimeout(`https://ntfy.sh/${NTFY_PTR_TOPIC}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: ptrStr
-                }, 4000).then(r => r.ok).catch(() => false),
-                fetchWithTimeout(TEXTDB_V13_URL, {
+                }, 4500).then(r => r.ok).catch(() => false),
+                fetchWithTimeout(TEXTDB_V14_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: ptrStr
-                }, 4000).then(r => r.ok).catch(() => false)
+                }, 4500).then(r => r.ok).catch(() => false)
             ]);
             return r1 || r2;
+        }
+
+        // التحقق الفوري من أن السحابة تقرأ النسخة الجديدة بنجاح كما يراها جهاز الطالب
+        async function verifyCloudReadback(expectedRev, ptrs) {
+            const checks = [];
+            if (ptrs.jb) {
+                checks.push(
+                    fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${Date.now()}`, { cache: 'no-store' }, 4500)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+            if (ptrs.ec) {
+                checks.push(
+                    fetchWithTimeout(`${EXTENDSCLASS_API}/${ptrs.ec}?_cb=${Date.now()}`, { cache: 'no-store' }, 4500)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+            if (ptrs.jh) {
+                checks.push(
+                    fetchWithTimeout(`${JSONHOSTING_API}/${ptrs.jh}?_cb=${Date.now()}`, { cache: 'no-store' }, 4500)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+            const results = await Promise.all(checks);
+            for (const obj of results) {
+                if (obj && Number(obj.revision || 0) >= expectedRev) {
+                    const stuCnt = Array.isArray(obj.studentsList) ? obj.studentsList.filter(isRealStudent).length : 0;
+                    const storyCnt = Array.isArray(obj.sharedTeacherStories) ? obj.sharedTeacherStories.length : 0;
+                    return { verified: true, rev: Number(obj.revision), stuCnt, storyCnt };
+                }
+            }
+            return { verified: false };
+        }
+
+        function updateTeacherVerificationStatus(text, isOk = true) {
+            const el = document.getElementById('teacher-cloud-verify-text');
+            if (!el) return;
+            el.textContent = text;
+            el.className = isOk ? 'font-bold text-emerald-800' : 'font-bold text-rose-700';
+        }
+
+        async function verifyCloudDeliveryNow() {
+            if (!state.isTeacherUnlocked) return;
+            playClickSound();
+            updateTeacherVerificationStatus('⏳ جَارِي اخْتِبَارُ وُصُولِ التَّحْدِيثِ إِلَى السَّحَابَةِ كَمَا يَرَاهَا جِهَازُ الطَّالِبِ...', true);
+            const check = await verifyCloudReadback(state.revision || 1, {
+                jb: state.jsonBlobId,
+                ec: state.extendsClassId,
+                jh: state.jsonHostId
+            });
+            if (check.verified) {
+                playSuccessFanfare();
+                updateTeacherVerificationStatus(
+                    `✅ مُؤَكَّدٌ: السَّحَابَةُ تَعْرِضُ الآنَ التَّحْدِيثَ (#${check.rev}) — (${check.stuCnt} طَالِبًا، ${check.storyCnt} نَصًّا مُضَافًا) لِجَمِيعِ الطُّلَّابِ`,
+                    true
+                );
+                showLiveSyncToast(`✅ السَّحَابَةُ تَعْمَلُ بِنَجَاحٍ! التَّحْدِيثُ (#${check.rev}) مَوْجُودٌ وَجَاهِزٌ لِكُلِّ الطُّلَّابِ.`);
+            } else {
+                updateTeacherVerificationStatus('⚠️ لَمْ يُؤَكَّدِ الرَّبْطُ السَّحَابِيُّ بَعْدُ — اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ» لِإِعَادَةِ الرَّفْعِ.', false);
+            }
         }
 
         // فك حزمة الرسالة المضغوطة الواردة
         async function decodeIncomingEnvelope(rawObj) {
             if (!rawObj || typeof rawObj !== 'object') return null;
 
-            if (rawObj._ptr === 13 && rawObj.jhId) {
-                if (!state.jsonHostId || Number(rawObj.rev || 0) >= state.revision) {
-                    state.jsonHostId = rawObj.jhId;
-                }
+            if (rawObj.jb && (!state.jsonBlobId || Number(rawObj.rev || 0) >= state.revision)) {
+                state.jsonBlobId = rawObj.jb;
+            }
+            if (rawObj.ec && (!state.extendsClassId || Number(rawObj.rev || 0) >= state.revision)) {
+                state.extendsClassId = rawObj.ec;
+            }
+            if (rawObj.jh && (!state.jsonHostId || Number(rawObj.rev || 0) >= state.revision)) {
+                state.jsonHostId = rawObj.jh;
+            }
+
+            if (rawObj._ptr === 14 || rawObj._ptr === 13) {
                 return null;
             }
 
-            if (rawObj._v === 13 && typeof rawObj.p === 'string') {
+            if ((rawObj._v === 14 || rawObj._v === 13) && typeof rawObj.p === 'string') {
                 try {
                     const jsonStr = await decompressEnvelopeToString(rawObj.p);
                     const c = JSON.parse(jsonStr);
@@ -2071,7 +2187,9 @@
                         _isLightweightCore: true,
                         revision: Number(c.r || rawObj.rev || 0),
                         lastUpdated: Number(c.t || 0),
-                        jsonHostId: c.j || rawObj.jhId || '',
+                        jsonBlobId: c.jb || rawObj.jb || '',
+                        extendsClassId: c.ec || rawObj.ec || '',
+                        jsonHostId: c.jh || c.j || rawObj.jh || rawObj.jhId || '',
                         deletedDefaultKeys: Array.isArray(c.dd) ? c.dd : [],
                         deletedStoryIds: Array.isArray(c.ds) ? c.ds : [],
                         deletedStudentIds: Array.isArray(c.du) ? c.du : [],
@@ -2091,28 +2209,53 @@
                 }
             }
 
-            // دعم صيغ الإصدارات السابقة عند الاسترجاع التاريخي
             if (rawObj.studentsList || rawObj.students || rawObj.sharedTeacherStories || rawObj.customStories || rawObj.iconConfig) {
                 return rawObj;
             }
             return null;
         }
 
-        // جلب البيانات الكاملة (مع الصور والشعار) من JSONHosting
-        async function fetchFromJsonHostingById(jhId, notifyUser = false, forceMergeHistorical = false) {
-            if (!jhId) return false;
-            try {
-                const res = await fetchWithTimeout(`${JSONHOSTING_API}/${jhId}?_cb=${Date.now()}_${Math.random().toString(36).slice(2)}`, {
-                    cache: 'no-store'
-                }, 6000);
-                if (!res.ok) return false;
-                const fullData = await res.json();
-                if (fullData && typeof fullData === 'object') {
-                    fullData._hasAssetsUpgrade = true;
-                    fullData.jsonHostId = jhId;
-                    return applyIncomingCloudData(fullData, notifyUser, forceMergeHistorical);
+        // جلب البيانات الكاملة من المخازن السحابية الدائمة الثلاثة بالتوازي
+        async function fetchFromAllPermanentStores(ptrs, notifyUser = false, forceMergeHistorical = false) {
+            const requests = [];
+            const cb = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
+            if (ptrs.jb) {
+                requests.push(
+                    fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+            if (ptrs.ec) {
+                requests.push(
+                    fetchWithTimeout(`${EXTENDSCLASS_API}/${ptrs.ec}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+            if (ptrs.jh) {
+                requests.push(
+                    fetchWithTimeout(`${JSONHOSTING_API}/${ptrs.jh}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                        .then(r => r.ok ? r.json() : null)
+                        .catch(() => null)
+                );
+            }
+
+            if (requests.length === 0) return false;
+            const payloads = await Promise.all(requests);
+            let bestPayload = null;
+            for (const p of payloads) {
+                if (!p || typeof p !== 'object') continue;
+                if (!bestPayload || Number(p.revision || 0) > Number(bestPayload.revision || 0)) {
+                    bestPayload = p;
                 }
-            } catch (e) {}
+            }
+
+            if (bestPayload) {
+                bestPayload._hasAssetsUpgrade = true;
+                return applyIncomingCloudData(bestPayload, notifyUser, forceMergeHistorical);
+            }
             return false;
         }
 
@@ -2123,8 +2266,23 @@
             let gotAnyUpdate = false;
 
             try {
-                const candidateJhIds = new Set();
-                if (state.jsonHostId) candidateJhIds.add(state.jsonHostId);
+                const ptrs = {
+                    jb: state.jsonBlobId || '',
+                    ec: state.extendsClassId || '',
+                    jh: state.jsonHostId || ''
+                };
+                let bestPtrRev = state.revision || 0;
+
+                const adoptPointersFromObj = (obj) => {
+                    if (!obj || typeof obj !== 'object') return;
+                    const r = Number(obj.rev || obj.revision || 0);
+                    if (r >= bestPtrRev || !ptrs.jb) {
+                        if (obj.jb) ptrs.jb = obj.jb;
+                        if (obj.ec) ptrs.ec = obj.ec;
+                        if (obj.jh || obj.jhId) ptrs.jh = obj.jh || obj.jhId;
+                        if (r > bestPtrRev) bestPtrRev = r;
+                    }
+                };
 
                 // ١) قراءة قناة المؤشرات السحابية الدائمة + textdb
                 await Promise.all([
@@ -2132,16 +2290,12 @@
                         try {
                             const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_PTR_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 4500);
                             if (res.ok) {
-                                const lines = (await res.text()).trim().split('\n').filter(Boolean).reverse();
+                                const lines = (await res.text()).trim().split('\n').filter(Boolean);
                                 for (const line of lines) {
                                     try {
                                         const wrap = JSON.parse(line);
                                         if (wrap.message && wrap.message.trim().startsWith('{')) {
-                                            const ptr = JSON.parse(wrap.message);
-                                            if (ptr.jhId) {
-                                                candidateJhIds.add(ptr.jhId);
-                                                if (!deepHistory) break;
-                                            }
+                                            adoptPointersFromObj(JSON.parse(wrap.message));
                                         }
                                     } catch (e) {}
                                 }
@@ -2150,12 +2304,11 @@
                     })(),
                     (async () => {
                         try {
-                            const tRes = await fetchWithTimeout(`${TEXTDB_V13_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
+                            const tRes = await fetchWithTimeout(`${TEXTDB_V14_URL}?t=${Date.now()}`, { cache: 'no-store' }, 4500);
                             if (tRes.ok) {
                                 const txt = await tRes.text();
                                 if (txt && txt.trim().startsWith('{')) {
-                                    const ptr = JSON.parse(txt);
-                                    if (ptr.jhId) candidateJhIds.add(ptr.jhId);
+                                    adoptPointersFromObj(JSON.parse(txt));
                                 }
                             }
                         } catch (e) {}
@@ -2169,18 +2322,17 @@
                         const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 5500);
                         if (res.ok) {
                             const lines = (await res.text()).trim().split('\n').filter(Boolean);
-                            // في الوضع العادي نأخذ آخر 5 رسائل فقط لأقصى سرعة
-                            const targetLines = deepHistory ? lines : lines.slice(-5);
+                            const targetLines = deepHistory ? lines : lines.slice(-6);
                             for (const line of targetLines) {
                                 try {
                                     const wrap = JSON.parse(line);
                                     if (!deepHistory && wrap.id && processedMessageIds.has(wrap.id)) continue;
                                     if (wrap.message && wrap.message.trim().startsWith('{')) {
                                         const rawObj = JSON.parse(wrap.message);
-                                        if (rawObj.jhId) candidateJhIds.add(rawObj.jhId);
+                                        adoptPointersFromObj(rawObj);
                                         const decoded = await decodeIncomingEnvelope(rawObj);
                                         if (decoded) {
-                                            if (decoded.jsonHostId) candidateJhIds.add(decoded.jsonHostId);
+                                            adoptPointersFromObj(decoded);
                                             if (applyIncomingCloudData(decoded, notifyUser && !gotAnyUpdate, deepHistory)) {
                                                 gotAnyUpdate = true;
                                             }
@@ -2193,9 +2345,9 @@
                     } catch (e) {}
                 }));
 
-                // ٣) جلب الملف الكامل (بالصور والشعار) من JSONHosting لكل معرّف مكتشف
-                for (const jhId of candidateJhIds) {
-                    const gotFull = await fetchFromJsonHostingById(jhId, notifyUser && !gotAnyUpdate, deepHistory);
+                // ٣) جلب الملف الكامل (بالصور والشعار) من المخازن السحابية الدائمة الثلاثة
+                if (ptrs.jb || ptrs.ec || ptrs.jh) {
+                    const gotFull = await fetchFromAllPermanentStores(ptrs, notifyUser && !gotAnyUpdate, deepHistory);
                     if (gotFull) gotAnyUpdate = true;
                 }
 
@@ -2219,18 +2371,21 @@
                             const decoded = await decodeIncomingEnvelope(rawObj);
                             if (decoded) {
                                 applyIncomingCloudData(decoded, true, false);
-                                if (decoded.jsonHostId) {
-                                    fetchFromJsonHostingById(decoded.jsonHostId, false, false);
-                                }
-                            } else if (rawObj.jhId) {
-                                fetchFromJsonHostingById(rawObj.jhId, true, false);
+                            }
+                            const ptrs = {
+                                jb: rawObj.jb || state.jsonBlobId,
+                                ec: rawObj.ec || state.extendsClassId,
+                                jh: rawObj.jh || state.jsonHostId
+                            };
+                            if (ptrs.jb || ptrs.ec || ptrs.jh) {
+                                fetchFromAllPermanentStores(ptrs, !decoded, false);
                             }
                         }
                     } catch (e) {}
                 };
             } catch (e) {}
 
-            // فحص دوري كل 5 ثوانٍ لأجهزة الطلاب لضمان عدم فوات أي تحديث حتى في الشبكات الضعيفة
+            // فحص دوري كل 5 ثوانٍ لأجهزة الطلاب لضمان عدم فوات أي تحديث
             setInterval(() => {
                 if (!state.isTeacherUnlocked) {
                     pullAllCloudUpdates(true, false);
@@ -2244,7 +2399,7 @@
             });
         }
 
-        // إرسال تحديثات المعلم إلى جميع القنوات بالتوازي
+        // إرسال تحديثات المعلم إلى المخازن السحابية الدائمة الثلاثة + البث اللحظي + التحقق الفوري
         async function syncTeacherChangesEverywhere(showToast = true) {
             const nextRev = (state.revision || 0) + 1;
             const nowTs = Date.now();
@@ -2252,6 +2407,7 @@
 
             const headerSyncText = document.getElementById('header-sync-text');
             if (headerSyncText) headerSyncText.textContent = `جَارِي الرَّفْعُ (#${nextRev})...`;
+            updateTeacherVerificationStatus(`⏳ جَارِي رَفْعُ التَّحْدِيثِ (#${nextRev}) إِلَى السَّحَابَةِ الدَّائِمَةِ...`, true);
 
             const fullPayload = {
                 revision: nextRev,
@@ -2262,20 +2418,31 @@
                 deletedStoryIds: state.deletedStoryIds,
                 deletedStudentIds: state.deletedStudentIds,
                 iconConfig: state.iconConfig,
-                jsonHostId: state.jsonHostId || '',
                 lastUpdated: nowTs
             };
 
-            // ١) حفظ الملف الكامل (مع الصور والشعار) في JSONHosting
-            const savedJhId = await saveFullPayloadToJsonHosting(fullPayload);
+            // ١) حفظ الملف الكامل بالتوازي في ٣ مخازن سحابية دائمة
+            const [jbId, ecId, jhId] = await Promise.all([
+                saveToJsonBlobStore(fullPayload),
+                saveToExtendsClassStore(fullPayload),
+                saveToJsonHostingStore(fullPayload)
+            ]);
+
+            const ptrs = {
+                jb: jbId || state.jsonBlobId || '',
+                ec: ecId || state.extendsClassId || '',
+                jh: jhId || state.jsonHostId || ''
+            };
 
             // ٢) البث اللحظي المضغوط في رسالة واحدة + حفظ المؤشر السحابي الدائم
             const [sentLive, savedPtr] = await Promise.all([
-                broadcastCompressedSingleMessage(fullPayload, savedJhId),
-                publishSmallPointerBackup(nextRev, savedJhId, nowTs)
+                broadcastCompressedSingleMessage(fullPayload, ptrs),
+                publishSmallPointerBackup(nextRev, ptrs, nowTs)
             ]);
 
-            const success = Boolean(savedJhId) || sentLive || savedPtr;
+            // ٣) التحقق الفوري من قراءة السحابة للتحديث الجديد
+            const readback = await verifyCloudReadback(nextRev, ptrs);
+            const success = readback.verified || Boolean(ptrs.jb || ptrs.ec || ptrs.jh) || sentLive || savedPtr;
 
             if (success) {
                 state.revision = nextRev;
@@ -2289,6 +2456,26 @@
                 headerSyncText.textContent = success
                     ? `مُتَزَامِنٌ (#${state.revision}) ✓`
                     : `مَحْفُوظٌ مَحَلِّيًّا (#${state.revision})`;
+            }
+
+            const stuCount = (state.studentsList || []).filter(isRealStudent).length;
+            const storyCount = (state.sharedTeacherStories || []).length;
+
+            if (readback.verified) {
+                updateTeacherVerificationStatus(
+                    `✅ مُؤَكَّدٌ: السَّحَابَةُ حَفِظَتِ التَّحْدِيثَ (#${state.revision}) — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ تِلْقَائِيًّا`,
+                    true
+                );
+            } else if (success) {
+                updateTeacherVerificationStatus(
+                    `☁️ تَمَّ إِرْسَالُ التَّحْدِيثِ (#${state.revision}) — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا)`,
+                    true
+                );
+            } else {
+                updateTeacherVerificationStatus(
+                    '⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ»',
+                    false
+                );
             }
 
             if (showToast) {
@@ -2308,10 +2495,11 @@
 
         function buildShareableStudentUrl() {
             const base = window.location.href.split('#')[0].split('?')[0];
-            if (state.jsonHostId) {
-                return `${base}#j=${encodeURIComponent(state.jsonHostId)}`;
-            }
-            return base;
+            const parts = [];
+            if (state.jsonBlobId) parts.push(`jb=${encodeURIComponent(state.jsonBlobId)}`);
+            if (state.extendsClassId) parts.push(`ec=${encodeURIComponent(state.extendsClassId)}`);
+            if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
+            return parts.length > 0 ? `${base}#${parts.join('&')}` : base;
         }
 
         async function copyPermanentStudentLink() {
