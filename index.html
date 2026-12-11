@@ -841,9 +841,11 @@
     <!-- ==================== ٥. المنطق البرمجي ومحرك المزامنة السحابية الثابت المباشر ==================== -->
     <script>
         const TEACHER_MASTER_PIN = '1952';
-        const STORAGE_KEY = 'alawael_wael_speed_reading_v17';
-        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v17';
+        const STORAGE_KEY = 'alawael_wael_speed_reading_v18';
+        const BACKUP_SNAPSHOT_KEY = 'alawael_wael_permanent_backup_v18';
         const LEGACY_KEYS = [
+            'alawael_wael_permanent_backup_v18',
+            'alawael_wael_speed_reading_v18',
             'alawael_wael_permanent_backup_v17',
             'alawael_wael_speed_reading_v17',
             'alawael_wael_permanent_backup_v16',
@@ -871,15 +873,15 @@
             'alawael_wael_speed_reading_v1'
         ];
 
-        // عناوين السحابة الثابتة المباشرة (بدون عداد تحديثات أو تجزئة)
-        const NTFY_FIXED_DB_TOPIC = 'alawael_wael_omarelshafei11_fixed_db_v17';
-        const NTFY_FIXED_LIVE_TOPIC = 'alawael_wael_omarelshafei11_fixed_live_v17';
-        const JSONSTORAGE_API = 'https://api.jsonstorage.net/v1/json';
-        const SUPERJSONBLOB_API = 'https://superjsonblob.com/api/jsonBlob';
+        // قناة السحابة الثابتة السريعة (بدون CORS preflight وضمن الحد الآمن لـ ntfy) + مخازن دائمة
+        const NTFY_FIXED_LIVE_TOPIC = 'alawael_wael_omarelshafei11_live_v18';
+        const JSONBLOB_API = 'https://jsonblob.com/api/jsonBlob';
         const JSONHOSTING_API = 'https://jsonhosting.com/api/json';
         const JSONHOSTING_GET = 'https://jsonhosting.com/get';
+        const MAX_FRAME_CHARS = 2700;
 
         const LEGACY_NTFY_TOPICS = [
+            'alawael_wael_omarelshafei11_live_v18',
             'alawael_wael_omarelshafei11_fixed_live_v17',
             'alawael_wael_omarelshafei11_core_v16',
             'alawael_wael_omarelshafei11_ptr_v16',
@@ -1354,8 +1356,7 @@
             deletedStudentIds: [],
             sharedTeacherStories: [],
             iconConfig: { type: 'default', customDataUrl: '' },
-            jsonStorageUri: '',
-            superBlobId: '',
+            jsonBlobId: '',
             jsonHostId: '',
             lastUpdated: 0
         };
@@ -1366,9 +1367,10 @@
         let editingStudentPhotoTargetId = null;
         let sseConnection = null;
         let isPullingUpdates = false;
+        let isSyncingNow = false;
         let deferredInstallPrompt = null;
         const processedMessageIds = new Set();
-
+        const incomingFrameBuffers = new Map();
         // ==================== ١. تهيئة التثبيت (PWA Install Prompt) ====================
         function setupPwaManifestAndInstall() {
             try {
@@ -1665,8 +1667,7 @@
                     deletedStudentIds: state.deletedStudentIds,
                     sharedTeacherStories: state.sharedTeacherStories,
                     iconConfig: state.iconConfig,
-                    jsonStorageUri: state.jsonStorageUri,
-                    superBlobId: state.superBlobId,
+                    jsonBlobId: state.jsonBlobId,
                     jsonHostId: state.jsonHostId,
                     lastUpdated: state.lastUpdated
                 });
@@ -1748,11 +1749,8 @@
                         foundAny = true;
                     }
 
-                    if (typeof parsed.jsonStorageUri === 'string' && parsed.jsonStorageUri && !state.jsonStorageUri) {
-                        state.jsonStorageUri = parsed.jsonStorageUri;
-                    }
-                    if (typeof parsed.superBlobId === 'string' && parsed.superBlobId && !state.superBlobId) {
-                        state.superBlobId = parsed.superBlobId;
+                    if (typeof parsed.jsonBlobId === 'string' && parsed.jsonBlobId && !state.jsonBlobId) {
+                        state.jsonBlobId = parsed.jsonBlobId;
                     }
                     if (typeof parsed.jsonHostId === 'string' && parsed.jsonHostId && !state.jsonHostId) {
                         state.jsonHostId = parsed.jsonHostId;
@@ -1768,11 +1766,8 @@
         function extractPointerFromUrlHash() {
             try {
                 const hash = window.location.hash || '';
-                const jsMatch = hash.match(/[#&]js=([^&]+)/);
-                if (jsMatch && jsMatch[1]) state.jsonStorageUri = decodeURIComponent(jsMatch[1]);
-
-                const sbMatch = hash.match(/[#&]sb=([a-zA-Z0-9_-]+)/);
-                if (sbMatch && sbMatch[1]) state.superBlobId = sbMatch[1];
+                const jbMatch = hash.match(/[#&]jb=([a-zA-Z0-9_-]+)/);
+                if (jbMatch && jbMatch[1]) state.jsonBlobId = jbMatch[1];
 
                 const jhMatch = hash.match(/[#&]jh=([a-zA-Z0-9_-]+)/);
                 if (jhMatch && jhMatch[1]) state.jsonHostId = jhMatch[1];
@@ -1783,8 +1778,7 @@
             try {
                 if (!state.isTeacherUnlocked) return;
                 const parts = [];
-                if (state.jsonStorageUri) parts.push(`js=${encodeURIComponent(state.jsonStorageUri)}`);
-                if (state.superBlobId) parts.push(`sb=${encodeURIComponent(state.superBlobId)}`);
+                if (state.jsonBlobId) parts.push(`jb=${encodeURIComponent(state.jsonBlobId)}`);
                 if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
                 if (parts.length > 0 && window.history && window.history.replaceState) {
                     window.history.replaceState(null, '', `#${parts.join('&')}`);
@@ -1847,11 +1841,9 @@
 
             const incomingTs = Number(data.lastUpdated || 0);
 
-            if (typeof data.jsonStorageUri === 'string' && data.jsonStorageUri) state.jsonStorageUri = data.jsonStorageUri;
-            if (typeof data.superBlobId === 'string' && data.superBlobId) state.superBlobId = data.superBlobId;
+            if (typeof data.jsonBlobId === 'string' && data.jsonBlobId) state.jsonBlobId = data.jsonBlobId;
             if (typeof data.jsonHostId === 'string' && data.jsonHostId) state.jsonHostId = data.jsonHostId;
 
-            // في وضع الطالب: نعتمد دائماً النسخة السحابية الثابتة دون أي رفض مبني على عداد!
             if (!forceMergeHistorical && state.isTeacherUnlocked && incomingTs > 0 && incomingTs < state.lastUpdated) {
                 return false;
             }
@@ -1953,79 +1945,37 @@
             return false;
         }
 
-        // ==================== ٥. محرك المزامنة السحابية الثابت المباشر (ملف سحابي واحد موحّد) ====================
+        // ==================== ٥. محرك المزامنة السحابية الثابت المباشر (حزم مضغوطة آمنة < 3KB بلا CORS preflight) ====================
 
-        // ١) رفع الملف الكامل مباشرة إلى العنوان السحابي الثابت (بدون تجزئة أو عداد)
-        async function uploadFullSnapshotToFixedCloudFile(fullPayload) {
-            try {
-                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_DB_TOPIC}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Filename': 'alawael_db.json',
-                        'Content-Type': 'application/json; charset=utf-8'
-                    },
-                    body: JSON.stringify(fullPayload)
-                }, 9000);
-                return res.ok;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        // ٢) حفظ وتحديث النسخة السحابية الدائمة في نفس الرابط الثابت (PUT في مكانه)
+        // ١) حفظ وتحديث النسخة السحابية الدائمة (بالصور والشعار) في الخلفية
         async function saveToPermanentCloudEndpoints(fullPayload) {
             const jsonBody = JSON.stringify(fullPayload);
 
-            const saveJsonStorage = async () => {
+            const saveJsonBlob = async () => {
                 try {
-                    if (state.jsonStorageUri) {
-                        const putRes = await fetchWithTimeout(state.jsonStorageUri, {
+                    if (state.jsonBlobId) {
+                        const putRes = await fetchWithTimeout(`${JSONBLOB_API}/${state.jsonBlobId}`, {
                             method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                             body: jsonBody
-                        }, 6500);
-                        if (putRes.ok) return state.jsonStorageUri;
+                        }, 7000);
+                        if (putRes.ok) return state.jsonBlobId;
                     }
-                    const postRes = await fetchWithTimeout(JSONSTORAGE_API, {
+                    const postRes = await fetchWithTimeout(JSONBLOB_API, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                         body: jsonBody
-                    }, 6500);
+                    }, 7000);
                     if (postRes.ok) {
-                        const created = await postRes.json();
-                        if (created && created.uri) {
-                            state.jsonStorageUri = created.uri;
-                            return created.uri;
+                        const loc = postRes.headers.get('Location') || postRes.headers.get('X-jsonblob') || '';
+                        const idFromLoc = loc.split('/').filter(Boolean).pop();
+                        if (idFromLoc) {
+                            state.jsonBlobId = idFromLoc;
+                            return idFromLoc;
                         }
                     }
                 } catch (e) {}
-                return state.jsonStorageUri || '';
-            };
-
-            const saveSuperJsonBlob = async () => {
-                try {
-                    if (state.superBlobId) {
-                        const putRes = await fetchWithTimeout(`${SUPERJSONBLOB_API}/${state.superBlobId}`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: jsonBody
-                        }, 6500);
-                        if (putRes.ok) return state.superBlobId;
-                    }
-                    const postRes = await fetchWithTimeout(SUPERJSONBLOB_API, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: jsonBody
-                    }, 6500);
-                    if (postRes.ok) {
-                        const created = await postRes.json();
-                        if (created && created.id) {
-                            state.superBlobId = created.id;
-                            return created.id;
-                        }
-                    }
-                } catch (e) {}
-                return state.superBlobId || '';
+                return state.jsonBlobId || '';
             };
 
             const saveJsonHosting = async () => {
@@ -2034,7 +1984,7 @@
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: jsonBody
-                    }, 6500);
+                    }, 7000);
                     if (postRes.ok) {
                         const created = await postRes.json();
                         if (created && created.id) {
@@ -2046,23 +1996,21 @@
                 return state.jsonHostId || '';
             };
 
-            const [jsUri, sbId, jhId] = await Promise.all([
-                saveJsonStorage(),
-                saveSuperJsonBlob(),
+            const [jbId, jhId] = await Promise.all([
+                saveJsonBlob(),
                 saveJsonHosting()
             ]);
             saveLocalState();
-            return { jsUri, sbId, jhId };
+            return { jbId, jhId };
         }
 
-        // ٣) إرسال إشارة التحديث اللحظية الواحدة إلى قناة البث الثابتة للطلاب المتصلين حالياً
-        async function broadcastSingleDirectLivePacket(fullPayload, ptrs) {
+        // ٢) إرسال البيانات المضغوطة في حزم ASCII صغيرة (< 3200 بايت) بدون أي Headers مخصصة (Zero CORS Preflight)
+        async function broadcastSafeFramesToCloud(fullPayload, ptrs) {
             try {
                 const compactCore = {
                     t: fullPayload.lastUpdated,
-                    js: ptrs.jsUri || '',
-                    sb: ptrs.sbId || '',
-                    jh: ptrs.jhId || '',
+                    jb: ptrs.jbId || state.jsonBlobId || '',
+                    jh: ptrs.jhId || state.jsonHostId || '',
                     dd: fullPayload.deletedDefaultKeys || [],
                     ds: fullPayload.deletedStoryIds || [],
                     du: fullPayload.deletedStudentIds || [],
@@ -2082,75 +2030,143 @@
                         quiz: st.quiz
                     }))
                 };
-                const compressed = await compressStringToEnvelope(JSON.stringify(compactCore));
-                const envelopeStr = JSON.stringify({
-                    _v: 17,
-                    ts: fullPayload.lastUpdated,
-                    js: ptrs.jsUri || '',
-                    sb: ptrs.sbId || '',
-                    jh: ptrs.jhId || '',
-                    p: compressed
-                });
-                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-                    body: envelopeStr
-                }, 6500);
-                return res.ok;
+
+                const compressedAscii = await compressStringToEnvelope(JSON.stringify(compactCore));
+                const slices = [];
+                for (let offset = 0; offset < compressedAscii.length; offset += MAX_FRAME_CHARS) {
+                    slices.push(compressedAscii.slice(offset, offset + MAX_FRAME_CHARS));
+                }
+                if (slices.length === 0) slices.push('');
+
+                const batchId = `${fullPayload.lastUpdated}_${Math.random().toString(36).slice(2, 6)}`;
+                const totalFrames = slices.length;
+
+                for (let idx = 0; idx < totalFrames; idx++) {
+                    const frameEnvelope = JSON.stringify({
+                        _v: 18,
+                        bid: batchId,
+                        idx,
+                        tot: totalFrames,
+                        ts: fullPayload.lastUpdated,
+                        jb: ptrs.jbId || state.jsonBlobId || '',
+                        jh: ptrs.jhId || state.jsonHostId || '',
+                        d: slices[idx]
+                    });
+
+                    let sentOk = false;
+                    for (let attempt = 0; attempt < 2 && !sentOk; attempt++) {
+                        try {
+                            // بدون أي headers مخصصة حتى لا يرسل المتصفح طلب OPTIONS ويصل فوراً في < 200ms
+                            const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}`, {
+                                method: 'POST',
+                                body: frameEnvelope
+                            }, 6500);
+                            if (res.ok) {
+                                sentOk = true;
+                            }
+                        } catch (e) {}
+                        if (!sentOk && attempt === 0) {
+                            await new Promise(r => setTimeout(r, 250));
+                        }
+                    }
+
+                    if (!sentOk) return false;
+                    if (idx < totalFrames - 1) {
+                        await new Promise(r => setTimeout(r, 140));
+                    }
+                }
+                return true;
             } catch (e) {
                 return false;
             }
         }
 
-        // جلب الملف الكامل من العنوان السحابي الثابت NTFY_FIXED_DB_TOPIC
-        async function fetchLatestFromFixedDbFile() {
-            try {
-                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_DB_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 6500);
-                if (!res.ok) return null;
-                const lines = (await res.text()).trim().split('\n').filter(Boolean);
-                for (let i = lines.length - 1; i >= 0; i--) {
-                    try {
-                        const wrap = JSON.parse(lines[i]);
-                        if (wrap && wrap.attachment && wrap.attachment.url) {
-                            const fileRes = await fetchWithTimeout(`${wrap.attachment.url}?_cb=${Date.now()}`, { cache: 'no-store' }, 7500);
-                            if (fileRes.ok) {
-                                const parsed = await fileRes.json();
-                                if (parsed && typeof parsed === 'object') return parsed;
-                            }
-                        }
-                    } catch (e) {}
+        // تجميع حزم v18 المجزأة بأمان عند الاستلام
+        async function processV18FramePacket(rawObj) {
+            if (!rawObj || rawObj._v !== 18 || !rawObj.bid || typeof rawObj.d !== 'string') return null;
+
+            if (rawObj.jb && !state.jsonBlobId) state.jsonBlobId = rawObj.jb;
+            if (rawObj.jh && !state.jsonHostId) state.jsonHostId = rawObj.jh;
+
+            const tot = Number(rawObj.tot || 1);
+            const idx = Number(rawObj.idx || 0);
+            let fullCompressedAscii = '';
+
+            if (tot <= 1) {
+                fullCompressedAscii = rawObj.d;
+            } else {
+                let entry = incomingFrameBuffers.get(rawObj.bid);
+                if (!entry) {
+                    entry = { tot, ts: Number(rawObj.ts || Date.now()), parts: new Array(tot).fill(null) };
+                    incomingFrameBuffers.set(rawObj.bid, entry);
+                    if (incomingFrameBuffers.size > 25) {
+                        const oldestKey = incomingFrameBuffers.keys().next().value;
+                        incomingFrameBuffers.delete(oldestKey);
+                    }
                 }
-            } catch (e) {}
-            return null;
+                if (idx >= 0 && idx < tot) {
+                    entry.parts[idx] = rawObj.d;
+                }
+                if (entry.parts.some(p => p === null)) {
+                    return null; // بانتظار بقية أجزاء الحزمة
+                }
+                fullCompressedAscii = entry.parts.join('');
+            }
+
+            try {
+                const c = JSON.parse(await decompressEnvelopeToString(fullCompressedAscii));
+                return {
+                    lastUpdated: Number(c.t || rawObj.ts || Date.now()),
+                    jsonBlobId: c.jb || rawObj.jb || '',
+                    jsonHostId: c.jh || rawObj.jh || '',
+                    deletedDefaultKeys: Array.isArray(c.dd) ? c.dd : [],
+                    deletedStoryIds: Array.isArray(c.ds) ? c.ds : [],
+                    deletedStudentIds: Array.isArray(c.du) ? c.du : [],
+                    studentsList: Array.isArray(c.u)
+                        ? c.u.map(arr => ({
+                            id: arr[0],
+                            name: arr[1],
+                            grade: Number(arr[2] || 1),
+                            pin: String(arr[3] || ''),
+                            gifts: Array.isArray(arr[4]) ? arr[4] : []
+                        }))
+                        : [],
+                    sharedTeacherStories: Array.isArray(c.s) ? c.s : []
+                };
+            } catch (e) {
+                return null;
+            }
         }
 
         // فحص مباشر من منظور جهاز طالب جديد للتأكد من جاهزية السحابة الثابتة
         async function verifyCloudAsFreshStudent() {
-            const fixedDbObj = await fetchLatestFromFixedDbFile();
-            if (fixedDbObj && typeof fixedDbObj === 'object') {
-                return {
-                    verified: true,
-                    stuCnt: (fixedDbObj.studentsList || []).filter(isRealStudent).length,
-                    storyCnt: (fixedDbObj.sharedTeacherStories || []).length
-                };
-            }
-
             try {
-                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 5500);
+                const res = await fetchWithTimeout(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' }, 6000);
                 if (res.ok) {
                     const lines = (await res.text()).trim().split('\n').filter(Boolean);
+                    const tempBuffers = new Map();
                     for (let i = lines.length - 1; i >= 0; i--) {
-                        const wrap = JSON.parse(lines[i]);
-                        if (wrap.message && wrap.message.trim().startsWith('{')) {
-                            const decoded = await decodeIncomingEnvelope(JSON.parse(wrap.message));
-                            if (decoded) {
-                                return {
-                                    verified: true,
-                                    stuCnt: (decoded.studentsList || []).filter(isRealStudent).length,
-                                    storyCnt: (decoded.sharedTeacherStories || []).length
-                                };
+                        try {
+                            const wrap = JSON.parse(lines[i]);
+                            if (!wrap.message || !wrap.message.trim().startsWith('{')) continue;
+                            const rawObj = JSON.parse(wrap.message);
+                            if (rawObj._v === 18 && rawObj.bid) {
+                                const tot = Number(rawObj.tot || 1);
+                                const idx = Number(rawObj.idx || 0);
+                                let entry = tempBuffers.get(rawObj.bid);
+                                if (!entry) {
+                                    entry = { tot, parts: new Array(tot).fill(null) };
+                                    tempBuffers.set(rawObj.bid, entry);
+                                }
+                                if (idx >= 0 && idx < tot) entry.parts[idx] = rawObj.d;
+                                if (!entry.parts.some(p => p === null)) {
+                                    const c = JSON.parse(await decompressEnvelopeToString(entry.parts.join('')));
+                                    const stuCnt = (c.u || []).filter(arr => arr && arr[0] !== 'demo_student_1' && String(arr[1] || '').trim().length > 0).length;
+                                    const storyCnt = (c.s || []).length;
+                                    return { verified: true, stuCnt, storyCnt };
+                                }
                             }
-                        }
+                        } catch (e) {}
                     }
                 }
             } catch (e) {}
@@ -2185,8 +2201,11 @@
         async function decodeIncomingEnvelope(rawObj) {
             if (!rawObj || typeof rawObj !== 'object') return null;
 
-            if (rawObj.js && !state.jsonStorageUri) state.jsonStorageUri = rawObj.js;
-            if (rawObj.sb && !state.superBlobId) state.superBlobId = rawObj.sb;
+            if (rawObj._v === 18) {
+                return await processV18FramePacket(rawObj);
+            }
+
+            if (rawObj.jb && !state.jsonBlobId) state.jsonBlobId = rawObj.jb;
             if (rawObj.jh && !state.jsonHostId) state.jsonHostId = rawObj.jh;
 
             if ((rawObj._v === 17 || rawObj._v === 15 || rawObj._v === 14 || rawObj._v === 13) && typeof rawObj.p === 'string') {
@@ -2194,8 +2213,7 @@
                     const c = JSON.parse(await decompressEnvelopeToString(rawObj.p));
                     return {
                         lastUpdated: Number(c.t || rawObj.ts || Date.now()),
-                        jsonStorageUri: c.js || rawObj.js || '',
-                        superBlobId: c.sb || rawObj.sb || '',
+                        jsonBlobId: c.jb || rawObj.jb || '',
                         jsonHostId: c.jh || rawObj.jh || '',
                         deletedDefaultKeys: Array.isArray(c.dd) ? c.dd : [],
                         deletedStoryIds: Array.isArray(c.ds) ? c.ds : [],
@@ -2222,21 +2240,17 @@
             return null;
         }
 
-        // جلب الملف الكامل من المخازن السحابية الدائمة
+        // جلب الملف الكامل (مع الصور والشعار) من المخازن السحابية الدائمة
         async function fetchFromAllPermanentStores(ptrs, notifyUser = false, forceMergeHistorical = false) {
             const requests = [];
             const cb = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
-            if (ptrs.js) {
+            if (ptrs.jb) {
                 requests.push(
-                    fetchWithTimeout(`${ptrs.js}?_cb=${cb}`, { cache: 'no-store' }, 6000)
-                        .then(r => r.ok ? r.json() : null)
-                        .catch(() => null)
-                );
-            }
-            if (ptrs.sb) {
-                requests.push(
-                    fetchWithTimeout(`${SUPERJSONBLOB_API}/${ptrs.sb}?_cb=${cb}`, { cache: 'no-store' }, 6000)
+                    fetchWithTimeout(`${JSONBLOB_API}/${ptrs.jb}?_cb=${cb}`, {
+                        headers: { 'Accept': 'application/json' },
+                        cache: 'no-store'
+                    }, 6000)
                         .then(r => r.ok ? r.json() : null)
                         .catch(() => null)
                 );
@@ -2265,7 +2279,7 @@
             return false;
         }
 
-        // سحب التحديثات من السحابة الثابتة مباشرة بدون عداد
+        // سحب التحديثات من السحابة الثابتة مباشرة
         async function pullAllCloudUpdates(notifyUser = false, deepHistory = false) {
             if (isPullingUpdates && !deepHistory) return false;
             isPullingUpdates = true;
@@ -2273,41 +2287,27 @@
 
             try {
                 const ptrs = {
-                    js: state.jsonStorageUri || '',
-                    sb: state.superBlobId || '',
+                    jb: state.jsonBlobId || '',
                     jh: state.jsonHostId || ''
                 };
 
-                // ١) قراءة الملف الكامل من العنوان السحابي الثابت NTFY_FIXED_DB_TOPIC
-                const fixedDbObj = await fetchLatestFromFixedDbFile();
-                if (fixedDbObj) {
-                    if (fixedDbObj.jsonStorageUri) ptrs.js = fixedDbObj.jsonStorageUri;
-                    if (fixedDbObj.superBlobId) ptrs.sb = fixedDbObj.superBlobId;
-                    if (fixedDbObj.jsonHostId) ptrs.jh = fixedDbObj.jsonHostId;
-                    if (applyIncomingCloudData(fixedDbObj, notifyUser, deepHistory)) {
-                        gotAnyUpdate = true;
-                    }
-                }
-
-                // ٢) قراءة قناة البث اللحظي الثابتة NTFY_FIXED_LIVE_TOPIC
                 const topicsToRead = deepHistory
                     ? Array.from(new Set(LEGACY_NTFY_TOPICS))
                     : [NTFY_FIXED_LIVE_TOPIC];
 
                 await Promise.all(topicsToRead.map(async (topic) => {
                     try {
-                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 6000);
+                        const res = await fetchWithTimeout(`https://ntfy.sh/${topic}/json?poll=1&since=all`, { cache: 'no-store' }, 6500);
                         if (res.ok) {
                             const lines = (await res.text()).trim().split('\n').filter(Boolean);
-                            const targetLines = deepHistory ? lines : lines.slice(-5);
+                            const targetLines = deepHistory ? lines : lines.slice(-20);
                             for (const line of targetLines) {
                                 try {
                                     const wrap = JSON.parse(line);
                                     if (!deepHistory && wrap.id && processedMessageIds.has(wrap.id)) continue;
                                     if (wrap.message && wrap.message.trim().startsWith('{')) {
                                         const rawObj = JSON.parse(wrap.message);
-                                        if (rawObj.js) ptrs.js = rawObj.js;
-                                        if (rawObj.sb) ptrs.sb = rawObj.sb;
+                                        if (rawObj.jb) ptrs.jb = rawObj.jb;
                                         if (rawObj.jh) ptrs.jh = rawObj.jh;
                                         const decoded = await decodeIncomingEnvelope(rawObj);
                                         if (decoded && applyIncomingCloudData(decoded, notifyUser && !gotAnyUpdate, deepHistory)) {
@@ -2321,8 +2321,7 @@
                     } catch (e) {}
                 }));
 
-                // ٣) جلب النسخة السحابية الدائمة بالصور والشعار إذا توفرت
-                if (ptrs.js || ptrs.sb || ptrs.jh) {
+                if (ptrs.jb || ptrs.jh) {
                     const gotPerm = await fetchFromAllPermanentStores(ptrs, notifyUser && !gotAnyUpdate, deepHistory);
                     if (gotPerm) gotAnyUpdate = true;
                 }
@@ -2336,20 +2335,14 @@
         function startRealtimeCloudListener() {
             try {
                 if (sseConnection) sseConnection.close();
-                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC},${NTFY_FIXED_DB_TOPIC}/sse`);
+                sseConnection = new EventSource(`https://ntfy.sh/${NTFY_FIXED_LIVE_TOPIC}/sse`);
                 sseConnection.onmessage = async (event) => {
                     try {
                         const wrap = JSON.parse(event.data);
                         if (wrap.id && processedMessageIds.has(wrap.id)) return;
                         if (wrap.id) processedMessageIds.add(wrap.id);
 
-                        if (wrap.attachment && wrap.attachment.url) {
-                            const fileRes = await fetchWithTimeout(`${wrap.attachment.url}?_cb=${Date.now()}`, { cache: 'no-store' }, 7000);
-                            if (fileRes.ok) {
-                                const parsed = await fileRes.json();
-                                if (parsed) applyIncomingCloudData(parsed, true, false);
-                            }
-                        } else if (wrap.message && wrap.message.trim().startsWith('{')) {
+                        if (wrap.message && wrap.message.trim().startsWith('{')) {
                             const rawObj = JSON.parse(wrap.message);
                             const decoded = await decodeIncomingEnvelope(rawObj);
                             if (decoded) {
@@ -2374,72 +2367,76 @@
             });
         }
 
-        // إرسال تحديثات المعلم مباشرة إلى السحابة الثابتة (ملف واحد موحّد بدون عداد)
+        // إرسال تحديثات المعلم مباشرة إلى السحابة الثابتة
         async function syncTeacherChangesEverywhere(showToast = true) {
-            const nowTs = Date.now();
-            state.lastUpdated = nowTs;
-            saveLocalState();
+            if (isSyncingNow) return false;
+            isSyncingNow = true;
 
-            updateSyncStatusIndicators('جَارِي الرَّفْعُ لِلسَّحَابَةِ الثَّابِتَةِ...');
-            updateTeacherVerificationStatus('⏳ جَارِي رَفْعُ التَّعْدِيلَاتِ إِلَى السَّحَابَةِ الثَّابِتَةِ لِتَصِلَ لِلطُّلَّابِ مُبَاشَرَةً...', true);
-
-            const fullPayload = {
-                studentsList: state.studentsList,
-                sharedTeacherStories: state.sharedTeacherStories,
-                deletedDefaultKeys: state.deletedDefaultKeys,
-                deletedStoryIds: state.deletedStoryIds,
-                deletedStudentIds: state.deletedStudentIds,
-                iconConfig: state.iconConfig,
-                jsonStorageUri: state.jsonStorageUri || '',
-                superBlobId: state.superBlobId || '',
-                jsonHostId: state.jsonHostId || '',
-                lastUpdated: nowTs
-            };
-
-            // ١) حفظ الملف السحابي الدائم في مكانه + رفعه كملف موحّد على العنوان الثابت
-            const ptrs = await saveToPermanentCloudEndpoints(fullPayload);
-            fullPayload.jsonStorageUri = ptrs.jsUri || state.jsonStorageUri || '';
-            fullPayload.superBlobId = ptrs.sbId || state.superBlobId || '';
-            fullPayload.jsonHostId = ptrs.jhId || state.jsonHostId || '';
-
-            const [uploadedFixedFile, sentLive] = await Promise.all([
-                uploadFullSnapshotToFixedCloudFile(fullPayload),
-                broadcastSingleDirectLivePacket(fullPayload, ptrs)
-            ]);
-
-            const success = uploadedFixedFile || sentLive || Boolean(ptrs.jsUri || ptrs.sbId || ptrs.jhId);
-
-            if (success) {
+            try {
+                const nowTs = Date.now();
+                state.lastUpdated = nowTs;
                 saveLocalState();
-                syncPointerToBrowserUrlHash();
-                updateSyncStatusIndicators('مُتَّصِلٌ بِالسَّحَابَةِ الثَّابِتَةِ ✓');
-            } else {
-                updateSyncStatusIndicators('مَحْفُوظٌ مَحَلِّيًّا');
-            }
 
-            const stuCount = (state.studentsList || []).filter(isRealStudent).length;
-            const storyCount = (state.sharedTeacherStories || []).length;
+                updateSyncStatusIndicators('جَارِي الرَّفْعُ لِلسَّحَابَةِ الثَّابِتَةِ...');
+                updateTeacherVerificationStatus('⏳ جَارِي رَفْعُ التَّعْدِيلَاتِ إِلَى السَّحَابَةِ الثَّابِتَةِ لِتَصِلَ لِلطُّلَّابِ مُبَاشَرَةً...', true);
 
-            if (success) {
-                updateTeacherVerificationStatus(
-                    `✅ تَمَّ الحِفْظُ فِي السَّحَابَةِ الثَّابِتَةِ — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ مُبَاشَرَةً`,
-                    true
-                );
-            } else {
-                updateTeacherVerificationStatus(
-                    '⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ»',
-                    false
-                );
-            }
+                const fullPayload = {
+                    studentsList: state.studentsList,
+                    sharedTeacherStories: state.sharedTeacherStories,
+                    deletedDefaultKeys: state.deletedDefaultKeys,
+                    deletedStoryIds: state.deletedStoryIds,
+                    deletedStudentIds: state.deletedStudentIds,
+                    iconConfig: state.iconConfig,
+                    jsonBlobId: state.jsonBlobId || '',
+                    jsonHostId: state.jsonHostId || '',
+                    lastUpdated: nowTs
+                };
 
-            if (showToast) {
-                if (success) {
-                    showLiveSyncToast('☁️ تَمَّتِ المُزَامَنَةُ المُبَاشِرَةُ مَعَ السَّحَابَةِ الثَّابِتَةِ وَتَصِلُ لِلطُّلَّابِ فَوْرًا ✓');
+                // ١) بث البيانات الأساسية فوراً في حزم ASCII صغيرة (< 3200 بايت) بلا CORS preflight
+                const sentLive = await broadcastSafeFramesToCloud(fullPayload, {
+                    jbId: state.jsonBlobId || '',
+                    jhId: state.jsonHostId || ''
+                });
+
+                // ٢) حفظ النسخة السحابية الدائمة (شاملة الصور والشعار) وتحديث المؤشر إن تغير
+                saveToPermanentCloudEndpoints(fullPayload).then(async (ptrs) => {
+                    if ((ptrs.jbId && ptrs.jbId !== fullPayload.jsonBlobId) || (ptrs.jhId && ptrs.jhId !== fullPayload.jsonHostId)) {
+                        fullPayload.jsonBlobId = ptrs.jbId || state.jsonBlobId || '';
+                        fullPayload.jsonHostId = ptrs.jhId || state.jsonHostId || '';
+                        syncPointerToBrowserUrlHash();
+                        await broadcastSafeFramesToCloud(fullPayload, ptrs);
+                    }
+                }).catch(() => {});
+
+                const stuCount = (state.studentsList || []).filter(isRealStudent).length;
+                const storyCount = (state.sharedTeacherStories || []).length;
+
+                if (sentLive) {
+                    saveLocalState();
+                    syncPointerToBrowserUrlHash();
+                    updateSyncStatusIndicators('مُتَّصِلٌ بِالسَّحَابَةِ الثَّابِتَةِ ✓');
+                    updateTeacherVerificationStatus(
+                        `✅ تَمَّتِ المُزَامَنَةُ فِي السَّحَابَةِ الثَّابِتَةِ — (${stuCount} طَالِبًا، ${storyCount} نَصًّا مُضَافًا) وَيَصِلُ لِلطُّلَّابِ مُبَاشَرَةً`,
+                        true
+                    );
+                    if (showToast) {
+                        playSuccessFanfare();
+                        showLiveSyncToast('☁️ تَمَّتِ المُزَامَنَةُ الفَوْرِيَّةُ مَعَ السَّحَابَةِ الثَّابِتَةِ وَتَصِلُ لِلطُّلَّابِ الآنَ ✓');
+                    }
                 } else {
-                    showLiveSyncToast('⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ حَالِيًّا! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
+                    updateSyncStatusIndicators('مَحْفُوظٌ مَحَلِّيًّا');
+                    updateTeacherVerificationStatus(
+                        '⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «☁️ مُزَامَنَةٌ فَوْرِيَّةٌ»',
+                        false
+                    );
+                    if (showToast) {
+                        showLiveSyncToast('⚠️ تَعَذَّرَ الِاتِّصَالُ بِالسَّحَابَةِ حَالِيًّا! تَأَكَّدْ مِنَ الإِنْتَرْنِتْ ثُمَّ اضْغَطْ «مُزَامَنَةٌ فَوْرِيَّةٌ».');
+                    }
                 }
+                return sentLive;
+            } finally {
+                isSyncingNow = false;
             }
-            return success;
         }
 
         async function manualForceCloudSync() {
@@ -2450,8 +2447,7 @@
         function buildShareableStudentUrl() {
             const base = window.location.href.split('#')[0].split('?')[0];
             const parts = [];
-            if (state.jsonStorageUri) parts.push(`js=${encodeURIComponent(state.jsonStorageUri)}`);
-            if (state.superBlobId) parts.push(`sb=${encodeURIComponent(state.superBlobId)}`);
+            if (state.jsonBlobId) parts.push(`jb=${encodeURIComponent(state.jsonBlobId)}`);
             if (state.jsonHostId) parts.push(`jh=${encodeURIComponent(state.jsonHostId)}`);
             return parts.length > 0 ? `${base}#${parts.join('&')}` : base;
         }
